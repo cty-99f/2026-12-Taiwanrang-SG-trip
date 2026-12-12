@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTS THE CITY 'ARIRANG' · 逮丸郎出發SG (2026/12/16–12/20)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arirang: {
+              bg: '#F5F3FA',
+              card: '#FFFFFF',
+              border: '#D4CEE4',
+              ink: '#1E1B2E',
+              muted: '#57536B',
+              purple: '#7C5DFA',
+              purpleHover: '#6948EA',
+              purpleDark: '#5335C9',
+              purpleLight: '#EFEAFF',
+              red: '#C26D6D',
+              redHover: '#B85D61',
+              redDark: '#9E4B4F',
+              redLight: '#F9ECEC',
+              mist: '#EDE9FE',
+              lavender: '#F5F3FF'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #F5F3FA;
+      color: #1E1B2E;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #F5F3FA;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .hero-mist-gradient {
+      background: linear-gradient(180deg, #ECE6FF 0%, #F7F4FD 68%, #F5F3FA 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .sync-pulse {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen pb-24 text-arirang-ink antialiased selection:bg-arirang-purple selection:text-white">
+
+  <!-- Tilted 30-Deg Separated BTS / ARMY / Official ARIRANG Three-Circle / Swim Pixel Watermark Background -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <svg class="h-full w-full text-purple-950 opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="bts-tilted-30-watermark" width="440" height="440" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+          <!-- 1. Separated BTS Door Emblem -->
+          <g transform="translate(28, 30)" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linejoin="round">
+            <polygon points="0,0 16,6 16,42 0,48" />
+            <polygon points="22,6 38,0 38,48 22,42" />
+          </g>
+
+          <!-- 2. Separated ARMY Shield Door Emblem -->
+          <g transform="translate(132, 28)" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linejoin="round">
+            <path d="M18 0L34 7V26C34 38 25 45 18 49C11 45 2 38 2 26V7L18 0Z" />
+            <line x1="18" y1="2" x2="18" y2="47" />
+          </g>
+
+          <!-- 3. Faithful Official ARIRANG Three-Circle Emblem -->
+          <g transform="translate(232, 32)">
+            <defs>
+              <mask id="wm-arirang-m1">
+                <rect width="32" height="32" fill="black" />
+                <circle cx="16" cy="16" r="14" fill="white" />
+                <circle cx="16" cy="16" r="3.6" fill="black" />
+              </mask>
+              <mask id="wm-arirang-m2">
+                <rect width="32" height="32" fill="black" />
+                <circle cx="16" cy="16" r="14" fill="white" />
+                <path d="M1 10.2Q16 6.2 31 10.2L31 13.4Q16 10.2 1 13.4Z" fill="black" />
+                <path d="M1 18.6Q16 21.8 31 18.6L31 21.8Q16 25.8 1 21.8Z" fill="black" />
+              </mask>
+              <mask id="wm-arirang-m3">
+                <rect width="32" height="32" fill="black" />
+                <circle cx="16" cy="16" r="14" fill="white" />
+                <path d="M1 10.2Q16 6.2 31 10.2L31 13.4Q16 10.2 1 13.4Z" fill="black" />
+                <path d="M1 18.6Q16 21.8 31 18.6L31 21.8Q16 25.8 1 21.8Z" fill="black" />
+                <rect x="14.6" y="10.5" width="2.8" height="11" fill="black" />
+              </mask>
+            </defs>
+            <circle cx="16" cy="16" r="14" fill="currentColor" mask="url(#wm-arirang-m1)" />
+            <g transform="translate(34, 0)">
+              <circle cx="16" cy="16" r="14" fill="currentColor" mask="url(#wm-arirang-m2)" />
+            </g>
+            <g transform="translate(68, 0)">
+              <circle cx="16" cy="16" r="14" fill="currentColor" mask="url(#wm-arirang-m3)" />
+            </g>
+          </g>
+
+          <!-- 4. ARMY Bomb Outline -->
+          <g transform="translate(38, 165)" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="17" />
+            <circle cx="24" cy="24" r="4.5" />
+            <path d="M12 12L17 17M36 12L31 17M12 36L17 31M36 36L31 31" />
+            <path d="M18 40H30L28 64H20L18 40Z" />
+          </g>
+
+          <!-- 5. Pixel Swim Swimmer Silhouette -->
+          <g transform="translate(240, 175)" fill="currentColor" shape-rendering="crispEdges">
+            <rect x="14" y="0" width="8" height="8" />
+            <rect x="6" y="8" width="22" height="8" />
+            <rect x="0" y="12" width="6" height="4" />
+            <rect x="28" y="10" width="6" height="4" />
+            <rect x="2" y="20" width="38" height="4" />
+            <rect x="8" y="26" width="30" height="3" />
+          </g>
+
+          <!-- 6. Musical Notes & Sparkle -->
+          <g transform="translate(132, 305)" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 34V10L28 6V30" />
+            <circle cx="8" cy="34" r="4" />
+            <circle cx="24" cy="30" r="4" />
+            <path d="M52 14L54 19L59 21L54 23L52 28L50 23L45 21L50 19L52 14Z" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#bts-tilted-30-watermark)" />
+    </svg>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] rounded-2xl bg-arirang-ink px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg transition-all duration-200">
+    <span id="toast-message">已更新</span>
+  </div>
+
+  <!-- Misty Lavender-Purple Hero Header -->
+  <header class="relative z-10 hero-mist-gradient border-b border-arirang-border">
+    <div class="mx-auto max-w-2xl px-4 pt-4 pb-4">
+      <!-- Top Status Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/90 border border-arirang-border px-3 py-1 text-[11px] font-bold tracking-wider text-arirang-ink">
+          <!-- Faithful Official ARIRANG Three-Circle Emblem in Morandi Red -->
+          <svg width="46" height="14" viewBox="0 0 100 32" aria-label="ARIRANG 官方三圈標誌" class="shrink-0">
+            <defs>
+              <mask id="hero-arirang-m1">
+                <rect width="32" height="32" fill="black" />
+                <circle cx="16" cy="16" r="15" fill="white" />
+                <circle cx="16" cy="16" r="3.8" fill="black" />
+              </mask>
+              <mask id="hero-arirang-m2">
+                <rect width="32" height="32" fill="black" />
+                <circle cx="16" cy="16" r="15" fill="white" />
+                <path d="M0 10.2Q16 5.8 32 10.2L32 13.5Q16 9.8 0 13.5Z" fill="black" />
+                <path d="M0 18.5Q16 22.2 32 18.5L32 21.8Q16 26.2 0 21.8Z" fill="black" />
+              </mask>
+              <mask id="hero-arirang-m3">
+                <rect width="32" height="32" fill="black" />
+                <circle cx="16" cy="16" r="15" fill="white" />
+                <path d="M0 10.2Q16 5.8 32 10.2L32 13.5Q16 9.8 0 13.5Z" fill="black" />
+                <path d="M0 18.5Q16 22.2 32 18.5L32 21.8Q16 26.2 0 21.8Z" fill="black" />
+                <rect x="14.5" y="10.2" width="3" height="11.6" fill="black" />
+              </mask>
+            </defs>
+            <circle cx="16" cy="16" r="15" fill="#C26D6D" mask="url(#hero-arirang-m1)" />
+            <g transform="translate(34, 0)">
+              <circle cx="16" cy="16" r="15" fill="#C26D6D" mask="url(#hero-arirang-m2)" />
+            </g>
+            <g transform="translate(68, 0)">
+              <circle cx="16" cy="16" r="15" fill="#C26D6D" mask="url(#hero-arirang-m3)" />
+            </g>
+          </svg>
+          <span>BTS THE CITY · ARIRANG</span>
+          <!-- Zero-External-Asset BTS Swim Pixel Swimmer -->
+          <span class="inline-flex items-center gap-1 rounded-full bg-arirang-purpleLight px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">
+            <svg width="24" height="12" viewBox="0 0 12 6" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="0" width="2" height="2" fill="#5335C9" />
+              <rect x="2" y="2" width="6" height="2" fill="#C26D6D" />
+              <rect x="0" y="2" width="2" height="1" fill="#5335C9" />
+              <rect x="8" y="1" width="2" height="1" fill="#5335C9" />
+              <rect x="0" y="4" width="12" height="1" fill="#38BDF8" />
+              <rect x="1" y="5" width="10" height="1" fill="#7DD3FC" />
+            </svg>
+            <span>SWIM</span>
+          </span>
+        </div>
+
+        <div id="sync-status-badge" class="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-arirang-border px-2.5 py-1 text-[11px] font-semibold text-arirang-muted">
+          <span id="sync-dot" class="h-2 w-2 rounded-full bg-emerald-500 sync-pulse"></span>
+          <span id="sync-text">雲端同步連線中...</span>
+        </div>
+      </div>
+
+      <!-- Main Title, Subtitle & Single Device-Local Bias Photo Polaroid -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight text-arirang-ink leading-snug">
+            <span class="block">BTS THE CITY 'ARIRANG'</span>
+            <span class="block">2026逮丸郎出發SG</span>
+            <span class="block">(12/16–12/20)</span>
+          </h1>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-arirang-muted leading-relaxed">
+            <span class="block">12/15 左營高鐵出發 · 12/16–12/20 新加坡｜</span>
+            <span class="block">住 Travelodge Harbourfront</span>
+          </p>
+        </div>
+
+        <!-- Local-Only Bias Photo Polaroid -->
+        <div class="shrink-0 rounded-2xl border border-arirang-border bg-white p-1.5 shadow-sm w-[76px] sm:w-24">
+          <label for="bias-photo-input" class="block cursor-pointer group">
+            <div class="relative aspect-square w-full overflow-hidden rounded-xl bg-arirang-lavender flex items-center justify-center">
+              <img id="bias-photo-img" alt="我的本命照片預覽" class="hidden h-full w-full object-cover" />
+              <div id="bias-photo-placeholder" class="text-center px-1 leading-tight">
+                <div class="text-base">💜</div>
+                <div class="mt-0.5 text-[10px] font-bold text-arirang-ink">我的本命</div>
+                <div class="text-[9px] text-arirang-muted">點此選照</div>
+              </div>
+            </div>
+            <div class="mt-1 text-center text-[10px] font-bold text-arirang-purpleDark">
+              我的本命 💜
+            </div>
+          </label>
+          <input id="bias-photo-input" type="file" accept="image/*" class="hidden" />
+          <button type="button" id="clear-bias-photo-btn" class="mt-1 hidden w-full rounded-lg bg-arirang-redLight py-0.5 text-[9px] font-bold text-arirang-redDark hover:opacity-80">清除照片</button>
+        </div>
+      </div>
+
+      <!-- Dual Quick Action Buttons (Mobile-Safe Wrapping on 375px) -->
+      <div class="mt-3.5 grid grid-cols-2 gap-2">
+        <a href="https://sg-bts-checklist.tiiny.site/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-2xl border border-arirang-border bg-white px-2.5 py-2.5 text-center text-xs font-bold text-arirang-ink shadow-sm hover:border-arirang-purple hover:text-arirang-purpleDark active:scale-[0.98] transition leading-tight">
+          <span>🧳 舒茜老師行李待辦檢核 ↗</span>
+        </a>
+        <a href="https://liff.line.me/1655320992-Y8GowEpw/g/aoFtY9JgCKh8ffhcEJKW7L" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-2xl border border-arirang-purple/30 bg-arirang-purpleLight px-2.5 py-2.5 text-center text-xs font-bold text-arirang-purpleDark shadow-sm hover:bg-arirang-purple hover:text-white active:scale-[0.98] transition leading-tight">
+          <span>💰 LINE分帳 ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Single-Row 5-Tab Navigation (Calibrated Height 66px) -->
+  <nav aria-label="主分頁導覽" class="sticky top-0 z-40 h-[66px] border-b border-arirang-border bg-white/95 backdrop-blur-md shadow-sm flex items-center">
+    <div class="mx-auto w-full max-w-2xl px-2.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-tab="prepvote" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-purple text-white shadow-sm leading-tight">
+          <span>📋</span>
+          <span>行前＆投票</span>
+        </button>
+        <button type="button" data-tab="itinerary" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-bg text-arirang-ink hover:bg-arirang-purpleLight leading-tight">
+          <span>📅</span>
+          <span>5日行程</span>
+        </button>
+        <button type="button" data-tab="concert" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-bg text-arirang-ink hover:bg-arirang-purpleLight leading-tight">
+          <span>🎤</span>
+          <span>演唱會</span>
+        </button>
+        <button type="button" data-tab="stamps" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-bg text-arirang-ink hover:bg-arirang-purpleLight leading-tight">
+          <span>📍</span>
+          <span>集章地圖</span>
+        </button>
+        <button type="button" data-tab="info" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-bg text-arirang-ink hover:bg-arirang-purpleLight leading-tight">
+          <span>🧭</span>
+          <span>實用資訊</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="relative z-10 mx-auto max-w-2xl px-4 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 📋 行前＆投票 (PORTALS + DAY 0 + NOTICE + POLLS + WISH) -->
+    <!-- ========================================================= -->
+    <section id="tab-prepvote" class="tab-panel space-y-4">
+      <!-- 1. Official Portals & Tools Grid (Topmost) -->
+      <div class="rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black text-arirang-ink">行前核心工具與官方傳送門</h2>
+          <span class="rounded-full bg-arirang-redLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-redDark">出發前必辦</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="https://eservices.ica.gov.sg/sgarrivalcard" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl border border-arirang-red/30 bg-arirang-redLight/60 p-3.5 hover:border-arirang-red transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold text-arirang-redDark">🛂 新加坡電子入境卡 ↗</span>
+              <span class="rounded-full bg-arirang-red px-2 py-0.5 text-[9px] font-bold text-white shrink-0">12/14 開放</span>
+            </div>
+            <div class="mt-1.5 text-[11px] text-arirang-ink/85 leading-relaxed">SG Arrival Card：<strong>登機前 72 小時內</strong>線上免費填寫</div>
+          </a>
+
+          <a href="https://bts-popup-booking.venue.zone/en/27/singapore-2026/booking/date" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl bg-arirang-bg p-3.5 hover:bg-arirang-purpleLight/50 transition">
+            <div class="text-xs font-bold text-arirang-ink">🛍️ BTS POP-UP 官方預約刷票網 ↗</div>
+            <div class="mt-1.5 text-[11px] text-arirang-muted leading-relaxed">動態 QR code 入場（截圖無效）、限時 30 分鐘；張約 16:30、瀚約 20:00</div>
+          </a>
+        </div>
+
+        <!-- Weverse Go Download Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-arirang-bg p-3">
+          <div class="text-xs font-bold text-arirang-ink">
+            📱 Weverse Go App（掃碼後務必按<span class="text-arirang-redDark">【領取】</span>）：
+          </div>
+          <div class="flex gap-1.5">
+            <a href="https://apps.apple.com/us/app/weverse-go/id6830565311?l=zh-Hant-TW" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-arirang-border px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:border-arirang-purple">iOS 下載 ↗</a>
+            <a href="https://play.google.com/store/details?id=co.weverse.weversego" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white border border-arirang-border px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:border-arirang-purple">Android 下載 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DAY 0 Collapsible Details: 12/15 Night HSR Zuoying -> Taoyuan Airport MRT T2 -->
+      <details class="rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-block rounded-full bg-arirang-purple px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 0 · 12/15（週二）晚間出發</span>
+            <h2 class="mt-1.5 text-base font-black text-arirang-ink leading-snug">左營高鐵 → 桃園機捷 → 桃機 T2 關鍵轉乘</h2>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
+            <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">轉乘空檔 26 分鐘</span>
+            <span class="text-[11px] font-bold text-arirang-purpleDark">
+              <span class="group-open:hidden">展開 ▾</span>
+              <span class="hidden group-open:inline">收合 ▴</span>
+            </span>
+          </div>
+        </summary>
+
+        <div class="mt-3 pt-3 border-t border-arirang-border">
+          <ol class="space-y-3 border-l-2 border-arirang-purple/30 ml-2 pl-4 text-xs sm:text-sm">
+            <li class="relative">
+              <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+              <div class="font-bold text-arirang-purpleDark">21:55 高鐵左營站發車（0696 車次）</div>
+              <p class="text-xs text-arirang-muted mt-0.5">建議 21:30 前抵達左營高鐵站整裝會合。</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+              <div class="font-bold text-arirang-purpleDark">23:38 抵達高鐵桃園站 → 直奔機捷 A18 站</div>
+              <p class="text-xs text-arirang-muted mt-0.5">下車依指標走連通道前往 <strong>機捷 A18 高鐵桃園站</strong>，趕上 <strong>00:04 末班普通車</strong>。</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-arirang-purple"></span>
+              <div class="font-bold text-arirang-purpleDark">00:04 末班機捷 → 00:22 抵達 A13 桃機第二航廈 (T2)</div>
+              <p class="text-xs text-arirang-muted mt-0.5">抵達 T2 休息等待清晨星宇航空 JX771（08:25 起飛）開櫃報到。</p>
+            </li>
+          </ol>
+
+          <div class="mt-3.5 rounded-xl bg-arirang-redLight/80 border-l-4 border-arirang-red p-3 text-xs text-arirang-ink leading-relaxed">
+            <strong class="text-arirang-redDark">🚕 末班機捷錯過備案：</strong>若高鐵誤點超過 15 分鐘趕不上 00:04 末班機捷，4 人直接於高鐵桃園站外搭<strong>計程車 / Uber</strong> 進 T2（車程約 15–20 分鐘）。
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Pending Decisions & Notice Board (📌 待決定公告區) -->
+      <div class="rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-arirang-border pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">📌 待決定公告區</span>
+            <h2 class="text-base font-black text-arirang-ink">目前還沒拍板／待確認總表</h2>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-arirang-border text-arirang-muted">
+                <th class="py-2 pr-2 font-bold">時段</th>
+                <th class="py-2 pr-2 font-bold">待決定項目</th>
+                <th class="py-2 font-bold text-right">建議處理</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-arirang-border/70">
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-arirang-purpleDark align-top">Day 2 演唱會</td>
+                <td class="py-2.5 pr-2 font-medium text-arirang-ink">婷的票區／排數／座位號登錄</td>
+                <td class="py-2.5 text-right align-top"><button type="button" id="jump-ting-seat-btn" class="rounded-lg bg-arirang-purpleLight px-2 py-1 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">前往填寫 →</button></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 環球</td>
+                <td class="py-2.5 pr-2 font-medium text-arirang-ink">USS 快速通關 ＆ 晚上是否留園看 21:00 煙火</td>
+                <td class="py-2.5 text-arirang-purpleDark font-semibold text-right align-top">入園後滾動決定</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 / 4 穿搭</td>
+                <td class="py-2.5 pr-2 font-medium text-arirang-ink">哪天穿 BTS 吊嘎＋薄罩衫（建議 Day 4）</td>
+                <td class="py-2.5 text-arirang-muted font-semibold text-right align-top">現場彈性決定</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 白天</td>
+                <td class="py-2.5 pr-2 font-medium text-arirang-ink">睡飽省力版 vs. 飛禽公園鳥園 vs. 市區集章</td>
+                <td class="py-2.5 text-arirang-muted font-semibold text-right align-top">待投票／看體力</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 傍晚</td>
+                <td class="py-2.5 pr-2 font-medium text-arirang-ink">美術館 POP-UP 預約確認 ＆ 20:00 場次取捨</td>
+                <td class="py-2.5 text-arirang-redDark font-bold text-right align-top">出發前必確認</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 晚上</td>
+                <td class="py-2.5 pr-2 font-medium text-arirang-ink">聖淘沙 Rave & Drone 無人機派對購票人數</td>
+                <td class="py-2.5 text-arirang-redDark font-bold text-right align-top">趕得上秀再買</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. Real-Time Group Polls Header & Cards -->
+      <div class="rounded-2xl border border-arirang-border bg-white p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark uppercase tracking-wider">REAL-TIME GROUP POLL</span>
+            <h2 class="mt-1 text-base sm:text-lg font-black text-arirang-ink">四人待定行程即時投票</h2>
+          </div>
+          <button type="button" id="copy-share-link-btn" class="inline-flex items-center gap-1 rounded-xl border border-arirang-purple/30 bg-arirang-purpleLight px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white active:scale-95 transition">
+            <span>🔗 複製投票連結</span>
+          </button>
+        </div>
+        <p class="mt-2 text-xs text-arirang-muted leading-relaxed">
+          預設皆為<strong>未表態</strong>，直接點擊各自名字下方的立體按鈕「<strong>要去</strong>」或「<strong>不去</strong>」即可即時同步票數。
+        </p>
+      </div>
+
+      <!-- Poll Cards Container -->
+      <div id="polls-container" class="space-y-3.5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- 5. Lightweight Collapsible Wish Pool (✨ 許願池) -->
+      <details id="wish-pool-section" class="rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="rounded-full bg-arirang-purple px-2.5 py-0.5 text-[11px] font-bold text-white shrink-0">✨ 許願池</span>
+            <span class="text-sm sm:text-base font-black text-arirang-ink truncate">四人想買／想逛許願清單</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="wish-count-badge" class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">0 項</span>
+            <span class="text-xs font-bold text-arirang-purpleDark">
+              <span class="group-open:hidden">展開 ▾</span>
+              <span class="hidden group-open:inline">收合 ▴</span>
+            </span>
+          </div>
+        </summary>
+
+        <div class="mt-3 pt-3 border-t border-arirang-border space-y-3">
+          <p class="text-xs text-arirang-muted leading-relaxed">
+            輸入地標關鍵字（如樟宜、濱海灣花園、聖淘沙、鳥園、烏節、中峇魯、美術館）自動建議順路天數，完成打勾自動排下方。
+          </p>
+
+          <!-- Input Form -->
+          <form id="wish-form" class="space-y-2 rounded-xl bg-arirang-bg p-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="wish-input" type="text" placeholder="例如：買國家磁鐵、喝 CHAGEE..." class="flex-1 rounded-xl border border-arirang-border bg-white px-3 py-2 text-xs font-medium text-arirang-ink focus:border-arirang-purple focus:outline-none" />
+              <div class="flex gap-2">
+                <select id="wish-day-select" class="flex-1 sm:flex-none rounded-xl border border-arirang-border bg-white px-2.5 py-2 text-xs font-bold text-arirang-ink focus:border-arirang-purple focus:outline-none">
+                  <option value="auto">💡 自動建議</option>
+                  <option value="不限">不限天數</option>
+                  <option value="Day 1 (12/16)">Day 1 (12/16)</option>
+                  <option value="Day 2 (12/17)">Day 2 (12/17)</option>
+                  <option value="Day 3 (12/18)">Day 3 (12/18)</option>
+                  <option value="Day 4 (12/19)">Day 4 (12/19)</option>
+                  <option value="Day 5 (12/20)">Day 5 (12/20)</option>
+                </select>
+                <button type="submit" class="rounded-xl bg-arirang-purple px-4 py-2 text-xs font-bold text-white hover:bg-arirang-purpleHover active:scale-95 transition shrink-0">
+                  ＋ 新增
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Keyword Auto-Suggestion Preview -->
+            <div id="wish-auto-preview" class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+              <span id="wish-auto-text" class="font-semibold text-arirang-purpleDark">💡 順路建議：輸入關鍵字自動配對</span>
+              <button type="button" id="wish-auto-jump-btn" class="hidden rounded-lg bg-arirang-purpleLight px-2 py-0.5 font-bold text-arirang-purpleDark hover:bg-purple-200">前往該天 ↗</button>
+            </div>
+          </form>
+
+          <!-- Wish Items List -->
+          <div id="wish-list-container" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 📅 5日行程 (STAY DURATIONS + USS GUIDE + ROLLING)  -->
+    <!-- ========================================================= -->
+    <section id="tab-itinerary" class="tab-panel hidden space-y-5">
+      <!-- Quick Jump Date Bar (Calibrated Sticky Offset top-[66px]) -->
+      <div class="sticky top-[66px] z-30 -mx-4 bg-arirang-bg/95 px-4 py-2 backdrop-blur-md border-b border-arirang-border">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <a href="#day-1" class="shrink-0 rounded-full border border-arirang-border bg-white px-2.5 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">12/16</a>
+          <a href="#day-2" class="shrink-0 rounded-full border border-arirang-border bg-white px-2.5 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">12/17</a>
+          <a href="#day-3" class="shrink-0 rounded-full border border-arirang-border bg-white px-2.5 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">12/18</a>
+          <a href="#day-4" class="shrink-0 rounded-full border border-arirang-border bg-white px-2.5 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">12/19</a>
+          <a href="#day-5" class="shrink-0 rounded-full border border-arirang-border bg-white px-2.5 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">12/20</a>
+          <button type="button" id="jump-wishpool-btn" class="shrink-0 rounded-full bg-arirang-purpleLight px-3 py-1 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">✨ 許願池</button>
+        </div>
+      </div>
+
+      <!-- DAY 1 -->
+      <article id="day-1" class="scroll-mt-32 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-arirang-purple px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 1</span>
+              <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">節奏：輕鬆不趕路</span>
+            </div>
+            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/16（三）抵達首日｜Jewel 首章 → 6人座大車 → 濱海灣單向夜景</h2>
+            <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
+              👗 穿搭：薄外套 / SWIM 外套
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Raffles+Place+MRT+Singapore&destination=Supertree+Grove+Gardens+by+the+Bay+Singapore&waypoints=Merlion+Park+Singapore|The+Helix+Bridge+Singapore|Marina+Bay+Sands+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-arirang-purpleLight px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+            🗺️ 晚間單向路線
+          </a>
+        </div>
+
+        <ol class="mt-4 space-y-4 border-l-2 border-arirang-purple/25 ml-2 pl-4">
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+            <div class="text-xs font-bold text-arirang-purpleDark">08:25 – 13:25（出關順延約 30 分鐘）</div>
+            <div class="font-bold text-sm mt-0.5">星宇航空 JX771 桃園飛抵樟宜機場 T2</div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">從 <strong>T2 走冷氣連通空橋步行 5–10 分鐘</strong>即可直達 Jewel（<strong>Skytrain 不停靠 Jewel</strong>）。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-redDark">14:30 – 16:00 · 集章 #1</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 建議停留 1.5 小時</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">Jewel 星耀樟宜 4F 寶可夢中心樓下 BTS 集章</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">在 4F 寶可夢中心樓下掃首枚 Weverse Go 數位集章（開 GPS、掃完務必按【領取】），同層可順逛寶可夢中心。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-purpleDark">16:00 – 18:15</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 入住整裝約 1.5 小時</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">叫 6 人座大車（MaxiCab / GrabCar 6）直達飯店入住</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Travelodge+Harbourfront+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">車程約 25–30 分鐘；放好行李、休息換輕裝再出門。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-redDark">18:30 – 22:00 · 集章 #2</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 散步＋花園約 3–3.5 小時</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">濱海灣單向夜景 → 濱海灣花園 21:35 超級樹特別場</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Supertree+Grove+Gardens+by+the+Bay+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">搭地鐵 NE 線到 Raffles Place，走<strong>單向順路路線（魚尾獅 → 雙螺旋橋 → 金沙 → 濱海灣花園看 21:35 特別場，花園超級樹區約待 1～1.5 小時）</strong>並掃數位集章；散場從 Bayfront 站搭地鐵回飯店。</p>
+          </li>
+        </ol>
+      </article>
+
+      <!-- DAY 2 -->
+      <article id="day-2" class="scroll-mt-32 rounded-2xl border border-arirang-red/40 bg-white p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-arirang-red px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 2 · D-DAY</span>
+              <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">上午留白養體力</span>
+            </div>
+            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/17（四）主戰場｜BTS WORLD TOUR 'ARIRANG' 演唱會日</h2>
+            <div class="mt-1.5 inline-block rounded-lg bg-arirang-redLight px-2.5 py-1 text-xs font-semibold text-arirang-redDark">
+              👗 穿搭：幼幼園主題穿搭
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Travelodge+Harbourfront+Singapore&destination=National+Stadium+Singapore&waypoints=VivoCity+Singapore|Kallang+Wave+Mall+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-arirang-redLight px-3 py-1.5 text-xs font-bold text-arirang-redDark hover:bg-arirang-red hover:text-white transition">
+            🗺️ 本日多點路線
+          </a>
+        </div>
+
+        <ol class="mt-4 space-y-4 border-l-2 border-arirang-purple/25 ml-2 pl-4">
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-arirang-purpleDark">上午 10:30 – 13:30</span>
+              <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 自由睡飽至 13:30</span>
+            </div>
+            <div class="font-bold text-sm mt-0.5">睡飽吃早午餐保留體力，整理隨身小包</div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">隨身小包嚴格限制 <strong>≤ 35×20×30 cm</strong>，禁帶專業相機（相機放飯店）、長柄傘、自拍棒與外食飲料。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-redDark">14:00 – 17:30 · 集章 #3</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 拍照＋晚餐約 3–3.5 小時</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">MRT 環線直達 Stadium 站 (CC6) → Feel Alive Zone 拍照集章</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=National+Stadium+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">地鐵環線免轉車約 25 分鐘直達；逛河濱步道打卡牆＋掃數位集章，晚餐在旁邊 Kallang Wave Mall 先吃飽。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-arirang-redDark">17:30 安檢進場 → 19:00 開唱 → 散場宵夜</span>
+              <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 進場＋演出約 4 小時</span>
+            </div>
+            <div id="itin-seat-line" class="font-bold text-sm mt-0.5">席位：張・瀚・舒 PB13 區 9 排</div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed"><strong>19:00 開唱</strong>（屋頂燈光若 19:30 亮起<strong>需等散場後再看</strong>）。宵夜建議在場館旁 <strong>Kallang Wave Mall</strong> 解決；回程直接搭<strong>環線（Circle Line）從 Stadium (CC6) 直達 HarbourFront (CC29)</strong>。</p>
+          </li>
+        </ol>
+      </article>
+
+      <!-- DAY 3 -->
+      <article id="day-3" class="scroll-mt-32 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-arirang-purple px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 3</span>
+              <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">彈性選擇：留園看煙火 vs. 玩夠提早走</span>
+            </div>
+            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/18（五）海島全日｜新加坡環球影城（含最新小小兵樂園）</h2>
+            <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
+              👗 穿搭：ARIRANG 球衣 或 自由穿搭 / BTS 吊嘎
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Travelodge+Harbourfront+Singapore&destination=Resorts+World+Convention+Centre+Singapore&waypoints=Universal+Studios+Singapore|Palawan+Beach+Sentosa" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-arirang-purpleLight px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+            🗺️ 本日多點路線
+          </a>
+        </div>
+
+        <ol class="mt-4 space-y-4 border-l-2 border-arirang-purple/25 ml-2 pl-4">
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-purpleDark">09:30 出發入園（上午不另外排景點）</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 停留 7–11.5 小時</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">新加坡環球影城（最新小小兵樂園 Minion Land ＋ 變形金剛 ＋ 木乃伊）</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Universal+Studios+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">從 VivoCity 3F 搭聖淘沙捷運（5 分鐘）直達（留意《侏羅紀河流探險》與《多話驢耍寶秀》維修關閉）。</p>
+
+            <!-- Collapsible USS Quick Cheat Sheet + Original Guide Link -->
+            <details class="mt-2.5 rounded-xl bg-arirang-lavender/70 p-3 text-xs">
+              <summary class="cursor-pointer font-bold text-arirang-purpleDark list-none flex items-center justify-between gap-2">
+                <span>🎢 必玩路線＆省時間小抄（點此展開）</span>
+                <span class="text-[11px] shrink-0">展開 ▾</span>
+              </summary>
+              <div class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 text-arirang-ink/90 leading-relaxed">
+                <div>• <strong>一開園先衝（最新園區）</strong>：<strong>Illumination's Minion Land 小小兵樂園</strong>（神偷奶爸小小兵鬧翻天 3D、Buggie Boogie 派對旋轉木馬）。</div>
+                <div>• <strong>經典必玩 3 強</strong>：<strong>變形金剛 3D 對決</strong>（Sci-Fi City）、<strong>木乃伊復仇記</strong>（古埃及室內高速雲霄飛車）、<strong>太空堡壘雙軌雲霄飛車</strong>。</div>
+                <div>• <strong>輕鬆可愛不暈車</strong>：<strong>鞋貓劍客歷險記</strong>（遙遠王國）、<strong>芝麻街義大利麵太空戰</strong>（紐約區室內吹冷氣）。</div>
+                <div>• <strong>免買快通省時間絕招</strong>：熱門設施善用 <strong>Single Rider 單人快速通道</strong>，排隊常能砍半；自帶空水瓶園內廁所外皆可免費裝水。</div>
+                <div class="pt-1">
+                  <a href="https://www.hashcorner.com/zh/travel/singapore/universal-studios-singapore/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-white border border-arirang-border px-2.5 py-1 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+                    <span>📖 查看 HashCorner 完整圖文攻略 ↗</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- Flexible Day 3 Exit Mode Switcher -->
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="rounded-xl bg-arirang-bg p-3 space-y-2.5">
+              <div class="text-xs font-bold text-arirang-ink">🎢 下午 16:00 園內滾動決定（點擊切換離園節奏）：</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-d3mode="early" class="d3-mode-btn rounded-xl px-2 py-2 text-xs font-bold transition bg-arirang-purple text-white leading-tight">
+                  🌿 玩夠提早離園
+                </button>
+                <button type="button" data-d3mode="fireworks" class="d3-mode-btn rounded-xl px-2 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+                  🎆 留園看 21:00 煙火
+                </button>
+              </div>
+              <div id="day3-mode-box">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-redDark">離園後順路 · 集章 #4/#7</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 建議停留 45–60 分鐘</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">聖淘沙名勝世界會議中心免預約 POP-UP / Fan Village / 海灘集章</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Resorts+World+Convention+Centre+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">出大門步行 3–5 分鐘即達（Fan Village 開放至 22:00）；回程若單軌排隊人潮多，直接走<strong>聖淘沙跨海步道步行 10–15 分鐘回 VivoCity</strong>。</p>
+          </li>
+        </ol>
+      </article>
+
+      <!-- DAY 4 -->
+      <article id="day-4" class="scroll-mt-32 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-arirang-purple px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 4</span>
+              <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">滾動式調整日</span>
+            </div>
+            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/19（六）白天彈性三選一 ⇄ 市政區雙館 ⇄ 傍晚分流</h2>
+            <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
+              👗 穿搭：建議排入「吊嘎」＋薄罩衫/防曬
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Orchard+Central+Singapore&destination=Palawan+Beach+Sentosa&waypoints=National+Gallery+Singapore|National+Museum+of+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-arirang-purpleLight px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+            🗺️ 市政區路線
+          </a>
+        </div>
+
+        <!-- Daytime 3-Way Rolling Plan Switcher (375px Safe Wrapping) -->
+        <div class="mt-4 rounded-xl bg-arirang-lavender/60 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-xs font-bold text-arirang-purpleDark">☀️ 白天 10:00 – 16:00 滾動式三選一（看前晚環球體力決定）：</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-d4day="relaxed" class="d4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-arirang-purple text-white leading-tight">
+              😴 選項 A<br><span class="text-[10px] font-normal">睡飽省力版</span>
+            </button>
+            <button type="button" data-d4day="bird" class="d4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+              🦜 選項 B<br><span class="text-[10px] font-normal">鳥園＋張先走</span>
+            </button>
+            <button type="button" data-d4day="city" class="d4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+              🛍️ 選項 C<br><span class="text-[10px] font-normal">市區集章版</span>
+            </button>
+          </div>
+          <div id="day4-daytime-box">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Afternoon National Gallery + Museum Dance Mirror -->
+        <div class="mt-3.5 rounded-xl bg-arirang-bg p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-arirang-purpleDark">16:00 – 19:30｜市政區兩大館集章點</span>
+                <span class="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 美術館 30 分 ＋ 博物館 1–1.5 小時</span>
+              </div>
+              <div class="mt-1 font-bold text-sm text-arirang-ink">國家美術館 POP-UP ⇄ 新加坡國家博物館 Dance Mirror（步行僅 8–10 分鐘）</div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=National+Museum+of+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-white border border-arirang-border px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:border-arirang-purple">📍 博物館</a>
+          </div>
+          <p class="text-xs text-arirang-muted leading-relaxed">
+            新加坡國家博物館（Stamford Gallery）新增互動式舞蹈鏡面裝置＋Weverse Go 數位集章點（#6），兩館都在同一區、冷氣強又方便休息。
+          </p>
+        </div>
+
+        <!-- Evening 3-Group Route Switcher (375px Safe Wrapping) -->
+        <div class="mt-3.5 rounded-xl bg-arirang-bg p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-bold text-arirang-ink">🌙 傍晚至晚間三組動線切換器</span>
+            <a href="https://bts-popup-booking.venue.zone/en/27/singapore-2026/booking/date" target="_blank" rel="noopener noreferrer" class="rounded-full bg-arirang-purple px-2.5 py-0.5 text-[10px] font-bold text-white">刷 POP-UP 釋出 ↗</a>
+          </div>
+          <p class="text-[11px] text-arirang-muted mb-2.5">
+            依預約時段拆成三組動線（點擊下方按鈕查看各自細節與注意事項）：
+          </p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-route="routeA" class="route-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-arirang-purple text-white leading-tight">
+              組別 A<br><span class="text-[10px] font-normal">不去 POP-UP</span>
+            </button>
+            <button type="button" data-route="routeB" class="route-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+              組別 B（張）<br><span class="text-[10px] font-normal">16:30 POP-UP</span>
+            </button>
+            <button type="button" data-route="routeC" class="route-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+              組別 C（瀚）<br><span class="text-[10px] font-normal">20:00 POP-UP</span>
+            </button>
+          </div>
+          <div id="day4-route-box" class="mt-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article id="day-5" class="scroll-mt-32 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-arirang-purple px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 5</span>
+              <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">先託運再輕鬆逛</span>
+            </div>
+            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/20（日）退房返程｜先託運再兩手空空逛 Jewel 回家</h2>
+            <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
+              👗 穿搭：寬鬆舒適衣物＋機上備 SWIM 外套
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Travelodge+Harbourfront+Singapore&destination=Singapore+Changi+Airport+Terminal+2&waypoints=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-arirang-purpleLight px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+            🗺️ 本日多點路線
+          </a>
+        </div>
+
+        <ol class="mt-4 space-y-4 border-l-2 border-arirang-purple/25 ml-2 pl-4">
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+            <div class="text-xs font-bold text-arirang-purpleDark">11:00 – 11:30 退房出發</div>
+            <div class="font-bold text-sm mt-0.5">搭 6 人座大車前往樟宜機場 T2（車程約 25–30 分鐘）</div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">4 人＋戰利品行李建議直接叫 6 人座大車前往 T2。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-arirang-redDark">12:00 – 12:30（先辦報到託運）</span>
+              <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 報到託運約 30 分鐘</span>
+            </div>
+            <div class="font-bold text-sm mt-0.5">eTRS 自助退稅登記 → 星宇航空 T2 第 12 排櫃檯託運領登機證</div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">調整順序為<strong>先託運再逛 Jewel</strong>：若有滿 <strong>S$100 退稅且要託運</strong>，先去 eTRS 自助退稅機登記，再到<strong>星宇櫃檯（第 12 排）</strong>辦理報到託運並領取紙本登機證。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-purple bg-white"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-arirang-purpleDark">12:30 – 13:30</span>
+                  <span class="rounded-md bg-arirang-bg px-1.5 py-0.5 text-[10px] font-semibold text-arirang-muted">⏱ 採買午餐約 1 小時</span>
+                </div>
+                <div class="font-bold text-sm mt-0.5">兩手空空逛 Jewel 吃午餐、最後採買與補掃集章</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed">補買斑蘭蛋糕、肉骨茶包、寶可夢中心與設計國家磁鐵。</p>
+          </li>
+
+          <li class="relative">
+            <span class="absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-arirang-red bg-arirang-red"></span>
+            <div class="text-xs font-bold text-arirang-redDark">最晚 13:30 過海關 → 14:00 前登機門安檢 → 14:45 起飛</div>
+            <div class="font-bold text-sm mt-0.5">星宇航空 JX772 返台（19:25 抵達桃園）</div>
+            <p class="mt-1 text-xs text-arirang-muted leading-relaxed"><strong>⚠️ 樟宜機場安檢設在登機門前</strong>，14:00 前務必抵達登機門並先倒空水瓶。</p>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 🎤 演唱會 (PRACTICAL 4-PERSON ENTRY ROUTES)        -->
+    <!-- ========================================================= -->
+    <section id="tab-concert" class="tab-panel hidden space-y-4">
+      <!-- Concise Quick-Jump Bar inside Concert Tab -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <a href="#concert-bag-card" class="shrink-0 rounded-full border border-arirang-border bg-white px-3 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">🎒 包袋安檢</a>
+        <a href="#concert-seat-card" class="shrink-0 rounded-full border border-arirang-border bg-white px-3 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">💺 四人進場動線</a>
+        <a href="#concert-cheer-card" class="shrink-0 rounded-full border border-arirang-border bg-white px-3 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">📣 應援詞 PDF</a>
+        <a href="#concert-supper-card" class="shrink-0 rounded-full border border-arirang-border bg-white px-3 py-1 text-xs font-bold text-arirang-ink hover:border-arirang-purple hover:text-arirang-purpleDark transition">🍜 離場宵夜</a>
+      </div>
+
+      <!-- TOPMOST: Concert & Beach Party Bag Checklist -->
+      <div id="concert-bag-card" class="scroll-mt-24 rounded-2xl border border-arirang-red/40 bg-white p-4 sm:p-5 shadow-sm space-y-3.5">
+        <div class="flex items-center justify-between gap-2 border-b border-arirang-border pb-3">
+          <div>
+            <span class="rounded-full bg-arirang-red px-2.5 py-0.5 text-[10px] font-bold text-white">12/17 演唱會 & 12/19 沙灘派對通用</span>
+            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink">🎒 進場隨身包與安檢快篩表</h2>
+          </div>
+          <span id="concert-pack-progress" class="rounded-full bg-arirang-purple px-3 py-1 text-xs font-bold text-white shrink-0">0 / 7</span>
+        </div>
+
+        <div id="concert-pack-list" class="space-y-2">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Official Security Specifications Box -->
+        <div class="rounded-xl bg-arirang-redLight/75 border-l-4 border-arirang-red p-3.5 text-xs text-arirang-ink space-y-1.5 leading-relaxed">
+          <div class="font-black text-sm text-arirang-redDark">⚠️ 新加坡場官方安檢＆包袋尺寸規定（海灘派對同標準且無寄物櫃）</div>
+          <ul class="space-y-1 list-disc pl-4 text-arirang-ink/90">
+            <li><strong>包袋尺寸上限</strong>：嚴格限制 <strong><code>≤ 35cm × 20cm × 30cm</code></strong>（必須放得進座位底下），<strong>每人限帶 1 個</strong>，現場無寄物櫃。</li>
+            <li><strong>應援牌上限</strong>：不可大於 <strong>A3 尺寸（<code>29.7cm × 43cm</code>）</strong>。</li>
+            <li><strong>水瓶與飲食</strong>：禁止外食與飲料；可帶<strong>非玻璃空水瓶</strong>（過安檢前須將瓶內液體清空）。</li>
+            <li><strong>嚴禁攝影與電子設備</strong>：禁止<strong>專業相機、各類數位相機、拍立得、底片相機、GoPro、iPad 及平板電腦、筆電</strong>、變焦鏡頭、<strong>自拍棒</strong>、腳架、穩定器（建議相機放飯店）。</li>
+            <li><strong>雨傘與其他禁帶物</strong>：<strong>禁止長柄傘</strong>（只可帶可收摺折疊傘）、各類椅子凳子、氣笛/哨子、禮物及花束、電子煙；1 樓平面層禁止使用輪椅。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cheer Lyrics PDF -->
+      <div id="concert-cheer-card" class="scroll-mt-24 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
+        <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">ARMY 應援必備</span>
+        <h3 class="mt-1.5 text-base font-black text-arirang-ink">📣 演唱會歌曲應援詞 (PDF)</h3>
+        <p class="mt-1 text-xs text-arirang-muted">建議先一鍵下載存進手機檔案，排隊與場內沒網路也能練應援！</p>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <a href="https://drive.google.com/file/d/1SsoQrHyEk3mKFjMJpBkQ6AbK0sFukmyW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-xl border border-arirang-border bg-arirang-bg px-2.5 py-2.5 text-center text-xs font-bold text-arirang-ink hover:border-arirang-purple transition">
+            <span>👀 線上預覽應援詞 ↗</span>
+          </a>
+          <a href="https://drive.google.com/uc?export=download&id=1SsoQrHyEk3mKFjMJpBkQ6AbK0sFukmyW" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 rounded-xl bg-arirang-purple px-2.5 py-2.5 text-center text-xs font-bold text-white hover:bg-arirang-purpleHover transition">
+            <span>⬇️ 一鍵直接下載 PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Practical 4-Person Seat & Gate Entry Guide -->
+      <div id="concert-seat-card" class="scroll-mt-24 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-3.5">
+        <div class="flex items-center justify-between gap-2 border-b border-arirang-border pb-2.5">
+          <h3 class="text-base font-black text-arirang-ink">💺 12/17（四）四人席位 ＆ 各自進場動線</h3>
+          <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[10px] font-bold text-arirang-muted shrink-0">19:00 開唱</span>
+        </div>
+
+        <!-- Trio Fixed Route Card -->
+        <div class="rounded-xl bg-arirang-bg p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-arirang-ink">🎟️ 張・瀚・舒（三人同區）</span>
+            <span class="rounded-full bg-arirang-purpleLight px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">Level 1 平面層動線</span>
+          </div>
+          <div class="text-sm font-black text-arirang-purpleDark">平面區 · PB13 區 · 第 9 排</div>
+          <ul class="space-y-1 text-xs text-arirang-muted list-disc pl-4 leading-relaxed">
+            <li>從 <strong>Stadium MRT (CC6) Exit B</strong> 出站後，直接沿地面層指標前往 <strong>Floor 平面層專屬安檢通道</strong>（不必走斜坡上二樓廣場）。</li>
+            <li>17:30 開始安檢進場，依現場地面標示找 <strong>PB13</strong> 入口通道入座。</li>
+          </ul>
+        </div>
+
+        <!-- Ting's Seat & Route Card -->
+        <div class="rounded-xl bg-arirang-lavender/65 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-arirang-purpleDark">🎟️ 婷（可自訂位置連動進場動線）</span>
+            <span id="ting-seat-headline" class="rounded-full bg-white border border-arirang-border px-2.5 py-0.5 text-[11px] font-bold text-arirang-ink">尚未填區號</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label for="ting-tier-select" class="block text-[10px] font-semibold text-arirang-muted mb-1">所在樓層</label>
+              <select id="ting-tier-select" class="w-full rounded-xl border border-arirang-border bg-white px-2 py-2 text-xs font-bold text-arirang-ink focus:border-arirang-purple focus:outline-none">
+                <option value="FLOOR">1F 平面區 (PA–PD)</option>
+                <option value="LOWER_1XX">1xx 下層看台</option>
+                <option value="MID_4XX">4xx 中層看台</option>
+                <option value="UPPER_6XX">6xx 高層看台</option>
+              </select>
+            </div>
+            <div>
+              <label for="ting-sec-input" class="block text-[10px] font-semibold text-arirang-muted mb-1">區域號碼</label>
+              <input id="ting-sec-input" type="text" placeholder="如 PB13 / 112" class="w-full rounded-xl border border-arirang-border bg-white px-2.5 py-2 text-xs font-bold text-arirang-ink uppercase focus:border-arirang-purple focus:outline-none" />
+            </div>
+            <div>
+              <label for="ting-row-input" class="block text-[10px] font-semibold text-arirang-muted mb-1">排數（選填）</label>
+              <input id="ting-row-input" type="text" placeholder="如 15" class="w-full rounded-xl border border-arirang-border bg-white px-2.5 py-2 text-xs font-bold text-arirang-ink focus:border-arirang-purple focus:outline-none" />
+            </div>
+            <div>
+              <label for="ting-seatnum-input" class="block text-[10px] font-semibold text-arirang-muted mb-1">座位號（選填）</label>
+              <input id="ting-seatnum-input" type="text" placeholder="如 18" class="w-full rounded-xl border border-arirang-border bg-white px-2.5 py-2 text-xs font-bold text-arirang-ink focus:border-arirang-purple focus:outline-none" />
+            </div>
+          </div>
+
+          <button type="button" id="save-ting-btn" class="w-full rounded-xl bg-arirang-purple py-2.5 text-xs font-bold text-white hover:bg-arirang-purpleHover active:scale-[0.99] transition">
+            儲存並更新婷的進場動線
+          </button>
+
+          <!-- Auto-Linked Gate & Meetup Route for Ting -->
+          <div id="ting-route-output" class="rounded-xl bg-white p-3 space-y-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Shared Post-Show Meetup Banner -->
+        <div class="rounded-xl bg-arirang-purpleLight/70 border-l-4 border-arirang-purple p-3 text-xs text-arirang-ink leading-relaxed">
+          <strong class="text-arirang-purpleDark">🤝 散場四人共同會合點：</strong>結束後無論在哪一區，四人統一約在場館旁的 <strong>「Kallang Wave Mall 1F 入口處」</strong>會合吃宵夜，再一起搭環線地鐵回飯店！
+        </div>
+      </div>
+
+      <!-- Venue Access & Supper Guide -->
+      <div id="concert-supper-card" class="scroll-mt-24 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-black text-arirang-ink">🏟️ 到離場與散場宵夜提醒</h3>
+          <span class="rounded-full bg-arirang-redLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-redDark">19:00 開唱</span>
+        </div>
+        <ul class="space-y-1.5 text-xs text-arirang-muted leading-relaxed list-disc pl-4">
+          <li><strong class="text-arirang-ink">屋頂燈光秀時間</strong>：19:00 開唱，屋頂燈光若 19:30 亮起<strong>需等散場後再看</strong>，無法在進場前看到。</li>
+          <li><strong class="text-arirang-ink">散場宵夜建議</strong>：VivoCity 商場多數較早打烊，散場宵夜建議直接在場館旁的 <strong>Kallang Wave Mall</strong> 或沿途解決。</li>
+          <li><strong class="text-arirang-ink">回程地鐵直達</strong>：可直接搭<strong>環線（Circle Line）從 Stadium (CC6) 直達 HarbourFront (CC29)</strong>，不必特地繞去加冷站。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 📍 集章地圖 (EXISTING CATEGORY SWITCH ONLY)         -->
+    <!-- ========================================================= -->
+    <section id="tab-stamps" class="tab-panel hidden space-y-4">
+      <!-- Official Overview & Stamp Rules -->
+      <div class="rounded-2xl border border-arirang-border bg-white p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-black text-arirang-ink">BTS THE CITY 集章＆戰利品攻略</h2>
+          <span id="stamp-progress-badge" class="rounded-full bg-arirang-purple px-3 py-1 text-xs font-bold text-white">數位已集 0 / 7</span>
+        </div>
+        <div class="rounded-xl bg-arirang-lavender/80 p-3 text-xs text-arirang-ink leading-relaxed">
+          <strong class="text-arirang-purpleDark">🏆 Weverse Go 數位集章規則：</strong>需開 GPS 定位，掃碼後<strong>務必點擊【領取】</strong>才算數！集滿 <strong>5 個</strong>即可兌換 <code>SINGAPORE Special Badge</code>（本表共列 7 個數位集章點，容錯 2 個免緊張）。另可搭配 <strong>New Bahru 實體 DIY 印章</strong>與 <strong>CHAGEE 實體集章卡</strong>。
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.visitsingapore.com/travel-tips/travelling-to-singapore/seasonal-highlights/bts-the-city-arirang-singapore/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-arirang-purpleLight px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+            🌐 VisitSingapore 官方總覽 ↗
+          </a>
+          <a href="https://apps.apple.com/us/app/weverse-go/id6830565311?l=zh-Hant-TW" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink hover:border-arirang-purple transition">
+            📱 Weverse Go (iOS) ↗
+          </a>
+          <a href="https://play.google.com/store/details?id=co.weverse.weversego" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink hover:border-arirang-purple transition">
+            📱 Weverse Go (Android) ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Important Date Trap Alert -->
+      <div class="rounded-2xl border border-arirang-border border-l-4 border-l-amber-500 bg-white p-4 shadow-sm text-xs text-arirang-ink leading-relaxed">
+        <strong class="text-amber-900">⚠️ 機場展區日期陷阱提醒：</strong>官方手冊 <strong>#2–#5 樟宜機場 Cloud9 Piazza 的 ARMY 'MADANG' 主展區</strong> 是 <strong>12/22–12/24</strong> 才開放，我們 12/20 返台無法參加！在機場請專攻 <strong>#8、#9 Jewel 森林谷（4F 寶可夢中心樓下）與雨漩渦燈光秀</strong>。
+      </div>
+
+      <!-- Data-Saving Collapsible Google My Maps -->
+      <div class="rounded-2xl border border-arirang-border bg-white p-4 shadow-sm space-y-2.5">
+        <div>
+          <div class="text-xs font-bold text-arirang-ink">《新加坡 BTS THE CITY 集章與免費景點清單》地圖</div>
+          <div class="text-[11px] text-arirang-muted mt-0.5">預設收合節省漫遊流量，需要時再展開或直接開 Google Maps App</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="toggle-mymaps-btn" class="rounded-xl border border-arirang-border bg-arirang-bg px-2.5 py-2.5 text-center text-xs font-bold text-arirang-ink hover:border-arirang-purple transition">
+            🗺️ 點此展開內嵌地圖
+          </button>
+          <a href="https://www.google.com/maps/d/u/0/edit?mid=1DIE7_NL1-yKqdpi46dNu9A6RboYi6x8&usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center rounded-xl bg-arirang-purple px-2.5 py-2.5 text-center text-xs font-bold text-white hover:bg-arirang-purpleHover transition">
+            📲 開啟手機 Google Maps ↗
+          </a>
+        </div>
+        <div id="mymaps-embed-wrapper" class="hidden overflow-hidden rounded-xl border border-arirang-border h-[320px] bg-slate-100">
+          <!-- Iframe injected lazily only when user clicks expand -->
+        </div>
+      </div>
+
+      <!-- 3-Way Category Filter Buttons Only -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-spot-cat="stamp" class="spot-cat-btn rounded-xl px-1.5 py-2.5 text-xs font-bold transition bg-arirang-purple text-white leading-tight">
+          🏆 數位集章 (7)
+        </button>
+        <button type="button" data-spot-cat="photo" class="spot-cat-btn rounded-xl px-1.5 py-2.5 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+          📸 拍照＆燈光 (5)
+        </button>
+        <button type="button" data-spot-cat="rewards" class="spot-cat-btn rounded-xl px-1.5 py-2.5 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">
+          🎁 實體章＆周邊 (6)
+        </button>
+      </div>
+
+      <div id="spots-list-container" class="space-y-2.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: 🧭 實用資訊 (INTERACTIVE 3-MODE TRANSPORT + FOOD)  -->
+    <!-- ========================================================= -->
+    <section id="tab-info" class="tab-panel hidden space-y-5">
+      <!-- Top Quick Jump Index inside Info Tab -->
+      <div class="rounded-2xl border border-arirang-border bg-white p-2.5 shadow-sm">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <a href="#info-hotel-embassy" class="shrink-0 rounded-full bg-arirang-bg px-3 py-1 text-xs font-bold text-arirang-ink hover:bg-arirang-purpleLight hover:text-arirang-purpleDark transition">🏨 飯店＆代表處</a>
+          <a href="#info-transport" class="shrink-0 rounded-full bg-arirang-bg px-3 py-1 text-xs font-bold text-arirang-ink hover:bg-arirang-purpleLight hover:text-arirang-purpleDark transition">🚇 當地交通切換</a>
+          <a href="#info-laws" class="shrink-0 rounded-full bg-arirang-bg px-3 py-1 text-xs font-bold text-arirang-ink hover:bg-arirang-purpleLight hover:text-arirang-purpleDark transition">⚠️ 避雷 5 重點</a>
+          <a href="#info-food" class="shrink-0 rounded-full bg-arirang-bg px-3 py-1 text-xs font-bold text-arirang-ink hover:bg-arirang-purpleLight hover:text-arirang-purpleDark transition">🍜 各區順路美食</a>
+          <a href="#info-next-visit" class="shrink-0 rounded-full bg-arirang-bg px-3 py-1 text-xs font-bold text-arirang-ink hover:bg-arirang-purpleLight hover:text-arirang-purpleDark transition">📌 下次再訪口袋</a>
+        </div>
+      </div>
+
+      <!-- 1. Hotel & Taipei Representative Office Emergency Card -->
+      <div id="info-hotel-embassy" class="scroll-mt-24 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-3.5">
+        <div class="flex items-center justify-between border-b border-arirang-border pb-2.5">
+          <div>
+            <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">HOTEL & EMERGENCY</span>
+            <h2 class="mt-1.5 text-base font-black text-arirang-ink">🏨 入住飯店 ＆ 駐新加坡台北代表處急難救助</h2>
+          </div>
+        </div>
+
+        <!-- Hotel Card -->
+        <div class="rounded-xl bg-arirang-bg p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-sm text-arirang-ink">🏨 Travelodge Harbourfront Singapore</span>
+            <button type="button" data-copy="50 Telok Blangah Road, Singapore 098828" class="copy-addr-btn rounded-lg bg-white border border-arirang-border px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:border-arirang-purple shrink-0">
+              📋 複製地址
+            </button>
+          </div>
+          <div class="text-arirang-muted"><strong>英文地址：</strong>50 Telok Blangah Road, Singapore 098828</div>
+          <div class="flex flex-wrap items-center gap-3 text-arirang-muted">
+            <span><strong>飯店電話：</strong><a href="tel:+6568186666" class="font-bold text-arirang-purpleDark underline">+65 6818 6666</a></span>
+            <span><strong>位置：</strong>HarbourFront 港灣站對面；距代表處 Labrador Park（CC27）僅隔 1 站</span>
+          </div>
+        </div>
+
+        <!-- Taipei Representative Office Card -->
+        <div class="rounded-xl bg-arirang-redLight/75 border-l-4 border-arirang-red p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-sm text-arirang-redDark">🇹🇼 駐新加坡台北代表處</span>
+            <button type="button" data-copy="460 Alexandra Road #23-00, mTower, Singapore 119963" class="copy-addr-btn rounded-lg bg-white border border-arirang-border px-2.5 py-1 text-[11px] font-bold text-arirang-redDark hover:border-arirang-red shrink-0">
+              📋 複製館址
+            </button>
+          </div>
+          <div class="text-arirang-ink/90"><strong>館址：</strong>460 Alexandra Road #23-00, mTower, Singapore 119963（CC27 Labrador Park 站旁）</div>
+          <div class="text-arirang-ink/90">
+            <strong>代表處總機：</strong><a href="tel:+6565000100" class="font-bold underline">+65 6500-0100</a>（週一至週五 09:00–17:00）
+          </div>
+          <div class="text-arirang-redDark font-bold leading-relaxed">
+            🚨 24 小時旅外國人急難救助專線：<a href="tel:+6596389436" class="underline">+65 9638-9436</a>（已開通 WhatsApp 通話功能，可直接用 WhatsApp 撥打免國際電話費）
+          </div>
+          <div class="text-arirang-ink/85 space-y-0.5 pt-0.5">
+            <div>• 外交部急難救助免付費專線（新加坡境內撥打）：<strong class="font-mono">001-800-0885-0885</strong></div>
+            <div>• 新加坡當地緊急電話：報警 <strong class="font-mono">999</strong> ／ 救護車與火警 <strong class="font-mono">995</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Interactive 3-Mode Local Transport Switcher -->
+      <div id="info-transport" class="scroll-mt-24 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-arirang-border pb-2.5">
+          <h2 class="text-base font-black text-arirang-ink">🧭 新加坡當地交通速查</h2>
+          <a href="https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html" target="_blank" rel="noopener noreferrer" class="rounded-full bg-arirang-purpleLight px-3 py-1 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+            🗺️ LTA 地鐵圖 ↗
+          </a>
+        </div>
+
+        <!-- 3-Second Universal Golden Rules Banner -->
+        <div class="rounded-xl bg-arirang-lavender/80 p-3 text-xs text-arirang-ink space-y-1">
+          <div class="font-bold text-arirang-purpleDark">⚡ 3 秒看懂刷卡與乘車口訣：</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 font-medium">
+            <span>① 免買交通卡，直接刷手機 Pay / 信用卡（一人一卡）</span>
+            <span>② 上車刷、下車也一定要刷</span>
+            <span>③ 車上嚴禁飲食（連喝水都不行）</span>
+          </div>
+        </div>
+
+        <!-- 3 Big Icon Mode Switcher Buttons -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-tmode="mrt" class="tmode-btn flex flex-col items-center justify-center gap-1 rounded-xl py-2.5 px-2 text-xs font-bold transition bg-arirang-purple text-white shadow-sm leading-tight">
+            <span class="text-lg">🚇</span>
+            <span>地鐵 MRT</span>
+          </button>
+          <button type="button" data-tmode="taxi" class="tmode-btn flex flex-col items-center justify-center gap-1 rounded-xl py-2.5 px-2 text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border hover:border-arirang-purple leading-tight">
+            <span class="text-lg">🚕</span>
+            <span>叫車 Grab</span>
+          </button>
+          <button type="button" data-tmode="bus" class="tmode-btn flex flex-col items-center justify-center gap-1 rounded-xl py-2.5 px-2 text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border hover:border-arirang-purple leading-tight">
+            <span class="text-lg">🚌</span>
+            <span>公車 Bus</span>
+          </button>
+        </div>
+
+        <!-- Active Single Transport Card Output -->
+        <div id="transport-mode-output" class="rounded-xl bg-arirang-bg p-3.5 text-xs space-y-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- 3. Collapsible 5 Key Singapore Laws & Living Tips -->
+      <div id="info-laws" class="scroll-mt-24 rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="rounded-full bg-arirang-redLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-redDark">SINGAPORE LAWS & TIPS</span>
+            <h2 class="mt-1.5 text-base font-black text-arirang-ink">⚠️ 新加坡避雷 5 大重點整理</h2>
+          </div>
+          <button type="button" id="toggle-laws-btn" class="rounded-xl bg-arirang-redLight px-3 py-1.5 text-xs font-bold text-arirang-redDark hover:opacity-90 transition shrink-0">
+            展開完整說明
+          </button>
+        </div>
+
+        <ol class="space-y-1.5 text-xs font-semibold text-arirang-ink list-decimal pl-4">
+          <li>MRT 地鐵與公車禁飲食（連白開水都不行）</li>
+          <li>禁止攜帶口香糖入境</li>
+          <li>景點禁止餵食野生動物</li>
+          <li>帳單已含服務費，免給小費</li>
+          <li>230V 英規 G 型三方腳插座（自來水可直接生飲）</li>
+        </ol>
+
+        <div id="laws-detail-box" class="hidden pt-2.5 border-t border-arirang-border space-y-2 text-xs text-arirang-muted leading-relaxed">
+          <div class="rounded-xl bg-arirang-redLight/60 p-3 text-arirang-ink/90">
+            <strong class="text-arirang-redDark">① MRT／公車禁飲食：</strong>連白開水都不行（最高罰 SGD 500），嚴禁攜帶榴槤與易燃物上車。
+          </div>
+          <div class="rounded-xl bg-arirang-redLight/60 p-3 text-arirang-ink/90">
+            <strong class="text-arirang-redDark">② 禁帶口香糖入境：</strong>嚴禁販售與攜帶口香糖入境（藥用 / 牙科用除外）；另亂丟垃圾、吐痰初犯罰 SGD 1,000（再犯 SGD 2,000），公廁用完必須沖水。
+          </div>
+          <div class="rounded-xl bg-arirang-redLight/60 p-3 text-arirang-ink/90">
+            <strong class="text-arirang-redDark">③ 景點禁餵食野生動物：</strong>在飛禽公園、濱海灣或聖淘沙不可餵食鳥類、猴子、水獺，罰 SGD 500–1,000。
+          </div>
+          <div class="rounded-xl bg-arirang-bg p-3">
+            <strong class="text-arirang-ink">④ 免給小費：</strong>餐廳與飯店帳單已內含 10% 服務費，無需額外給小費（樟宜機場內明文禁止給小費）。
+          </div>
+          <div class="rounded-xl bg-arirang-bg p-3">
+            <strong class="text-arirang-ink">⑤ 230V 英規 G 型插座 ＆ 生飲水：</strong>電壓 230V / 50Hz 英規三方腳（需轉接頭；手機寬壓可用、<strong>台灣 110V 吹風機絕對不能插</strong>）。氣候 27–32°C 午後陣雨帶折疊傘＋薄外套；<strong>自來水可直接生飲</strong>。
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Collapsed-by-Default Area-Based Food Pocket List -->
+      <div id="info-food" class="scroll-mt-24 space-y-2.5 border-t border-arirang-border pt-4">
+        <div class="px-1">
+          <span class="rounded-full bg-arirang-purpleLight px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">REFERENCE ONLY · 點擊區域展開</span>
+          <h2 class="mt-1.5 text-base font-black text-arirang-ink">🍜 各區域順路美食名單（預設收合、按區展開）</h2>
+        </div>
+
+        <!-- Google Maps Star Rating Anti-Trap 3 Rules (Collapsible) -->
+        <details class="rounded-2xl border border-arirang-border border-l-4 border-l-amber-500 bg-white p-3.5 text-xs text-arirang-ink shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm list-none flex items-center justify-between gap-2">
+            <span>💡 新加坡 Google Maps 星等避雷 3 招</span>
+            <span class="text-[11px] font-semibold text-amber-800 shrink-0">點此展開 ▾</span>
+          </summary>
+          <ol class="mt-2.5 list-decimal pl-4 space-y-1 leading-relaxed border-t border-arirang-border pt-2 text-arirang-muted">
+            <li><strong class="text-arirang-ink">4.8–4.9 星反而是陷阱</strong>：許多觀光區餐廳推「給 5 星送飲料 / 小菜」，假高分很多。</li>
+            <li><strong class="text-arirang-ink">3.9–4.3 星老店更真材實料</strong>：當地人排隊的熟食中心老攤常因排隊久、沒冷氣落在 4.0 左右。</li>
+            <li><strong class="text-arirang-ink">看評論總數勝過星等</strong>：優先選 <strong class="text-arirang-ink">1,000 則以上評論</strong>，並點看「最新評論」與「1–3 星負評原因」。</li>
+          </ol>
+        </details>
+
+        <!-- Area 1: 樟宜機場 Jewel -->
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>✈️ 樟宜機場 Jewel（B2 / 3F）</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 2 間 ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-arirang-border space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-arirang-ink">1. 松發肉骨茶 Song Fa Bak Kut Teh（Jewel B2）</div>
+                <p class="mt-0.5 text-arirang-muted">白胡椒湯底溫潤不死辣、店員主動無限次免費續湯，推薦龍骨湯＋滷扣肉＋油條。</p>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Song+Fa+Bak+Kut+Teh+Jewel+Changi+Airport" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <div class="flex items-start justify-between gap-2 pt-2 border-t border-arirang-border/60">
+              <div>
+                <div class="font-bold text-arirang-ink">2. JUMBO Seafood 珍寶海鮮（Jewel 3F）</div>
+                <p class="mt-0.5 text-arirang-muted">返台前螃蟹慶功餐（怕辣推薦<strong>黑胡椒蟹或金沙鹹蛋黃螃蟹</strong>＋麥片蝦＋炸小饅頭）。</p>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=JUMBO+Seafood+Jewel+Changi+Airport" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- Area 2: 濱海灣金沙 -->
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>🌃 濱海灣金沙（B2 美食廣場）</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 1 間 ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-arirang-border flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-arirang-ink">Rasapura Masters 美食廣場（金沙 B2）</div>
+              <p class="mt-0.5 text-arirang-muted">冷氣強座位多、營業至 23:00，集結海南雞飯與南洋熟食，4 人各自挑口味最方便。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rasapura+Masters+Marina+Bay+Sands" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+          </div>
+        </details>
+
+        <!-- Area 3: 怡豐城 VivoCity（飯店對面） -->
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>🏨 怡豐城 VivoCity（飯店對面）</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 1 間 ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-arirang-border flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-arirang-ink">亞坤咖椰土司 Ya Kun Kaya Toast（VivoCity B2）</div>
+              <p class="mt-0.5 text-arirang-muted">飯店對面國民早餐，炭烤咖椰牛油吐司＋半熟養生蛋，出餐極快。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Ya+Kun+Kaya+Toast+VivoCity+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+          </div>
+        </details>
+
+        <!-- Area 4: 國家體育場旁 -->
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>🎤 國家體育場旁（演唱會宵夜首選）</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 1 間 ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-arirang-border flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-arirang-ink">Kallang Wave Mall 商場餐廳</div>
+              <p class="mt-0.5 text-arirang-muted">直接連通場館，演唱會進場前吹冷氣吃飽、散場後吃宵夜首選（VivoCity 多數較早打烊）。</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Kallang+Wave+Mall+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+          </div>
+        </details>
+
+        <!-- Area 5: 中峇魯 Tiong Bahru -->
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>🥐 中峇魯 Tiong Bahru（文青早午餐區）</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 2 間 ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-arirang-border space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-arirang-ink">1. 中峇魯市場 2F 熟食中心</div>
+                <p class="mt-0.5 text-arirang-muted">楗柏水粿、中峇魯炒粿條、魚圓麵與甘蔗汁，道地平價不辣早午餐首選。</p>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Tiong+Bahru+Market+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+            <div class="flex items-start justify-between gap-2 pt-2 border-t border-arirang-border/60">
+              <div>
+                <div class="font-bold text-arirang-ink">2. Tiong Bahru Bakery 創始店</div>
+                <p class="mt-0.5 text-arirang-muted">招牌焦糖酥脆可頌（Kouign-Amann）、原味可頌與精品冰拿鐵。</p>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Tiong+Bahru+Bakery+Eng+Hoon+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- Area 6: 國家美術館 -->
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>🏛️ 國家美術館 National Gallery</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 1 間 ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-arirang-border flex items-start justify-between gap-2">
+            <div class="flex-1">
+              <div class="font-bold text-arirang-ink">National Kitchen by Violet Oon（國家美術館 2F）</div>
+              <p class="mt-0.5 text-arirang-muted">精緻娘惹料理與南洋下午茶，點餐時可請店員調整辣度。</p>
+              <a href="https://violetoon.com/national-kitchen-by-violet-oon-national-gallery-singapore/" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block rounded-lg bg-arirang-purpleLight px-2.5 py-1 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">
+                📅 前往官方線上訂位 ↗
+              </a>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=National+Kitchen+by+Violet+Oon+National+Gallery+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+          </div>
+        </details>
+      </div>
+
+      <!-- 5. Next-Visit Classic Singapore Spots Pocket List -->
+      <div id="info-next-visit" class="scroll-mt-24 space-y-2.5 border-t border-arirang-border pt-4">
+        <details class="rounded-2xl border border-arirang-border bg-white p-3.5 text-xs shadow-sm">
+          <summary class="cursor-pointer font-bold text-sm text-arirang-ink list-none flex items-center justify-between gap-2">
+            <span>📌 下次再訪新加坡必去經典景點口袋名單</span>
+            <span class="text-[11px] font-semibold text-arirang-purpleDark shrink-0">展開 5 區 ▾</span>
+          </summary>
+          <ul class="mt-2.5 pt-2.5 border-t border-arirang-border space-y-2 text-arirang-muted leading-relaxed list-disc pl-4">
+            <li><strong class="text-arirang-ink">牛車水 Chinatown ＋ 麥士威熟食中心（Maxwell）＋ 佛牙寺</strong>：華人文化街區、天天海南雞飯與老伴豆花。</li>
+            <li><strong class="text-arirang-ink">甘榜格南（Kampong Glam）＋ 哈芝巷（Haji Lane）＋ 蘇丹回教堂</strong>：彩色塗鴉小巷、獨立選物店與香水咖啡街。</li>
+            <li><strong class="text-arirang-ink">小印度（Little India）＋ 竹腳中心（Tekka Centre）</strong>：異國香料街區與 24 小時慕達發中心伴手禮大採買。</li>
+            <li><strong class="text-arirang-ink">新加坡動物園 ／ 夜間野生動物園（Night Safari）</strong>：世界級開放式生態動物園（位在北部，建議留半天以上）。</li>
+            <li><strong class="text-arirang-ink">克拉碼頭（Clarke Quay）游船河</strong>：夜間搭新加坡河遊船吹風看歷史建築與酒吧街夜景。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. STATIC DATA DEFINITIONS
+    // =========================================================
+    const MEMBERS = ['張', '瀚', '舒', '婷'];
+
+    const POLL_DEFINITIONS = [
+      {
+        id: 'palawan_drone',
+        dayBadge: 'Day 4 · 12/19（六）晚上 20:30 無人機秀',
+        title: 'Rave & Drone Party（12/19 Palawan Beach 購票）',
+        price: 'Visa 優惠價約 S$27/人（原價 S$30/人），不可退款！',
+        desc: '依實際能趕上 20:30–20:40 無人機秀的人數購買（20:00 逛市區 POP-UP 者來不及看秀請勿買；已排除撞期的 Gallery Rave）。',
+        linkUrl: 'https://www.klook.com/zh-TW/activity/248532-bts-the-city-arirang-rave-drone-party-at-sentosa/',
+        linkLabel: '🎟️ 前往 Klook 購票頁面 ↗',
+        defaultVotes: { '張': '未表態', '瀚': '未表態', '舒': '未表態', '婷': '未表態' }
+      },
+      {
+        id: 'popup_slot_confirm',
+        dayBadge: 'Day 4 · 12/19（六）預約取捨',
+        title: '國家美術館 POP-UP 預約日期確認 ＆ 20:00 場次取捨',
+        price: '免費預約入場（動態 QR Code、限時 30 分鐘）',
+        desc: '請確認張（16:30）與瀚（20:00）的預約日期是否皆在 12/19，以及是否取消 20:00 場次以免佔用名額。',
+        linkUrl: 'https://bts-popup-booking.venue.zone/en/27/singapore-2026/booking/date',
+        linkLabel: '🛍️ 開啟 POP-UP 官方預約網 ↗',
+        defaultVotes: { '張': '未表態', '瀚': '未表態', '舒': '未表態', '婷': '未表態' }
+      },
+      {
+        id: 'day4_daytime_plan',
+        dayBadge: 'Day 4 · 12/19（六）白天彈性三選一',
+        title: 'Day 4 白天路線：睡飽省力版 vs. 飛禽公園鳥園 vs. 市區集章',
+        price: '鳥園門票約 S$48（張若去鳥園需 15:00 提早搭車趕 16:30 美術館）',
+        desc: '視前晚環球體力決定：選 A 睡飽中午吃飯直接進市政區；選 B 09:30 去 Bird Paradise（張 15:00 先走）；選 C 逛烏節路＋New Bahru。',
+        defaultVotes: { '張': '未表態', '瀚': '未表態', '舒': '未表態', '婷': '未表態' }
+      },
+      {
+        id: 'museum_art_trail',
+        dayBadge: 'Day 4 · 12/19（六）19:00 閉館',
+        title: 'National Gallery Art Trail（12/19 自助藝術導覽）',
+        price: 'S$35/人（19:00 閉館）',
+        desc: '12/19 為自助導覽 S$35/人，需留意 19:00 閉館與趕往聖淘沙看 20:30 無人機秀的時間衝突。',
+        linkUrl: 'https://www.nationalgallery.sg/sg/en/festivals/BTS-THE-CITY-ARIRANG/Self-Guided-Pop-after-Pop-ARIRANG-Art-Trail.html',
+        linkLabel: '🔗 查看 Art Trail 官方活動頁 ↗',
+        defaultVotes: { '張': '未表態', '瀚': '未表態', '舒': '未表態', '婷': '未表態' }
+      },
+      {
+        id: 'uss_express',
+        dayBadge: 'Day 3 · 12/18（五）可選加購',
+        title: 'USS Universal Express 環球影城快速通關',
+        price: 'S$80–140/人（建議入園當天看排隊狀況再決定）',
+        desc: '可選、待決定！熱門設施可先走 Single Rider 單人通道；若當天人潮爆滿再於園區 App 現場加購即可。',
+        defaultVotes: { '張': '未表態', '瀚': '未表態', '舒': '未表態', '婷': '未表態' }
+      }
+    ];
+
+    const DAY3_MODES = {
+      early: {
+        title: '🌿 選擇 A：玩夠提早離園（推薦省力、隔天不鐵腿）',
+        points: [
+          '約 16:30 – 17:30 玩完小小兵樂園、變形金剛、木乃伊與拍照後即可自由離園，避開 21:00 煙火散場人潮海嘯。',
+          '出園後順路逛旁邊名勝世界會議中心 Fan Village / 免預約 POP-UP（約 45 分鐘），接著回 VivoCity 吃大餐、早早回飯店休息。',
+          '💡 不需事先決定，當天下午 16:00 在園內看大家腳力直接決定即可！'
+        ]
+      },
+      fireworks: {
+        title: '🎆 選擇 B：留園看 19:30 投影秀 ＋ 21:00 BTS 煙火',
+        points: [
+          '⚠️ USS 標準一日票「出園即失效、不開放當日再入園」，要看煙火必須全程待在園內（共約 11.5 小時）。',
+          '下午 14:00–16:00 最熱時段建議排室內劇場／餐廳吹冷氣休息回血；19:30 看 Lightscape 投影秀、21:00 看 BTS 煙火。',
+          '21:00 煙火結束後出園順路逛 Fan Village（開到 22:00），回程單軌若排太長可直接走跨海步道回飯店。'
+        ]
+      }
+    };
+
+    const DAY4_DAYTIME_PLANS = {
+      relaxed: {
+        title: '😴 選項 A｜睡飽輕鬆省力版（適合昨晚環球走太累）',
+        steps: [
+          '上午 ～ 13:30：完全睡到自然醒！中午在飯店對面 VivoCity 吹冷氣吃午餐（省下市區逛街腳程）。',
+          '15:30 – 19:30：直接進市政區跑「國家美術館 POP-UP ⇄ 步行 8 分鐘到國家博物館掃 Dance Mirror 數位章」。',
+          '傍晚接下方三組動線分流（海灘無人機派對 vs. 20:00 美術館 POP-UP）。'
+        ]
+      },
+      bird: {
+        title: '🦜 選項 B｜早起飛禽公園 Bird Paradise（張 15:00 提早先走）',
+        steps: [
+          '09:30 – 15:00（停留約 4.5–5 小時）：4 人從飯店搭 Grab 直達萬態 Bird Paradise（車程約 30–35 分鐘），逛企鵝館、瀑布鳥舍與園內吹冷氣午餐。',
+          '15:00 彈性分流：張先搭 Grab 直奔新加坡國家美術館（車程約 25–30 分鐘，剛好接 16:30 POP-UP）；其他旅伴可繼續在鳥園逛到 16:00 再進市區或回飯店。',
+          '傍晚接下方三組動線分流（注意新加坡海洋館在聖淘沙且需購票，排在 Day 4 會與市區美術館來回折返跑，故不建議硬排）。'
+        ]
+      },
+      city: {
+        title: '🛍️ 選項 C｜市區集章超充實版（烏節路 ＋ New Bahru）',
+        steps: [
+          '10:30 – 12:30（停留 1.5–2 小時）：烏節路 Orchard Central（數位章 #5）＋ Orchard Gateway CHAGEE 實體集章。',
+          '13:00 – 15:00（停留 1.5–2 小時）：搭車前往 New Bahru 文創園區蓋實體 DIY 印章、逛選物小店與吃午餐。',
+          '16:00 – 19:30：無縫銜接市政區（國家美術館 POP-UP ⇄ 步行 8 分鐘到國家博物館掃 Dance Mirror 數位章）。'
+        ]
+      }
+    };
+
+    const DAY4_ROUTES = {
+      routeA: {
+        title: '組別 A：不用去美術館 POP-UP 的旅伴',
+        steps: [
+          '白天依上方選項 A / B / C 自由活動，下午可一起到國家博物館掃 Dance Mirror 數位章。',
+          '晚間直接前往聖淘沙 Palawan Beach 參加 Rave & Drone Party（20:30–20:40 無人機秀）。',
+          '⚠️ 派對包包限制同演唱會（≤ 35×20×30 cm）且現場無寄物櫃，請輕裝前往。'
+        ]
+      },
+      routeB: {
+        title: '組別 B：約到 16:30 POP-UP（張）',
+        steps: [
+          '16:30 準時進場國家美術館 POP-UP（限時 30 分鐘、動態 QR code），17:00 出場。',
+          '17:00–17:20 可順路步行 8–10 分鐘去新加坡國家博物館掃 Dance Mirror 數位章，約 17:20 離開市區趕往聖淘沙 Palawan Beach。',
+          '⚠️ 中途經過飯店建議先放戰利品（海灘派對包包限制同演唱會且無寄物櫃），再進場看 20:30 無人機秀。'
+        ]
+      },
+      routeC: {
+        title: '組別 C：約到 20:00 POP-UP（瀚）',
+        steps: [
+          '因 20:00 從市區趕到聖淘沙海灘已來不及看 20:30 無人機秀，建議不要買海灘派對票！',
+          '17:00–19:30 可先逛國家博物館掃 Dance Mirror 數位章，晚上 19:30 順便看博物館外牆紅色燈光秀。',
+          '20:00 準時進場國家美術館逛 POP-UP 即可，結束後悠閒回飯店。'
+        ]
+      }
+    };
+
+    const LOCAL_TRANSPORT_MODES = {
+      mrt: {
+        title: '🚇 地鐵 MRT ＆ 聖淘沙接駁（最主力交通）',
+        items: [
+          '<strong>感應即搭免買卡</strong>：Apple Pay / Google Pay 或感應式信用卡直接刷閘門進出（每人限用一張卡）。',
+          '<strong>演唱會直達神線（Day 2）</strong>：從飯店 <strong>HarbourFront (CC29)</strong> 搭環線（黃線）免轉車直達 <strong>Stadium (CC6)</strong>，散場原線直達回飯店。',
+          '<strong>樟宜機場 T2 → Jewel</strong>：走冷氣連通空橋步行 5–10 分鐘（<strong>Skytrain 不停靠 Jewel</strong>）。',
+          '<strong>聖淘沙往返（Day 3）</strong>：從 VivoCity 3F 搭聖淘沙捷運（5 分鐘）入園；散場若單軌排太長，直接走<strong>聖淘沙跨海步道步行 10–15 分鐘回 VivoCity</strong>。',
+          '<strong>HelloRide 主題單車</strong>：看到紅輪蓋藍車可合照；若騎乘須停在<strong>指定黃框停車格並掃碼上鎖</strong>，否則會被罰款。'
+        ]
+      },
+      taxi: {
+        title: '🚕 計程車 ／ 叫車（Grab / MaxiCab）',
+        items: [
+          '<strong>4 人＋大行李必叫 6 人座（Day 1 & Day 5）</strong>：一般 4 人座後車廂塞不下 4 件行李，務必叫 <strong>6 人座大車（MaxiCab / GrabCar 6）</strong>或拆兩台車。',
+          '<strong>短程 4 人分攤超划算</strong>：例如 Day 4 從烏節路去 New Bahru（車程 8 分鐘）或從鳥園趕往美術館（車程 25 分鐘），4 人分攤車資省時又吹冷氣。',
+          '<strong>上車點核對柱號</strong>：商場與機場均有專屬 <strong>Pick-up / Drop-off Point</strong>（如 Jewel B1/L1 乘車處），叫車時務必對準柱子編號。'
+        ]
+      },
+      bus: {
+        title: '🚌 公車（SBS / SMRT Bus）',
+        items: [
+          '<strong>上下車都要刷卡</strong>：前門上車、後門下車，<strong>上車刷一次、下車也一定要刷一次</strong>（沒刷下車會扣全程最高車資）。',
+          '<strong>看地圖導航準備下車</strong>：新加坡多數公車不語音報站名，開 Google Maps 看即時位置，快到站前按紅色下車鈴。',
+          '<strong>車內嚴禁飲食</strong>：與地鐵相同，公車上禁止飲食（連白開水都不行），最高罰 SGD 500。'
+        ]
+      }
+    };
+
+    const CONCERT_PACK_ITEMS = [
+      { id: 'cp_bag', text: '隨身小包尺寸確認 ≤ 35×20×30 cm（每人限帶 1 個、現場無寄物櫃）' },
+      { id: 'cp_nocam', text: '專業相機、拍立得、自拍棒、長柄傘全數留飯店（只帶折疊傘）' },
+      { id: 'cp_bomb', text: '阿米棒（換全新鹼性電池並測試藍牙連線）' },
+      { id: 'cp_power', text: '行動電源 ＋ 短充電線' },
+      { id: 'cp_ticket', text: '完整電子票券 ＋ 護照正本 / 清晰電子檔' },
+      { id: 'cp_bottle', text: '非玻璃空水瓶（禁止外食飲料，過安檢前須倒光液體）' },
+      { id: 'cp_jacket', text: '薄外套（場館冷氣強）＋ 感應式信用卡 / Apple Pay' }
+    ];
+
+    const ALL_SPOTS = [
+      {
+        id: 'sp_jewel',
+        cat: 'stamp',
+        code: '數位章 #1 · #8/#9',
+        date: 'Day 1 (12/16) 或 Day 5 (12/20)',
+        day: 'Jewel 星耀樟宜森林谷',
+        name: 'BTS THE CITY ARIRANG Showcase（4F 寶可夢中心樓下）',
+        desc: '星耀樟宜主題展示與雨漩渦燈光秀＋Weverse Go 數位集章點（就在 4F 寶可夢中心樓下，掃碼後務必按【領取】）。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore'
+      },
+      {
+        id: 'sp_supertree',
+        cat: 'stamp',
+        code: '數位章 #2 · #7',
+        date: 'Day 1 (12/16) 21:35 特別場',
+        day: 'Gardens by the Bay 濱海灣花園',
+        name: 'BTS THE CITY Supertrees Light & Music Experience',
+        desc: '免費觀賞超級樹 BTS ARIRANG 主題燈光音樂秀（建議看 21:35 特別場）＋現場 Weverse Go 數位集章點。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Supertree+Grove+Gardens+by+the+Bay+Singapore'
+      },
+      {
+        id: 'sp_stadium',
+        cat: 'stamp',
+        code: '數位章 #3 · #37',
+        date: 'Day 2 (12/17) 14:00 進場前',
+        day: 'The Kallang 國家體育場河濱步道',
+        name: 'Kallang Feel Alive Zone',
+        desc: '演唱會會場外互動體驗區、大型打卡牆＋Weverse Go 數位集章點。',
+        url: 'https://www.google.com/maps/search/?api=1&query=National+Stadium+Singapore'
+      },
+      {
+        id: 'sp_sentosa',
+        cat: 'stamp',
+        code: '數位章 #4 · #16/#22',
+        date: 'Day 3 (離園後) 或 Day 4 (去派對者)',
+        day: 'Sentosa 聖淘沙 Central Beach Bazaar & Palawan Green',
+        name: 'BTS THE CITY Arirang Photo Points',
+        desc: '近 Beach Station 單軌站。沙灘大型主題拍照點＋Weverse Go 數位集章點（註：Day 4 晚間 20:00 逛市區 POP-UP 者不會到此點）。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Palawan+Beach+Sentosa+Singapore'
+      },
+      {
+        id: 'sp_orchard',
+        cat: 'stamp',
+        code: '數位章 #5 · #47',
+        date: 'Day 4 (12/19) 白天市區順路',
+        day: 'Orchard Central 烏節中央城',
+        name: 'BTS THE CITY Holiday Escape',
+        desc: '主題打卡裝置＋Weverse Go 數位集章點；旁邊 Orchard Gateway 還有 CHAGEE 實體集章 Station 1。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Orchard+Central+Singapore'
+      },
+      {
+        id: 'sp_museum_mirror',
+        cat: 'stamp',
+        code: '數位章 #6（新增！）',
+        date: 'Day 4 (12/19) 17:00–19:30',
+        day: '新加坡國家博物館 Stamford Gallery',
+        name: 'BTS THE CITY ARIRANG Dance Mirror',
+        desc: '互動式舞蹈鏡面裝置＋Weverse Go 數位集章點，距離國家美術館步行僅 8–10 分鐘；不去海灘派對者 19:30 還能順便看博物館外牆紅色燈光秀。',
+        url: 'https://www.google.com/maps/search/?api=1&query=National+Museum+of+Singapore'
+      },
+      {
+        id: 'sp_fanvillage',
+        cat: 'stamp',
+        code: '數位章 #7 · #18/#45',
+        date: 'Day 3 (12/18) 環球出園後',
+        day: '聖淘沙名勝世界會議中心',
+        name: 'Fan Village & 免預約 POP-UP',
+        desc: 'USS 離園後順路前往（開放至 22:00），有主題造景、免預約 POP-UP 與數位集章任務。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Resorts+World+Convention+Centre+Singapore'
+      },
+      {
+        id: 'ph_popup_gallery',
+        cat: 'photo',
+        code: '需線上預約 · #44',
+        date: 'Day 4 (12/19) 16:30（張）/ 20:00（瀚）',
+        day: '新加坡國家美術館 Supreme Court Terrace',
+        name: 'BTS Pop-up : ARIRANG（含免費展覽區）',
+        desc: '需線上預約時段入場（動態 QR code、限時 30 分鐘），免費入場包含周邊販售與展覽展示區。',
+        url: 'https://www.google.com/maps/search/?api=1&query=National+Gallery+Singapore'
+      },
+      {
+        id: 'ph_marinabay',
+        cat: 'photo',
+        code: '單向散步 · #6',
+        date: 'Day 1 (12/16) 晚間單向散步',
+        day: 'Raffles Place → 魚尾獅 → 雙螺旋橋 → 金沙',
+        name: '濱海灣＆新加坡河畔地標 ARIRANG 紅光點燈',
+        desc: '單向散步前往濱海灣花園途中順路欣賞地標紅光點燈，免折返跑。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Marina+Bay+Waterfront+Promenade+Singapore'
+      },
+      {
+        id: 'ph_museum_facade',
+        cat: 'photo',
+        code: '外牆燈光秀 · #12',
+        date: 'Day 4 (12/19) 19:30（不去海灘派對者）',
+        day: '新加坡國家博物館外牆',
+        name: 'National Museum Facade Light-up 紅色燈光秀',
+        desc: '適合不去聖淘沙無人機派對的旅伴（如約 20:00 美術館 POP-UP 者），19:30 看完步行 8–10 分鐘進美術館。',
+        url: 'https://www.google.com/maps/search/?api=1&query=National+Museum+of+Singapore'
+      },
+      {
+        id: 'ph_helloride',
+        cat: 'photo',
+        code: '主題單車（紅輪蓋藍車）',
+        date: '全行程街頭偶遇打卡',
+        day: '濱海灣步道 / 東海岸 / 地鐵站外',
+        name: 'HelloRide BTS THE CITY 主題單車',
+        desc: '街頭看到紅輪蓋藍車可直接合照打卡；若騎乘需在「指定黃框停車格（QR Code 還車區）」還車並掃碼上鎖，否則會被扣罰款。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Marina+Bay+Singapore'
+      },
+      {
+        id: 'ph_sentosa_beach',
+        cat: 'photo',
+        code: '海灘打卡點',
+        date: 'Day 3 (離園後) 或 Day 4 (去派對者)',
+        day: '聖淘沙 Palawan Beach / Central Beach Bazaar',
+        name: '聖淘沙海灘主題拍照裝置',
+        desc: '沙灘區主題拍照點，可與數位集章 #4 順路一起拍。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Palawan+Beach+Sentosa+Singapore'
+      },
+      {
+        id: 'rw_chagee',
+        cat: 'rewards',
+        code: '實體集章卡 ＋ 聯名周邊',
+        date: '12/11 起（限量換完為止）',
+        day: 'Orchard Gateway（Orchard Central 旁）等門市',
+        name: 'CHAGEE 霸王茶姬實體集章 Station 1 ＆ 聯名周邊',
+        desc: 'Orchard Gateway 設有展示、促銷與實體集章卡 Station 1；指定套餐可拿／加購收藏杯套、迷你風扇掛件或圍巾套裝。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Orchard+Gateway+Singapore'
+      },
+      {
+        id: 'rw_newbahru',
+        cat: 'rewards',
+        code: '實體 DIY 印章 ＋ 聯名餐飲',
+        date: '12/16 – 12/23（限量）',
+        day: 'New Bahru 文創園區',
+        name: 'New Bahru 實體 DIY 印章站 ＆ 聯名杯墊／貼紙',
+        desc: '可現場蓋實體 DIY 紀念印章；園區內聯名店鋪（如 ATIPICO ROOM #15 等）點指定飲品有機會拿收藏杯墊或貼紙。',
+        url: 'https://www.google.com/maps/search/?api=1&query=New+Bahru+Singapore'
+      },
+      {
+        id: 'rw_starbucks',
+        cat: 'rewards',
+        code: '聯名星冰樂套餐周邊',
+        date: '12 月起（限量售完為止）',
+        day: '新加坡指定 Starbucks 門市 / Jewel',
+        name: 'Starbucks BTS THE CITY ARIRANG 套餐周邊',
+        desc: '購買指定 BTS 主題星冰樂套餐（約 S$19.90），可帶走主題吸管隨行杯、杯袋與獨家吊飾（限量換完為止）。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Starbucks+Jewel+Changi+Airport+Singapore'
+      },
+      {
+        id: 'rw_toastbox',
+        cat: 'rewards',
+        code: '隨餐贈送貼紙＆杯套',
+        date: '12/4 – 12/31（限量）',
+        day: 'Toast Box 吐司工坊門市',
+        name: 'Toast Box THE CITY 咖椰吐司套餐',
+        desc: '購買 THE CITY 咖椰吐司套餐（約 S$8.80），附 BTS 主題杯套並送一組 BTS THE CITY 貼紙（限量）。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Toast+Box+VivoCity+Singapore'
+      },
+      {
+        id: 'rw_kfc',
+        cat: 'rewards',
+        code: '紫餐贈小卡／收藏品',
+        date: '12 月起（限量）',
+        day: 'KFC 肯德基門市',
+        name: 'KFC Purple Meal / Purple Buddy Meal',
+        desc: 'Purple Meal（約 S$11.95）送 BTS V 盲袋小卡；Purple Buddy Meal（約 S$18.95）附明信片與專屬收藏品（限量）。',
+        url: 'https://www.google.com/maps/search/?api=1&query=KFC+Singapore'
+      },
+      {
+        id: 'rw_raffles',
+        cat: 'rewards',
+        code: '特調贈行李貼紙＆杯墊',
+        date: '至 12/23（限量）',
+        day: 'Raffles Hotel（Long Bar / Courtyard）',
+        name: 'Raffles Hotel ARIRANG 特調贈品',
+        desc: '點 ARIRANG Sling / Sling Zero 特調（約 S$44++）或指定套餐，贈送限量行李貼紙與 BTS 杯墊（有空順路再排）。',
+        url: 'https://www.google.com/maps/search/?api=1&query=Raffles+Hotel+Singapore'
+      }
+    ];
+
+    // =========================================================
+    // 2. SHARED STATE & PERSONAL LOCAL STORAGE
+    // =========================================================
+    const SHARED_STORAGE_KEY = 'bts_sg_2026_arirang_v10_shared';
+    const PERSONAL_STORAGE_KEY = 'bts_sg_2026_arirang_v10_personal';
+
+    let state = {
+      votes: {},
+      stampChecks: {},
+      tingSeat: { tier: 'FLOOR', section: '', row: '', seatNum: '' },
+      wishes: [
+        { id: 'w_init_1', text: '逛 Jewel 4F 寶可夢中心＆買國家磁鐵', dayLabel: 'Day 1 或 Day 5', jumpId: '#day-1', done: false }
+      ]
+    };
+
+    let personalLocal = {
+      biasPhoto: ''
+    };
+
+    POLL_DEFINITIONS.forEach(p => {
+      state.votes[p.id] = { ...p.defaultVotes };
+    });
+
+    function loadSharedCache() {
+      try {
+        const raw = localStorage.getItem(SHARED_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.votes) {
+          POLL_DEFINITIONS.forEach(p => {
+            state.votes[p.id] = { ...p.defaultVotes, ...(parsed.votes[p.id] || {}) };
+          });
+        }
+        state.stampChecks = parsed.stampChecks || {};
+        if (parsed.tingSeat) state.tingSeat = { ...state.tingSeat, ...parsed.tingSeat };
+        if (Array.isArray(parsed.wishes)) state.wishes = parsed.wishes;
+      } catch (e) {}
+    }
+
+    function saveSharedCache() {
+      try {
+        localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadPersonalLocal() {
+      try {
+        const raw = localStorage.getItem(PERSONAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.biasPhoto === 'string') personalLocal.biasPhoto = parsed.biasPhoto;
+      } catch (e) {}
+    }
+
+    function savePersonalLocal() {
+      try {
+        localStorage.setItem(PERSONAL_STORAGE_KEY, JSON.stringify(personalLocal));
+      } catch (e) {
+        showToast('本機圖片空間已滿，建議清除舊照片');
+      }
+    }
+
+    loadSharedCache();
+    loadPersonalLocal();
+
+    function compressImageFile(file, maxWidth = 360, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxWidth / (img.width || maxWidth));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================
+    // 3. FIREBASE REAL-TIME CLOUD SYNC
+    // =========================================================
+    let db = null;
+    let currentUser = null;
+    let cloudDocRef = null;
+
+    const syncDot = document.getElementById('sync-dot');
+    const syncText = document.getElementById('sync-text');
+
+    function setSyncStatus(ok, text) {
+      syncText.textContent = text;
+      syncDot.className = ok
+        ? 'h-2 w-2 rounded-full bg-emerald-500 sync-pulse'
+        : 'h-2 w-2 rounded-full bg-amber-400';
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setSyncStatus(false, '離線快取記憶模式');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bts-sg-2026';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          currentUser = user;
+          cloudDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'trip_shared_state', 'arirang_v10');
+
+          onSnapshot(
+            cloudDocRef,
+            (snap) => {
+              setSyncStatus(true, '雲端即時同步中');
+              if (snap.exists()) {
+                const data = snap.data();
+                if (data.votes) {
+                  POLL_DEFINITIONS.forEach(p => {
+                    state.votes[p.id] = { ...p.defaultVotes, ...(data.votes[p.id] || {}) };
+                  });
+                }
+                if (data.stampChecks) state.stampChecks = data.stampChecks;
+                if (data.tingSeat) {
+                  state.tingSeat = { ...state.tingSeat, ...data.tingSeat };
+                  syncTingInputs();
+                }
+                if (Array.isArray(data.wishes)) state.wishes = data.wishes;
+                saveSharedCache();
+                renderPolls();
+                renderTingSeatGuide();
+                renderSpots();
+                renderWishes();
+              } else {
+                pushCloud();
+              }
+            },
+            (err) => {
+              console.error('Firestore snapshot error:', err);
+              setSyncStatus(false, '離線快取模式');
+            }
+          );
+        });
+      } catch (e) {
+        setSyncStatus(false, '離線快取模式');
+      }
+    }
+
+    async function pushCloud() {
+      saveSharedCache();
+      if (!db || !currentUser || !cloudDocRef) return;
+      try {
+        await setDoc(
+          cloudDocRef,
+          {
+            votes: state.votes,
+            stampChecks: state.stampChecks,
+            tingSeat: state.tingSeat,
+            wishes: state.wishes,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      } catch (e) {
+        console.error('Firestore write error:', e);
+      }
+    }
+
+    // =========================================================
+    // 4. UI INTERACTIONS & RENDERERS
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2000);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('請長按文字手動複製');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    document.getElementById('copy-share-link-btn').addEventListener('click', () => {
+      copyTextFallback(window.location.href, '已複製投票連結！可直接貼到 LINE 群組');
+    });
+
+    document.querySelectorAll('.copy-addr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        copyTextFallback(btn.dataset.copy, '已複製英文地址！');
+      });
+    });
+
+    // Single-Row 5-Tab Switching Helper
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(target) {
+      navTabs.forEach(b => {
+        if (b.dataset.tab === target) {
+          b.className = 'nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-purple text-white shadow-sm leading-tight';
+        } else {
+          b.className = 'nav-tab flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-xl px-1 py-1.5 text-[11px] sm:text-xs font-bold transition-all bg-arirang-bg text-arirang-ink hover:bg-arirang-purpleLight leading-tight';
+        }
+      });
+      tabPanels.forEach(p => {
+        p.classList.toggle('hidden', p.id !== `tab-${target}`);
+      });
+    }
+
+    navTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('jump-ting-seat-btn').addEventListener('click', () => {
+      switchTab('concert');
+      setTimeout(() => {
+        document.getElementById('concert-seat-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+
+    document.getElementById('jump-wishpool-btn').addEventListener('click', () => {
+      switchTab('prepvote');
+      const wishSection = document.getElementById('wish-pool-section');
+      if (wishSection) wishSection.open = true;
+      setTimeout(() => {
+        wishSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+
+    // Device-Local Bias Photo Logic
+    const biasPhotoInput = document.getElementById('bias-photo-input');
+    const biasPhotoImg = document.getElementById('bias-photo-img');
+    const biasPhotoPlaceholder = document.getElementById('bias-photo-placeholder');
+    const clearBiasPhotoBtn = document.getElementById('clear-bias-photo-btn');
+
+    function renderBiasPhoto() {
+      const dataUrl = personalLocal.biasPhoto;
+      if (dataUrl) {
+        biasPhotoImg.src = dataUrl;
+        biasPhotoImg.classList.remove('hidden');
+        biasPhotoPlaceholder.classList.add('hidden');
+        clearBiasPhotoBtn.classList.remove('hidden');
+      } else {
+        biasPhotoImg.removeAttribute('src');
+        biasPhotoImg.classList.add('hidden');
+        biasPhotoPlaceholder.classList.remove('hidden');
+        clearBiasPhotoBtn.classList.add('hidden');
+      }
+    }
+
+    biasPhotoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 360, 0.72);
+        personalLocal.biasPhoto = compressed;
+        savePersonalLocal();
+        renderBiasPhoto();
+        showToast('已儲存我的本命照（純本機）');
+      } catch (err) {
+        showToast('圖片讀取失敗，請換一張照片');
+      }
+      biasPhotoInput.value = '';
+    });
+
+    clearBiasPhotoBtn.addEventListener('click', () => {
+      personalLocal.biasPhoto = '';
+      savePersonalLocal();
+      renderBiasPhoto();
+      showToast('已清除本命照');
+    });
+
+    // Render Tab 1: Group Polls
+    const pollsContainer = document.getElementById('polls-container');
+
+    function getPillStyle(v) {
+      if (v === '要去') return 'border-arirang-purple bg-arirang-purple text-white shadow-sm';
+      if (v === '不去') return 'border-zinc-400 bg-zinc-200 text-zinc-800';
+      return 'border-dashed border-slate-400 bg-white text-slate-600';
+    }
+
+    function renderPolls() {
+      pollsContainer.innerHTML = POLL_DEFINITIONS.map(poll => {
+        const votes = state.votes[poll.id] || poll.defaultVotes;
+        let yes = 0, no = 0, pending = 0;
+        MEMBERS.forEach(m => {
+          if (votes[m] === '要去') yes++;
+          else if (votes[m] === '不去') no++;
+          else pending++;
+        });
+
+        const buttonsHtml = MEMBERS.map(m => {
+          const val = votes[m] || '未表態';
+          return `
+            <div class="rounded-2xl border p-2 flex flex-col items-center justify-between gap-1.5 ${getPillStyle(val)}">
+              <div class="text-center leading-tight">
+                <div class="text-xs font-black">${m}</div>
+                <div class="text-[11px] font-bold">${val}</div>
+              </div>
+              <div class="grid grid-cols-2 gap-1 w-full">
+                <button type="button" data-poll="${poll.id}" data-member="${m}" data-choice="要去" class="choice-btn rounded-lg py-1 text-[10px] font-bold ${val === '要去' ? 'bg-white text-arirang-purpleDark' : 'bg-white/80 text-arirang-ink hover:bg-white'}">要去</button>
+                <button type="button" data-poll="${poll.id}" data-member="${m}" data-choice="不去" class="choice-btn rounded-lg py-1 text-[10px] font-bold ${val === '不去' ? 'bg-zinc-800 text-white' : 'bg-white/80 text-arirang-ink hover:bg-white'}">不去</button>
+              </div>
+              <button type="button" data-poll="${poll.id}" data-member="${m}" data-choice="未表態" class="choice-btn text-[9px] font-bold underline opacity-80 hover:opacity-100">重設未表態</button>
+            </div>
+          `;
+        }).join('');
+
+        const linkHtml = poll.linkUrl
+          ? `<div class="mt-2.5"><a href="${poll.linkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl bg-arirang-purpleLight px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-purple hover:text-white transition">${poll.linkLabel}</a></div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-ink">${poll.dayBadge}</span>
+              <div class="text-[11px] font-bold">
+                <span class="text-arirang-purpleDark">要去 ${yes}</span>
+                <span class="mx-1 text-slate-300">/</span>
+                <span class="text-zinc-600">不去 ${no}</span>
+                <span class="mx-1 text-slate-300">/</span>
+                <span class="text-slate-400">未表態 ${pending}</span>
+              </div>
+            </div>
+            <h3 class="mt-2 text-base font-black text-arirang-ink leading-snug">${poll.title}</h3>
+            <div class="mt-1.5 inline-block rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-bold text-amber-950">
+              💰 ${poll.price}
+            </div>
+            <p class="mt-2 text-xs text-arirang-muted leading-relaxed">${poll.desc}</p>
+            ${linkHtml}
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${buttonsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const { poll, member, choice } = btn.dataset;
+          state.votes[poll][member] = choice;
+          renderPolls();
+          pushCloud();
+          showToast(`${member}：${choice}`);
+        });
+      });
+    }
+
+    // Wish Pool (許願池)
+    const wishInput = document.getElementById('wish-input');
+    const wishDaySelect = document.getElementById('wish-day-select');
+    const wishAutoText = document.getElementById('wish-auto-text');
+    const wishAutoJumpBtn = document.getElementById('wish-auto-jump-btn');
+
+    function detectSuggestedDay(text) {
+      const t = (text || '').toLowerCase();
+      if (/樟宜|jewel|機場|寶可夢|星宇|退稅|etrs/.test(t)) {
+        return { label: 'Day 1 或 Day 5（機場線）', jumpId: 'day-1' };
+      }
+      if (/濱海灣|金沙|魚尾獅|摩天輪|超級樹|spectra|水舞|螺旋橋/.test(t)) {
+        return { label: 'Day 1 晚上（濱海灣花園線）', jumpId: 'day-1' };
+      }
+      if (/體育場|kallang|stadium|演唱會|波浪商場/.test(t)) {
+        return { label: 'Day 2（演唱會日）', jumpId: 'day-2' };
+      }
+      if (/聖淘沙|環球|uss|海灘|海洋館|怡豐城|vivocity|單軌|跨海/.test(t)) {
+        return { label: 'Day 3（海島線）', jumpId: 'day-3' };
+      }
+      if (/鳥園|飛禽|bird|烏節|orchard|中峇魯|new bahru|美術館|博物館|牛車水|哈芝巷|霸王茶姬|chagee/.test(t)) {
+        return { label: 'Day 4（市區／鳥園線）', jumpId: 'day-4' };
+      }
+      return { label: '不限天數（可自由選 Day 1–5）', jumpId: '' };
+    }
+
+    function updateWishAutoPreview() {
+      const manualVal = wishDaySelect.value;
+      const detected = detectSuggestedDay(wishInput.value);
+      if (manualVal !== 'auto') {
+        wishAutoText.textContent = `📌 已指定：${manualVal}`;
+        wishAutoJumpBtn.classList.add('hidden');
+        return;
+      }
+      wishAutoText.textContent = `💡 順路建議：${detected.label}`;
+      if (detected.jumpId) {
+        wishAutoJumpBtn.dataset.jumpDay = detected.jumpId;
+        wishAutoJumpBtn.classList.remove('hidden');
+      } else {
+        wishAutoJumpBtn.classList.add('hidden');
+      }
+    }
+
+    wishAutoJumpBtn.addEventListener('click', () => {
+      const dayId = wishAutoJumpBtn.dataset.jumpDay;
+      if (!dayId) return;
+      switchTab('itinerary');
+      setTimeout(() => {
+        document.getElementById(dayId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+
+    wishInput.addEventListener('input', updateWishAutoPreview);
+    wishDaySelect.addEventListener('change', updateWishAutoPreview);
+
+    const wishListContainer = document.getElementById('wish-list-container');
+    const wishCountBadge = document.getElementById('wish-count-badge');
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderWishes() {
+      const remainingCount = state.wishes.filter(w => !w.done).length;
+      wishCountBadge.textContent = `未完成 ${remainingCount} / ${state.wishes.length} 項`;
+      if (!state.wishes.length) {
+        wishListContainer.innerHTML = `<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">許願池目前是空的，輸入想買或想逛的東西投進來吧！</div>`;
+        return;
+      }
+
+      const sortedWishes = [...state.wishes].sort((a, b) => Number(a.done) - Number(b.done));
+
+      wishListContainer.innerHTML = sortedWishes.map(w => `
+        <div class="flex items-center justify-between gap-2 rounded-xl border ${w.done ? 'border-emerald-200 bg-emerald-50/50 opacity-80' : 'border-arirang-border bg-arirang-bg'} p-3">
+          <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+            <input type="checkbox" data-wish-id="${w.id}" ${w.done ? 'checked' : ''} class="wish-chk h-4 w-4 rounded accent-arirang-purple shrink-0" />
+            <div class="text-xs">
+              <span class="font-bold ${w.done ? 'line-through text-arirang-muted' : 'text-arirang-ink'}">${escapeHtml(w.text)}</span>
+              <span class="ml-1.5 inline-block rounded-lg bg-arirang-purpleLight px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">💡 ${escapeHtml(w.dayLabel)}</span>
+            </div>
+          </label>
+          <button type="button" data-del-wish="${w.id}" class="del-wish-btn rounded-lg px-2 py-1 text-[11px] font-bold text-slate-400 hover:bg-rose-50 hover:text-rose-700" title="刪除">✕</button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.wish-chk').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const target = state.wishes.find(item => item.id === e.target.dataset.wishId);
+          if (target) {
+            target.done = e.target.checked;
+            renderWishes();
+            pushCloud();
+          }
+        });
+      });
+
+      document.querySelectorAll('.del-wish-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.wishes = state.wishes.filter(item => item.id !== btn.dataset.delWish);
+          renderWishes();
+          pushCloud();
+          showToast('已從許願池移除');
+        });
+      });
+    }
+
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = wishInput.value.trim();
+      if (!text) return;
+      const detected = detectSuggestedDay(text);
+      const dayLabel = wishDaySelect.value === 'auto' ? detected.label : wishDaySelect.value;
+      state.wishes.unshift({
+        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        dayLabel,
+        jumpId: detected.jumpId,
+        done: false
+      });
+      wishInput.value = '';
+      wishDaySelect.value = 'auto';
+      updateWishAutoPreview();
+      renderWishes();
+      pushCloud();
+      showToast(`已投入許願池：${dayLabel}`);
+    });
+
+    // Day 3 Flexible Exit Mode Switcher
+    const d3ModeBtns = document.querySelectorAll('.d3-mode-btn');
+    const day3ModeBox = document.getElementById('day3-mode-box');
+
+    function renderDay3Mode(key) {
+      const m = DAY3_MODES[key] || DAY3_MODES.early;
+      d3ModeBtns.forEach(btn => {
+        if (btn.dataset.d3mode === key) {
+          btn.className = 'd3-mode-btn rounded-xl px-2 py-2 text-xs font-bold transition bg-arirang-purple text-white leading-tight';
+        } else {
+          btn.className = 'd3-mode-btn rounded-xl px-2 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight';
+        }
+      });
+      day3ModeBox.innerHTML = `
+        <div class="rounded-xl bg-white p-3 border border-arirang-border text-xs space-y-1.5">
+          <div class="font-bold text-arirang-purpleDark">${m.title}</div>
+          <ul class="space-y-1 text-arirang-muted list-disc pl-4 leading-relaxed">
+            ${m.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    d3ModeBtns.forEach(btn => {
+      btn.addEventListener('click', () => renderDay3Mode(btn.dataset.d3mode));
+    });
+    renderDay3Mode('early');
+
+    // Day 4 Daytime 3-Way Rolling Switcher
+    const d4DayBtns = document.querySelectorAll('.d4-day-btn');
+    const day4DaytimeBox = document.getElementById('day4-daytime-box');
+
+    function renderDay4Daytime(key) {
+      const p = DAY4_DAYTIME_PLANS[key] || DAY4_DAYTIME_PLANS.relaxed;
+      d4DayBtns.forEach(btn => {
+        if (btn.dataset.d4day === key) {
+          btn.className = 'd4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-arirang-purple text-white leading-tight';
+        } else {
+          btn.className = 'd4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight';
+        }
+      });
+      day4DaytimeBox.innerHTML = `
+        <div class="rounded-xl bg-white p-3 border border-arirang-border text-xs space-y-1.5">
+          <div class="font-bold text-arirang-purpleDark">${p.title}</div>
+          <ul class="space-y-1 text-arirang-muted list-disc pl-4 leading-relaxed">
+            ${p.steps.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    d4DayBtns.forEach(btn => {
+      btn.addEventListener('click', () => renderDay4Daytime(btn.dataset.d4day));
+    });
+    renderDay4Daytime('relaxed');
+
+    // Day 4 Evening 3-Group Route Switcher
+    const routeBtns = document.querySelectorAll('.route-btn');
+    const day4RouteBox = document.getElementById('day4-route-box');
+
+    function renderDay4Route(key) {
+      const r = DAY4_ROUTES[key] || DAY4_ROUTES.routeA;
+      routeBtns.forEach(btn => {
+        if (btn.dataset.route === key) {
+          btn.className = 'route-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-arirang-purple text-white leading-tight';
+        } else {
+          btn.className = 'route-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight';
+        }
+      });
+      day4RouteBox.innerHTML = `
+        <div class="rounded-xl bg-white p-3 border border-arirang-border text-xs space-y-1.5">
+          <div class="font-bold text-arirang-purpleDark">${r.title}</div>
+          <ul class="space-y-1 text-arirang-muted list-disc pl-4 leading-relaxed">
+            ${r.steps.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    routeBtns.forEach(btn => {
+      btn.addEventListener('click', () => renderDay4Route(btn.dataset.route));
+    });
+    renderDay4Route('routeB');
+
+    // Tab 3: Concert Bag Checklist & Ting's Entry Route
+    function renderConcertBag() {
+      const list = document.getElementById('concert-pack-list');
+      const prog = document.getElementById('concert-pack-progress');
+      let done = 0;
+
+      list.innerHTML = CONCERT_PACK_ITEMS.map(item => {
+        const checked = !!state.concertChecks?.[item.id];
+        if (checked) done++;
+        return `
+          <label class="flex items-start gap-2.5 rounded-xl border ${checked ? 'border-emerald-200 bg-emerald-50/50' : 'border-arirang-border bg-arirang-bg'} p-3 cursor-pointer">
+            <input type="checkbox" data-cpack="${item.id}" ${checked ? 'checked' : ''} class="cpack-chk mt-0.5 h-4 w-4 rounded accent-arirang-purple shrink-0" />
+            <span class="text-xs font-medium ${checked ? 'line-through text-arirang-muted' : 'text-arirang-ink'}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+
+      prog.textContent = `${done} / ${CONCERT_PACK_ITEMS.length}`;
+
+      document.querySelectorAll('.cpack-chk').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          state.concertChecks = state.concertChecks || {};
+          state.concertChecks[e.target.dataset.cpack] = e.target.checked;
+          saveSharedCache();
+          renderConcertBag();
+        });
+      });
+    }
+
+    const TIER_META_MAP = {
+      FLOOR: { label: '1F 平面區 (PA–PD)', level: 'floor' },
+      LOWER_1XX: { label: '1xx 下層看台', level: 'lower' },
+      MID_4XX: { label: '4xx 中層看台', level: 'mid' },
+      UPPER_6XX: { label: '6xx 高層看台', level: 'upper' }
+    };
+
+    const tingTierSelect = document.getElementById('ting-tier-select');
+    const tingSecInput = document.getElementById('ting-sec-input');
+    const tingRowInput = document.getElementById('ting-row-input');
+    const tingSeatNumInput = document.getElementById('ting-seatnum-input');
+
+    function syncTingInputs() {
+      const tierVal = TIER_META_MAP[state.tingSeat.tier] ? state.tingSeat.tier : 'FLOOR';
+      tingTierSelect.value = tierVal;
+      tingSecInput.value = state.tingSeat.section || '';
+      tingRowInput.value = state.tingSeat.row || '';
+      tingSeatNumInput.value = state.tingSeat.seatNum || '';
+    }
+
+    function renderTingSeatGuide() {
+      const { tier, section, row, seatNum } = state.tingSeat;
+      const tierInfo = TIER_META_MAP[tier] || TIER_META_MAP.FLOOR;
+      const sec = (section || '').trim().toUpperCase();
+      const rowTxt = row ? ` · 第 ${row.trim()} 排` : '';
+      const seatTxt = seatNum ? ` · ${seatNum.trim()} 號` : '';
+      const headlineEl = document.getElementById('ting-seat-headline');
+      const itinLineEl = document.getElementById('itin-seat-line');
+      const outputEl = document.getElementById('ting-route-output');
+
+      const displayLabel = sec ? `${tierInfo.label} · ${sec} 區${rowTxt}${seatTxt}` : tierInfo.label;
+      headlineEl.textContent = sec ? `${sec} 區${rowTxt}${seatTxt}` : '尚未填區號';
+      itinLineEl.textContent = sec
+        ? `席位：張・瀚・舒 PB13 區 9 排 ｜ 婷 ${sec} 區${rowTxt}${seatTxt}`
+        : '席位：張・瀚・舒 PB13 區 9 排';
+
+      let badge = '';
+      let title = '';
+      let steps = [];
+
+      if (tierInfo.level === 'floor') {
+        badge = 'Level 1 平面層動線';
+        title = `婷（${sec || tierInfo.label}）進場路線：走 1F 平面層 Floor 專屬閘口`;
+        steps = [
+          '從 Stadium MRT (CC6) Exit B 出站後，直接沿地面層指標前往 Floor 平面層安檢通道。',
+          '可與張、瀚、舒在 17:30 一同排隊安檢進場，動線最接近。'
+        ];
+      } else if (tierInfo.level === 'lower') {
+        badge = 'Level 1 下層看台動線';
+        title = `婷（${sec || tierInfo.label}）進場路線：走戶外斜坡上 Level 1 Plaza 對應閘口`;
+        steps = [
+          '從 Stadium MRT Exit B 出站後，沿戶外大斜坡 / 階梯上到 Level 1 Stadium Plaza 環形廣場。',
+          `依環形廣場色標指示牌找到 ${sec || '1xx'} 區對應象限閘口過安檢進場。`
+        ];
+      } else if (tierInfo.level === 'mid') {
+        badge = '4xx 中層看台動線';
+        title = `婷（${sec || tierInfo.label}）進場路線：上 Level 1 Plaza → 進場搭電扶梯上中層`;
+        steps = [
+          '從 Stadium MRT Exit B 出站後，沿戶外斜坡上到 Level 1 Stadium Plaza 環形廣場對應象限閘口過安檢。',
+          '進場後依指示搭室內電扶梯上 4xx 中層看台。'
+        ];
+      } else {
+        badge = '6xx 高層看台動線';
+        title = `婷（${sec || tierInfo.label}）進場路線：上 Level 1 Plaza → 搭專屬電扶梯直達高層`;
+        steps = [
+          '從 Stadium MRT Exit B 出站後，走戶外斜坡上到 Level 1 Stadium Plaza 環形廣場對應閘口過安檢。',
+          '進場後搭室內大型電扶梯上 6xx 高層看台；高層冷氣較強建議隨身帶薄外套。'
+        ];
+      }
+
+      outputEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="rounded-full bg-arirang-purpleLight px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">${badge}</span>
+          <span class="text-[11px] font-semibold text-arirang-muted">${displayLabel}</span>
+        </div>
+        <div class="text-xs font-bold text-arirang-ink">${title}</div>
+        <ul class="space-y-1 text-xs text-arirang-muted list-disc pl-4 leading-relaxed">
+          ${steps.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    document.getElementById('save-ting-btn').addEventListener('click', () => {
+      state.tingSeat = {
+        tier: tingTierSelect.value,
+        section: tingSecInput.value.trim().toUpperCase(),
+        row: tingRowInput.value.trim(),
+        seatNum: tingSeatNumInput.value.trim()
+      };
+      renderTingSeatGuide();
+      pushCloud();
+      showToast('已更新婷的座位與進場動線！');
+    });
+
+    // Tab 4: Lazy Google My Maps Toggle + 3-Way Category Filter
+    const toggleMyMapsBtn = document.getElementById('toggle-mymaps-btn');
+    const myMapsWrapper = document.getElementById('mymaps-embed-wrapper');
+    let myMapsLoaded = false;
+
+    toggleMyMapsBtn.addEventListener('click', () => {
+      const isHidden = myMapsWrapper.classList.contains('hidden');
+      if (isHidden) {
+        if (!myMapsLoaded) {
+          myMapsWrapper.innerHTML = `<iframe src="https://www.google.com/maps/d/embed?mid=1DIE7_NL1-yKqdpi46dNu9A6RboYi6x8" class="h-full w-full border-0" loading="lazy" title="BTS THE CITY 集章地圖"></iframe>`;
+          myMapsLoaded = true;
+        }
+        myMapsWrapper.classList.remove('hidden');
+        toggleMyMapsBtn.textContent = '🔼 收合內嵌地圖（省流量）';
+      } else {
+        myMapsWrapper.classList.add('hidden');
+        toggleMyMapsBtn.textContent = '🗺️ 點此展開內嵌地圖';
+      }
+    });
+
+    let activeSpotCat = 'stamp';
+    const spotCatBtns = document.querySelectorAll('.spot-cat-btn');
+    const spotsContainer = document.getElementById('spots-list-container');
+    const stampBadge = document.getElementById('stamp-progress-badge');
+
+    function renderSpots() {
+      const stampItems = ALL_SPOTS.filter(s => s.cat === 'stamp');
+      let stamped = 0;
+      stampItems.forEach(s => {
+        if (state.stampChecks[s.id]) stamped++;
+      });
+      stampBadge.textContent = `數位已集 ${stamped} / ${stampItems.length}`;
+
+      spotCatBtns.forEach(btn => {
+        if (btn.dataset.spotCat === activeSpotCat) {
+          btn.className = 'spot-cat-btn rounded-xl px-1.5 py-2.5 text-xs font-bold transition bg-arirang-purple text-white leading-tight';
+        } else {
+          btn.className = 'spot-cat-btn rounded-xl px-1.5 py-2.5 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight';
+        }
+      });
+
+      const filtered = ALL_SPOTS.filter(s => s.cat === activeSpotCat);
+
+      spotsContainer.innerHTML = filtered.map(spot => {
+        const isStamp = spot.cat === 'stamp';
+        const checked = isStamp && !!state.stampChecks[spot.id];
+        const tagColor = spot.cat === 'stamp' ? 'bg-arirang-ink' : (spot.cat === 'rewards' ? 'bg-arirang-purple' : 'bg-arirang-red');
+        const iconPrefix = spot.cat === 'rewards' ? '🎁' : (isStamp ? '' : '📸');
+
+        return `
+          <div class="rounded-2xl border ${checked ? 'border-emerald-300 bg-emerald-50/40' : 'border-arirang-border bg-white'} p-3.5 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 flex-1">
+                ${isStamp ? `<input type="checkbox" data-stamp="${spot.id}" ${checked ? 'checked' : ''} class="stamp-chk mt-1 h-4 w-4 rounded accent-arirang-purple shrink-0" />` : `<span class="mt-0.5 text-sm shrink-0">${iconPrefix}</span>`}
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="rounded-full ${tagColor} px-2 py-0.5 text-[10px] font-bold text-white">${spot.code}</span>
+                    <span class="rounded-md bg-arirang-bg px-2 py-0.5 text-[10px] font-semibold text-arirang-ink">${spot.day}</span>
+                    <span class="text-[10px] font-semibold text-arirang-muted">${spot.date}</span>
+                  </div>
+                  <div class="mt-1 text-sm font-black ${checked ? 'line-through text-arirang-muted' : 'text-arirang-ink'}">${spot.name}</div>
+                  <div class="mt-0.5 text-xs text-arirang-muted leading-relaxed">${spot.desc}</div>
+                </div>
+              </div>
+              <a href="${spot.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:bg-arirang-purpleLight">📍 導航</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.stamp-chk').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          state.stampChecks[e.target.dataset.stamp] = e.target.checked;
+          renderSpots();
+          pushCloud();
+          if (e.target.checked) showToast('已記錄完成一枚數位集章！（記得按【領取】）');
+        });
+      });
+    }
+
+    spotCatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSpotCat = btn.dataset.spotCat;
+        renderSpots();
+      });
+    });
+
+    // Tab 5: Interactive 3-Mode Local Transport Switcher
+    const tmodeBtns = document.querySelectorAll('.tmode-btn');
+    const transportModeOutput = document.getElementById('transport-mode-output');
+
+    function renderTransportMode(mode) {
+      const info = LOCAL_TRANSPORT_MODES[mode] || LOCAL_TRANSPORT_MODES.mrt;
+      tmodeBtns.forEach(btn => {
+        if (btn.dataset.tmode === mode) {
+          btn.className = 'tmode-btn flex flex-col items-center justify-center gap-1 rounded-xl py-2.5 px-2 text-xs font-bold transition bg-arirang-purple text-white shadow-sm leading-tight';
+        } else {
+          btn.className = 'tmode-btn flex flex-col items-center justify-center gap-1 rounded-xl py-2.5 px-2 text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border hover:border-arirang-purple leading-tight';
+        }
+      });
+      transportModeOutput.innerHTML = `
+        <div class="font-bold text-sm text-arirang-purpleDark">${info.title}</div>
+        <ul class="space-y-1.5 text-arirang-ink/90 list-disc pl-4 leading-relaxed">
+          ${info.items.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    tmodeBtns.forEach(btn => {
+      btn.addEventListener('click', () => renderTransportMode(btn.dataset.tmode));
+    });
+    renderTransportMode('mrt');
+
+    // Tab 5: Collapsible 5 Laws Toggle
+    const toggleLawsBtn = document.getElementById('toggle-laws-btn');
+    const lawsDetailBox = document.getElementById('laws-detail-box');
+    toggleLawsBtn.addEventListener('click', () => {
+      const isHidden = lawsDetailBox.classList.contains('hidden');
+      lawsDetailBox.classList.toggle('hidden');
+      toggleLawsBtn.textContent = isHidden ? '收合完整說明' : '展開完整說明';
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBiasPhoto();
+      syncTingInputs();
+      renderPolls();
+      renderWishes();
+      updateWishAutoPreview();
+      renderTingSeatGuide();
+      renderConcertBag();
+      renderSpots();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
