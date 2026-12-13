@@ -212,8 +212,8 @@
     }
     .v2-hero-top-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 114px;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) 136px;
+      gap: 14px;
       align-items: start;
     }
     .v2-badge-cluster {
@@ -223,16 +223,6 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 7px;
-    }
-    .v2-polaroid-signature {
-      margin-top: 3px;
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #7c6f99;
-      line-height: 1.2;
-      user-select: none;
     }
     .v2-brand-pill {
       display: inline-flex;
@@ -275,9 +265,9 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 5px;
-      margin-top: 8px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-top: 12px;
+      margin-bottom: 2px;
       position: relative;
     }
     .v2-hero-date {
@@ -406,38 +396,39 @@
     }
     .v2-polaroid-card {
       width: 100%;
-      max-width: 114px;
+      max-width: 136px;
       background: #ffffff;
       border: 1px solid #e5ddf7;
-      border-radius: 9px;
-      padding: 6px 6px 7px;
+      border-radius: 10px;
+      padding: 6px 6px 5px;
       box-shadow: 0 8px 18px rgba(60, 34, 168, 0.1);
       transform: rotate(1.6deg);
       position: relative;
       cursor: pointer;
       text-align: center;
+      z-index: 2;
     }
     .v2-polaroid-tape {
       position: absolute;
       top: -6px;
       left: 50%;
       transform: translateX(-50%) rotate(-3deg);
-      width: 40px;
+      width: 42px;
       height: 11px;
       background: rgba(203, 184, 248, 0.72);
       border-radius: 2px;
       pointer-events: none;
     }
     .v2-polaroid-photo-slot {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
       background: #f3effc;
-      border-radius: 4px;
+      border-radius: 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 6px;
+      padding: 4px;
       color: #2f2844;
     }
     .v2-polaroid-photo-slot img {
@@ -447,20 +438,23 @@
       display: block;
     }
     .v2-polaroid-caption {
-      margin-top: 5px;
+      margin-top: 4px;
       font-size: 9px;
       font-weight: 800;
       color: #4f4668;
       letter-spacing: 0.04em;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     @media (max-width: 420px) {
       .v2-hero-top-grid {
-        grid-template-columns: minmax(0, 1fr) 100px;
-        gap: 9px;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
       }
       .v2-polaroid-card {
-        max-width: 100px;
+        max-width: 148px;
+        justify-self: center;
+        margin-top: 2px;
+        margin-bottom: 4px;
       }
       .v2-hero-action-btn {
         font-size: 12px;
@@ -468,6 +462,278 @@
       }
     }
 
+
+    .v2-mini-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 9px;
+    }
+    .v2-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #A81C32;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 2px 5px rgba(168, 28, 50, 0.18);
+    }
+    .v2-mini-badge:nth-child(1) { transform: rotate(-1deg); }
+    .v2-mini-badge:nth-child(2) { transform: rotate(0.4deg); }
+    .v2-mini-badge:nth-child(3) { transform: rotate(-0.6deg); }
+    .v2-mini-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      border-top: 1px dashed #D8CBE8;
+      padding-top: 9px;
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #2B2440;
+    }
+    .v2-mini-sched {
+      border-left: 2px solid #A81C32;
+      padding-left: 9px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 8px;
+      font-size: 10px;
+      line-height: 1.25;
+    }
+    .v2-mini-sched strong {
+      display: block;
+      color: #A81C32;
+      font-weight: 800;
+    }
+    .v2-mini-hotel-link {
+      color: #A81C32;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(168, 28, 50, 0.55);
+      background: transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    @media (max-width: 420px) {
+      .v2-mini-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+    }
+
+
+    /* === v8_4 Updates: Hero monochrome outline badges + Concert & 12/17 solid red swatches === */
+    .v2-hero-date {
+      color: #A81C32 !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+    }
+    .v2-mini-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 4px;
+    }
+    .v2-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF !important;
+      color: #8E1B2B !important;
+      border: 1.5px solid #A81C32 !important;
+      font-size: 11px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 4px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.01em;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    button.v2-mini-badge {
+      cursor: pointer;
+    }
+    button.v2-mini-badge:hover,
+    button.v2-mini-badge:active {
+      background: #FDF4F5 !important;
+    }
+    .v2-polaroid-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .v2-hero-pending-wrap {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Solid red-family swatches for 12/17 day tab, DAY 2 card, and Concert tab (no purple, no gradients) */
+    .concert-day-pill-idle {
+      background: #FDF4F5 !important;
+      border: 1.5px solid #D9A7AE !important;
+      color: #7A1C28 !important;
+    }
+    .concert-day-pill-active {
+      background: #A81C32 !important;
+      border: 1.5px solid #7A1C28 !important;
+      color: #FFFFFF !important;
+      box-shadow: none !important;
+    }
+    #tab-concert,
+    #day-2 {
+      background-color: #FDF4F5 !important;
+      border-color: #D49AA2 !important;
+      color: #4A1219 !important;
+    }
+    #tab-concert > div,
+    #tab-concert > details,
+    #day-2 .bg-white {
+      background-color: #FFF9FA !important;
+      border-color: #DFB4B9 !important;
+    }
+    #tab-concert .bg-arirang-bg,
+    #tab-concert .bg-arirang-lavender,
+    #tab-concert .bg-arirang-lavender\/65,
+    #tab-concert .bg-arirang-lavenderSoft,
+    #tab-concert .bg-arirang-lavenderSoft\/75,
+    #day-2 .bg-arirang-bg\/85,
+    #day-2 .bg-arirang-lavenderSoft,
+    #day-2 .bg-arirang-redLight,
+    #day-2 .bg-arirang-redLight\/45 {
+      background-color: #F7E4E6 !important;
+      border-color: #D9A7AE !important;
+    }
+    #tab-concert .text-arirang-purpleDark,
+    #tab-concert .text-arirang-redDark,
+    #tab-concert .text-arirang-ink,
+    #day-2 .text-arirang-purpleDark,
+    #day-2 .text-arirang-redDark,
+    #day-2 .text-arirang-ink {
+      color: #6B1722 !important;
+    }
+    #tab-concert .text-arirang-muted,
+    #day-2 .text-arirang-muted {
+      color: #82434C !important;
+    }
+    #tab-concert .border-arirang-border,
+    #tab-concert .border-arirang-lavenderBorder,
+    #day-2 .border-arirang-border {
+      border-color: #DFB4B9 !important;
+    }
+    #tab-concert .soft-lav-active,
+    #day-2 .soft-lav-active {
+      background-color: #A81C32 !important;
+      color: #FFFFFF !important;
+      border-color: #7A1C28 !important;
+      box-shadow: none !important;
+    }
+    #tab-concert .accent-arirang-purple {
+      accent-color: #A81C32 !important;
+    }
+    #tab-concert .bg-arirang-red,
+    #day-2 .bg-arirang-red {
+      background-color: #A81C32 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* === v8_4_3 Updates: Accordion arrow, pure-SVG back-to-top, #D92B3A lively red hero === */
+    .acc-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      line-height: 1;
+    }
+    details[open] > summary .acc-arrow {
+      transform: rotate(180deg);
+    }
+    #back-to-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 45;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #D92B3A;
+      color: #D92B3A;
+      box-shadow: 0 6px 16px rgba(30, 27, 46, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+    #back-to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #back-to-top-btn:active {
+      transform: scale(0.95);
+    }
+    .hero-mist-gradient {
+      background: linear-gradient(180deg, #FDF7F7 0%, #FBF8F8 72%, #F7F6FA 100%) !important;
+    }
+    .v2-hero-ticket-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFC 100%) !important;
+      border-color: #F0D2D5 !important;
+      box-shadow: 0 12px 30px rgba(217, 43, 58, 0.08) !important;
+    }
+    .v2-brand-pill {
+      border: 1.5px solid #D92B3A !important;
+      color: #D92B3A !important;
+      background: #FFFFFF !important;
+    }
+    .v2-tour-eyebrow {
+      display: inline-block;
+      border: 1.5px solid #D92B3A;
+      border-radius: 999px;
+      padding: 2px 10px;
+      color: #D92B3A !important;
+      background: #FFFFFF;
+    }
+    .v2-hero-date {
+      color: #D92B3A !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+    }
+    .v2-mini-badge {
+      background: #D92B3A !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #D92B3A !important;
+      font-style: normal !important;
+      font-weight: 800 !important;
+      border-radius: 999px !important;
+      padding: 4px 11px !important;
+    }
+    button.v2-mini-badge:hover,
+    button.v2-mini-badge:active {
+      background: #C12331 !important;
+    }
+    .v2-pending-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      border: 1.5px solid #D92B3A;
+      background: #FFF5F6;
+      color: #D92B3A;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body class="relative min-h-screen pb-24 text-arirang-ink antialiased selection:bg-arirang-lavenderSoft selection:text-arirang-purpleDark">
@@ -541,6 +807,25 @@
                 <p class="v2-tour-eyebrow">SINGAPORE TOUR PASS</p>
                 <h1 class="v2-hero-title">BTS THE CITY 'ARIRANG'<span class="v2-hero-title-sub">逮丸郎出發SG</span></h1>
                 <div class="v2-hero-date">2026/12/16–20</div>
+                <div class="v2-mini-badges">
+                  <span class="v2-mini-badge">✓ Chang / Han / Shu / Ting</span>
+                  <span class="v2-mini-badge">12/17 BTS CONCERT</span>
+                  <button
+                    type="button"
+                    id="hotel-menu-toggle-btn"
+                    aria-expanded="false"
+                    aria-controls="hotel-action-popover"
+                    class="v2-mini-badge"
+                  >Travelodge Harbourfront ↗</button>
+                </div>
+                <div
+                  id="hotel-action-popover"
+                  class="hidden mt-1.5 w-fit max-w-full rounded-xl border border-[#DFB4B9] bg-white p-1.5 shadow-lg text-left space-y-1 z-30"
+                >
+                  <a href="tel:+6568186666" class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:bg-[#FDF4F5] transition whitespace-nowrap">📞 撥打電話</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=50+Telok+Blangah+Road,+Singapore+098828" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-[#8E1B2B] hover:bg-[#FDF4F5] transition whitespace-nowrap">📍 開啟 Google Maps</a>
+                  <button type="button" data-copy="50 Telok Blangah Road, Singapore 098828" class="copy-addr-btn flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:bg-[#FDF4F5] transition whitespace-nowrap">📋 複製地址</button>
+                </div>
               </div>
 
               <div class="v2-polaroid-card" title="戳我上傳本命拍立得">
@@ -549,53 +834,78 @@
                   <div class="v2-polaroid-photo-slot">
                     <img id="bias-photo-img" alt="我的本命照" class="hidden h-full w-full object-cover" />
                     <div id="bias-photo-placeholder" class="flex flex-col items-center justify-center">
-                      <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="margin-bottom:3px;">
+                      <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="margin-bottom:4px;">
                         <path d="M18 31s-12-7.5-12-16.2C6 10.5 9.3 7.5 13.2 7.5c2.2 0 4.1 1.1 4.8 2.8.7-1.7 2.6-2.8 4.8-2.8 3.9 0 7.2 3 7.2 7.3C30 23.5 18 31 18 31z" fill="#8b6fe8" stroke="#1e1930" stroke-width="2.1"/>
                       </svg>
-                      <div style="font-size:10.5px;font-weight:900;line-height:1.15;">本命拍立得</div>
+                      <div style="font-size:11px;font-weight:900;line-height:1.15;">本命拍立得</div>
                       <div style="font-size:9px;color:#5d5475;margin-top:2px;">戳我</div>
                     </div>
                   </div>
                 </label>
                 <input id="bias-photo-input" type="file" accept="image/*" class="hidden" />
                 <div class="v2-polaroid-caption">SG · 12/16–20</div>
-                <span class="v2-polaroid-signature">Ava studio</span>
                 <button type="button" id="clear-bias-photo-btn" class="hidden absolute bottom-1 right-1 rounded bg-white/95 px-1 text-[9px] font-bold text-arirang-redDark">清除</button>
               </div>
             </div>
 
-            <div class="v2-hero-meta-row">
-              <div class="v2-hero-crew-hotel">
-                <div class="v2-hero-crew">張 · 瀚 · 舒 · 婷</div>
-                <div>
-                  <button
-                    type="button"
-                    id="hotel-menu-toggle-btn"
-                    aria-expanded="false"
-                    aria-controls="hotel-action-popover"
-                    class="v2-hero-hotel-btn"
-                  >Travelodge Harbourfront Singapore</button>
+            <div class="v2-hero-pending-wrap">
+              <details id="prep-pending-table" class="rounded-xl border border-[#F0D2D5] bg-white/95 px-3 py-2.5 shadow-sm group">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-2 min-h-[36px] text-xs font-black text-arirang-ink whitespace-nowrap">
+                  <span>📌 重點公告</span>
+                  <span class="v2-pending-pill">
+                    <span id="prep-pending-summary-label">待確認 6/6</span>
+                    <span class="acc-arrow" aria-hidden="true">▾</span>
+                  </span>
+                </summary>
+                <div class="v2-pending-panel space-y-2.5">
+                  <ol id="hero-notice-body" class="v2-notice-list">
+                    <li>12/17 國家體育場 19:00 開唱（包袋 ≤ 35×20×30 cm，婷的座位號待登錄）</li>
+                    <li>12/18 環球影城 &amp; 12/16–20 集章掃碼務必按【領取】，尚有代訂投票待確認</li>
+                  </ol>
+                  <table class="w-full text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="border-b border-arirang-border text-arirang-muted">
+                        <th class="py-1.5 pr-2 font-bold">時段</th>
+                        <th class="py-1.5 pr-2 font-bold">待決定項目</th>
+                        <th class="py-1.5 font-bold text-right">建議處理</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-arirang-border/60">
+                      <tr>
+                        <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 2 演唱會</td>
+                        <td class="py-2 pr-2 font-medium text-arirang-ink">婷的樓層／區域登錄</td>
+                        <td class="py-2 text-right align-top"><button type="button" id="jump-ting-seat-btn" class="rounded-lg bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2 py-0.5 text-[11px] font-bold text-arirang-purpleDark hover:opacity-90 transition">前往填寫 →</button></td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 環球</td>
+                        <td class="py-2 pr-2 font-medium text-arirang-ink">USS 快速通關 ＆ 晚上是否留園看 21:00 煙火</td>
+                        <td class="py-2 text-arirang-purpleDark font-semibold text-right align-top">入園後滾動決定</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 / 4 穿搭</td>
+                        <td class="py-2 pr-2 font-medium text-arirang-ink">哪天穿 BTS 吊嘎＋薄罩衫（建議 Day 4）</td>
+                        <td class="py-2 text-arirang-muted font-semibold text-right align-top">現場彈性決定</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 白天</td>
+                        <td class="py-2 pr-2 font-medium text-arirang-ink">睡飽省力版 vs. 飛禽公園鳥園 vs. 市區集章</td>
+                        <td class="py-2 text-arirang-muted font-semibold text-right align-top">待投票／看體力</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 傍晚</td>
+                        <td class="py-2 pr-2 font-medium text-arirang-ink">美術館 POP-UP 預約確認 ＆ 20:00 場次取捨</td>
+                        <td class="py-2 text-arirang-redDark font-bold text-right align-top">出發前必確認</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 晚上</td>
+                        <td class="py-2 pr-2 font-medium text-arirang-ink">聖淘沙 Rave &amp; Drone 無人機派對購票人數</td>
+                        <td class="py-2 text-arirang-redDark font-bold text-right align-top">趕得上秀再買</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-                <div
-                  id="hotel-action-popover"
-                  class="hidden mt-1 w-fit max-w-full rounded-xl border border-arirang-lavenderBorder bg-white p-1.5 shadow-lg text-left space-y-1 z-30"
-                >
-                  <a href="tel:+6568186666" class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:bg-arirang-lavenderSoft transition whitespace-nowrap">📞 撥打電話</a>
-                  <a href="https://www.google.com/maps/search/?api=1&query=50+Telok+Blangah+Road,+Singapore+098828" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition whitespace-nowrap">📍 開啟 Google Maps</a>
-                  <button type="button" data-copy="50 Telok Blangah Road, Singapore 098828" class="copy-addr-btn flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-arirang-ink hover:bg-arirang-lavenderSoft transition whitespace-nowrap">📋 複製地址</button>
-                </div>
-              </div>
+              </details>
             </div>
-
-            <div class="v2-ticket-divider-row">
-              <span class="v2-notice-pill">📌 旅途重點公告</span>
-              <span class="v2-dashed-line"></span>
-            </div>
-
-            <ol id="hero-notice-body" class="v2-notice-list">
-              <li>12/17 國家體育場 19:00 開唱（包袋 ≤ 35×20×30 cm，婷的座位號待登錄）</li>
-              <li>12/18 環球影城 &amp; 12/16–20 集章掃碼務必按【領取】，尚有代訂投票待確認</li>
-            </ol>
           </div>
 
           <nav class="v2-hero-action-bar" aria-label="快捷功能">
@@ -668,8 +978,7 @@
               <h3 class="mt-1 text-sm sm:text-base font-black text-arirang-ink leading-snug">左營高鐵 → 桃園機捷 → 桃機 T2 關鍵轉乘</h3>
             </div>
             <span class="text-xs font-bold text-arirang-purpleDark shrink-0 pt-1">
-              <span class="group-open:hidden">戳我 ▾</span>
-              <span class="hidden group-open:inline">收合 ▴</span>
+              <span class="acc-arrow" aria-hidden="true">▾</span>
             </span>
           </summary>
           <div class="mt-3 pt-3 border-t border-arirang-border space-y-2.5 text-xs">
@@ -709,81 +1018,28 @@
             <div id="active-voter-group" class="grid grid-cols-4 gap-1 flex-1"></div>
           </div>
 
-            <details id="prep-pending-table" class="rounded-xl border border-arirang-lavenderBorder bg-white/95 px-3 py-2.5 shadow-sm group">
-              <summary class="cursor-pointer list-none flex items-center justify-between gap-2 min-h-[36px] text-xs font-black text-arirang-purpleDark">
-                <span id="prep-pending-summary-label">展開待確認事項總表 (待確認 6 / 6 項)</span>
-                <span class="shrink-0">
-                  <span class="group-open:hidden">戳我 ▾</span>
-                  <span class="hidden group-open:inline">收合 ▴</span>
-                </span>
-              </summary>
-              <div class="v2-pending-panel">
-                <table class="w-full text-left border-collapse text-[11px]">
-                  <thead>
-                    <tr class="border-b border-arirang-border text-arirang-muted">
-                      <th class="py-1.5 pr-2 font-bold">時段</th>
-                      <th class="py-1.5 pr-2 font-bold">待決定項目</th>
-                      <th class="py-1.5 font-bold text-right">建議處理</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-arirang-border/60">
-                    <tr>
-                      <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 2 演唱會</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">婷的樓層／區域登錄</td>
-                      <td class="py-2 text-right align-top"><button type="button" id="jump-ting-seat-btn" class="rounded-lg bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2 py-0.5 text-[11px] font-bold text-arirang-purpleDark hover:opacity-90 transition">前往填寫 →</button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 環球</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">USS 快速通關 ＆ 晚上是否留園看 21:00 煙火</td>
-                      <td class="py-2 text-arirang-purpleDark font-semibold text-right align-top">入園後滾動決定</td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 / 4 穿搭</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">哪天穿 BTS 吊嘎＋薄罩衫（建議 Day 4）</td>
-                      <td class="py-2 text-arirang-muted font-semibold text-right align-top">現場彈性決定</td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 白天</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">睡飽省力版 vs. 飛禽公園鳥園 vs. 市區集章</td>
-                      <td class="py-2 text-arirang-muted font-semibold text-right align-top">待投票／看體力</td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 傍晚</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">美術館 POP-UP 預約確認 ＆ 20:00 場次取捨</td>
-                      <td class="py-2 text-arirang-redDark font-bold text-right align-top">出發前必確認</td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 4 晚上</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">聖淘沙 Rave &amp; Drone 無人機派對購票人數</td>
-                      <td class="py-2 text-arirang-redDark font-bold text-right align-top">趕得上秀再買</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </details>
-
-          <!-- 直接展開的去／不去轉盤 -->
-          <div id="prep-wheel-block" class="scroll-mt-[120px] rounded-2xl border-2 border-arirang-border bg-white p-3.5 shadow-sm space-y-2.5">
+          <!-- 預設收合且精簡尺寸的去／不去轉盤 -->
+          <div id="prep-wheel-block" class="scroll-mt-[120px] rounded-2xl border-2 border-arirang-border bg-white px-3 py-2.5 shadow-sm space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-black text-sky-950">🎡 去／不去命運轉盤（固定 6 格藍白交錯）</span>
-              <button type="button" id="wheel-pill-toggle-btn" aria-expanded="true" class="rounded-full border border-sky-700/30 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-900 hover:bg-sky-100 transition">收合轉盤</button>
+              <span class="text-xs font-black text-sky-950">🎡 去／不去命運轉盤（6 格藍白交錯）</span>
+              <button type="button" id="wheel-pill-toggle-btn" aria-expanded="false" class="rounded-full border border-sky-700/30 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-900 hover:bg-sky-100 transition">展開轉盤</button>
             </div>
-            <div id="wheel-panel-body" class="flex flex-col sm:flex-row items-center gap-4">
-              <div class="relative shrink-0 w-[190px] h-[190px] flex items-center justify-center">
-                <div class="absolute -top-1.5 z-10 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-[#0F2C59] drop-shadow"></div>
-                <canvas id="wheel-canvas" width="190" height="190" class="rounded-full border-4 border-[#1D4ED8] shadow-md"></canvas>
+            <div id="wheel-panel-body" class="hidden flex flex-col sm:flex-row items-center gap-3 pt-1">
+              <div class="relative shrink-0 w-[144px] h-[144px] flex items-center justify-center">
+                <div class="absolute -top-1.5 z-10 w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[15px] border-t-[#0F2C59] drop-shadow"></div>
+                <canvas id="wheel-canvas" width="144" height="144" class="rounded-full border-[3px] border-[#1D4ED8] shadow-md"></canvas>
               </div>
-              <div class="flex-1 w-full space-y-2 text-center sm:text-left">
-                <div class="rounded-xl bg-sky-50 border border-sky-200 p-2.5 space-y-1">
-                  <div class="text-[11px] font-bold text-sky-800">命運判決</div>
-                  <div id="wheel-result-text" class="text-sm font-black text-[#0F2C59]">按下按鈕交給宇宙決定</div>
+              <div class="flex-1 w-full space-y-1.5 text-center sm:text-left">
+                <div class="rounded-xl bg-sky-50 border border-sky-200 px-2.5 py-2 space-y-0.5">
+                  <div class="text-[10px] font-bold text-sky-800">命運判決</div>
+                  <div id="wheel-result-text" class="text-xs sm:text-sm font-black text-[#0F2C59]">按下按鈕交給宇宙決定</div>
                   <div id="wheel-quip-text" class="text-[11px] font-semibold text-arirang-muted leading-snug"></div>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" id="wheel-spin-btn" class="flex-1 min-h-[44px] rounded-xl bg-[#1E3A8A] px-4 py-2 text-xs font-bold text-white hover:bg-[#172554] transition shadow-sm">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" id="wheel-spin-btn" class="flex-1 min-h-[40px] rounded-xl bg-[#1E3A8A] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#172554] transition shadow-sm">
                     🎲 立即轉去／不去
                   </button>
-                  <a id="external-lottery-link" href="https://pickerwheel.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink hover:border-sky-700 transition">
+                  <a id="external-lottery-link" href="https://pickerwheel.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[40px] rounded-xl border border-arirang-border bg-arirang-bg px-2.5 py-1.5 text-xs font-bold text-arirang-ink hover:border-sky-700 transition">
                     備援轉盤 ↗
                   </a>
                 </div>
@@ -810,8 +1066,7 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="wish-count-badge" class="rounded-full bg-arirang-lavenderSoft px-2.5 py-0.5 text-xs font-bold text-arirang-purpleDark">0 項</span>
             <span class="text-xs font-bold text-arirang-purpleDark">
-              <span class="group-open:hidden">戳我 ▾</span>
-              <span class="hidden group-open:inline">收合 ▴</span>
+              <span class="acc-arrow" aria-hidden="true">▾</span>
             </span>
           </div>
         </summary>
@@ -913,7 +1168,7 @@
         <details class="mt-3 rounded-xl bg-arirang-bg p-3 text-xs">
           <summary class="cursor-pointer list-none flex items-center justify-between font-bold text-arirang-purpleDark">
             <span>🚐 12/16 樟宜機場 → Travelodge Harbourfront 交通比較</span>
-            <span class="text-[11px]">戳我 ▾</span>
+            <span class="text-[11px] acc-arrow" aria-hidden="true">▾</span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 text-arirang-ink/90 list-disc pl-4 leading-relaxed">
             <li><strong>計程車（推薦 4 人分攤）</strong>：跳表約 <strong>SGD 25–45</strong>，另加機場附加費 <strong>SGD 6–8</strong>，直達飯店免搬行李上下月台。</li>
@@ -1007,8 +1262,7 @@
           <summary class="cursor-pointer font-bold text-arirang-redDark list-none flex items-center justify-between gap-2">
             <span>⚠️ 設施關閉與 2026 入園注意事項</span>
             <span class="text-[11px] shrink-0">
-              <span class="group-open:hidden">戳我 ▾</span>
-              <span class="hidden group-open:inline">收合 ▴</span>
+              <span class="acc-arrow" aria-hidden="true">▾</span>
             </span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-red/25 space-y-1.5 text-arirang-ink/90 list-disc pl-4 leading-relaxed">
@@ -1132,8 +1386,7 @@
           <div class="flex flex-col items-end gap-1 shrink-0">
             <span id="concert-pack-progress" class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-1 text-xs font-bold text-arirang-purpleDark">0 / 7</span>
             <span class="text-[11px] font-bold text-arirang-purpleDark">
-              <span class="group-open:hidden">戳我 ▾</span>
-              <span class="hidden group-open:inline">收合 ▴</span>
+              <span class="acc-arrow" aria-hidden="true">▾</span>
             </span>
           </div>
         </summary>
@@ -1291,8 +1544,7 @@
         <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
           <h2 class="text-base font-black text-arirang-ink">🏨 入住飯店 ＆ 駐新加坡台北代表處急難救助</h2>
           <span class="text-xs font-bold text-arirang-purpleDark shrink-0">
-            <span class="group-open:hidden">戳我 ▾</span>
-            <span class="hidden group-open:inline">收合 ▴</span>
+            <span class="acc-arrow" aria-hidden="true">▾</span>
           </span>
         </summary>
 
@@ -1350,7 +1602,7 @@
         <details open class="rounded-xl bg-arirang-bg p-3 text-xs space-y-2 group">
           <summary class="cursor-pointer list-none flex items-center justify-between font-black text-arirang-purpleDark">
             <span>🏝️ 聖淘沙 / VivoCity / RWS（7 項）</span>
-            <span class="text-[11px]"><span class="group-open:hidden">戳我 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
+            <span class="text-[11px]"><span class="acc-arrow" aria-hidden="true">▾</span></span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 list-disc pl-4 text-arirang-ink leading-relaxed">
             <li><strong>BTS THE CITY ARIRANG Sentosa Express</strong>｜VivoCity ↔ Beach｜12/16–20 07:00–00:00｜一般車資，順路遇主題車廂即可，不必特地等。</li>
@@ -1366,7 +1618,7 @@
         <details class="rounded-xl bg-arirang-bg p-3 text-xs space-y-2 group">
           <summary class="cursor-pointer list-none flex items-center justify-between font-black text-arirang-purpleDark">
             <span>🏛️ 市政區 / 克拉碼頭 / 烏節路 / 加冷 / 紐巴魯 / 交通卡車（6 項）</span>
-            <span class="text-[11px]"><span class="group-open:hidden">戳我 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
+            <span class="text-[11px]"><span class="acc-arrow" aria-hidden="true">▾</span></span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 list-disc pl-4 text-arirang-ink leading-relaxed">
             <li><strong>國家美術館 Pop After Pop 藝術路線</strong>｜國家美術館｜12/16–20 10:00–19:00｜含集章點與拍貼機，留意 19:00 閉館與預約/排隊狀況。</li>
@@ -1381,7 +1633,7 @@
         <details class="rounded-xl bg-arirang-bg p-3 text-xs space-y-2 group">
           <summary class="cursor-pointer list-none flex items-center justify-between font-black text-arirang-purpleDark">
             <span>🌃 濱海灣 / 星耀樟宜 / 萬態 / 日常連鎖與餐廳（4 項）</span>
-            <span class="text-[11px]"><span class="group-open:hidden">戳我 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
+            <span class="text-[11px]"><span class="acc-arrow" aria-hidden="true">▾</span></span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 list-disc pl-4 text-arirang-ink leading-relaxed">
             <li><strong>濱海灣花園擎天樹燈光音樂秀</strong>｜濱海灣花園｜12/16–20 21:35–21:50｜挑順路晚上看 15 分鐘即可，留意夜間散場交通。</li>
@@ -1529,16 +1781,18 @@
             <canvas id="story-canvas" width="1080" height="1920" class="block h-full w-full"></canvas>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 gap-2">
             <button type="button" id="story-download-btn" class="min-h-[44px] rounded-xl bg-arirang-ink px-3 py-2 text-xs font-bold text-white hover:opacity-90 transition">
-              ⬇️ 下載圖卡
+              📤 分享／下載圖卡
             </button>
             <button type="button" id="story-copy-btn" class="min-h-[44px] rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink hover:border-arirang-lavenderBorder transition">
               📋 複製句子
             </button>
-            <button type="button" id="story-share-btn" class="hidden col-span-2 sm:col-span-1 min-h-[44px] rounded-xl bg-arirang-red px-3 py-2 text-xs font-bold text-white hover:bg-arirang-redHover transition">
-              📤 直接分享
-            </button>
+            <button type="button" id="story-share-btn" class="hidden" aria-hidden="true"></button>
+          </div>
+          <div id="story-fallback-wrap" class="hidden rounded-xl border border-arirang-border bg-arirang-bg p-2.5 text-center space-y-1.5">
+            <p class="text-[11px] font-bold text-arirang-ink">若瀏覽器未自動存檔，請長按下方圖片「加入照片／儲存影像」</p>
+            <img id="story-fallback-img" alt="9:16 限動預覽圖" class="mx-auto max-w-[210px] rounded-xl border border-arirang-border" />
           </div>
         </div>
       </div>
@@ -1551,7 +1805,17 @@
   </footer>
 
   <!-- Corner Floating Controls -->
-  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+  <button
+    type="button"
+    id="back-to-top-btn"
+    aria-label="回到頂端"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div class="fixed right-4 z-40 flex flex-col items-end gap-2" style="bottom: calc(68px + env(safe-area-inset-bottom));">
     <div id="swimmer-tip-bubble" class="hidden max-w-[240px] rounded-2xl border-2 border-arirang-lavenderBorder bg-white/95 px-3 py-2 text-[11px] font-bold text-arirang-ink shadow-lg backdrop-blur-sm leading-snug">
       <div class="flex items-start justify-between gap-2">
         <span id="swimmer-tip-text">🏊 KEEP SWIMMING · 記得帶空水瓶過安檢！</span>
@@ -1560,15 +1824,6 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <button
-        type="button"
-        id="back-to-top-btn"
-        aria-label="回到頂端"
-        class="hidden items-center gap-1 rounded-full border border-arirang-border bg-white/95 px-3 py-2 text-xs font-bold text-arirang-purpleDark shadow-md backdrop-blur-sm hover:bg-arirang-lavenderSoft transition"
-      >
-        <span>↑ 頂端</span>
-      </button>
-
       <button
         type="button"
         id="pixel-swimmer-btn"
@@ -1732,7 +1987,7 @@
         badgeSvg.innerHTML = '';
         appendArirangThreeCirclesSVG(badgeSvg, {
           cx1: 8, cx2: 22, cx3: 36, cy: 8, r: 6.2,
-          fill: '#D91E36', cutout: '#FFFFFF',
+          fill: '#D92B3A', cutout: '#FFFFFF',
           ringHoleR: 2.2, barHalfH: 1.35, splitHalfW: 1.05
         });
       }
@@ -2185,6 +2440,71 @@
     loadSharedCache();
     loadPersonalLocal();
 
+    const PENDING_QUEUE_KEY = 'bts_sg_2026_pending_queue_v1';
+    const DELETED_WISHES_KEY = 'bts_sg_2026_deleted_wishes_v1';
+
+    function readJsonArray(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function writeJsonArray(key, arr) {
+      try {
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch (e) {}
+    }
+    function enqueuePending(payload) {
+      const q = readJsonArray(PENDING_QUEUE_KEY);
+      q.push(payload);
+      writeJsonArray(PENDING_QUEUE_KEY, q.slice(-40));
+    }
+    async function flushPendingQueue() {
+      const q = readJsonArray(PENDING_QUEUE_KEY);
+      if (!q.length || !SHEET_WEBHOOK_URL) return;
+      const remain = [];
+      for (const item of q) {
+        try {
+          const res = await fetchWithTimeout(
+            SHEET_WEBHOOK_URL,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(item)
+            },
+            7000
+          );
+          await parseAppsScriptJson(res, '佇列補送');
+        } catch (e) {
+          remain.push(item);
+        }
+      }
+      writeJsonArray(PENDING_QUEUE_KEY, remain);
+    }
+
+    window.addEventListener('online', () => {
+      flushPendingQueue().then(() => syncFromSheet(false));
+    });
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === SHARED_STORAGE_KEY) {
+        loadSharedCache();
+        syncTingInputs();
+        renderPolls();
+        renderTingSeatGuide();
+        renderWishes();
+        renderSpots();
+        renderConcertBag();
+      } else if (ev.key === PERSONAL_STORAGE_KEY) {
+        loadPersonalLocal();
+        renderActiveVoterBar();
+        renderBiasPhoto();
+        renderPolls();
+      }
+    });
+
+
     function compressImageFile(file, maxWidth = 360, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2243,7 +2563,8 @@
           state.votes[pollId][voter] = option || '未表態';
         } else if (type === 'wish' && option) {
           const wishId = pollId || ('sheet_' + option);
-          if (!state.wishes.some(w => w.id === wishId || w.text === option)) {
+          const deletedSet = new Set(readJsonArray(DELETED_WISHES_KEY));
+          if (!deletedSet.has(wishId) && !state.wishes.some(w => w.id === wishId || w.text === option)) {
             state.wishes.unshift({
               id: wishId,
               text: option,
@@ -2273,28 +2594,56 @@
       }
     }
 
+    async function parseAppsScriptJson(res, label) {
+      if (!res.ok) {
+        throw new Error(`${label} HTTP ${res.status}`);
+      }
+      const rawText = await res.text();
+      let json;
+      try {
+        json = JSON.parse(rawText);
+      } catch (e) {
+        throw new Error(`${label} 回傳非 JSON（請確認部署權限為「所有人」）`);
+      }
+      if (!json || json.ok === false) {
+        throw new Error(`${label} 回傳失敗${json && json.error ? `：${json.error}` : ''}`);
+      }
+      return json;
+    }
+
     async function syncFromSheet(isManual = false) {
       if (!SHEET_WEBHOOK_URL) {
-        setSyncStatus('offline', '本機快取', true);
+        setSyncStatus('offline', '同步失敗：未設定部署網址', true);
         return;
       }
-      setSyncStatus('syncing', '同步中');
-      try {
-        const [recordsRes, linksRes] = await Promise.allSettled([
-          fetchWithTimeout(`${SHEET_WEBHOOK_URL}?action=records`, { method: 'GET' }, 6000),
-          fetchWithTimeout(`${SHEET_WEBHOOK_URL}?action=links`, { method: 'GET' }, 6000)
-        ]);
+      setSyncStatus('syncing', '同步中…');
+      const stamp = Date.now();
+      const errors = [];
+      let anySuccess = false;
 
-        let anySuccess = false;
-        if (recordsRes.status === 'fulfilled' && recordsRes.value.ok) {
-          const data = await recordsRes.value.json();
-          const list = Array.isArray(data) ? data : (data.records || data.data || []);
+      const [recordsRes, linksRes] = await Promise.allSettled([
+        fetchWithTimeout(`${SHEET_WEBHOOK_URL}?action=records&t=${stamp}`, { method: 'GET' }, 8000),
+        fetchWithTimeout(`${SHEET_WEBHOOK_URL}?action=links&t=${stamp}`, { method: 'GET' }, 8000)
+      ]);
+
+      if (recordsRes.status === 'fulfilled') {
+        try {
+          const data = await parseAppsScriptJson(recordsRes.value, 'records');
+          const list = Array.isArray(data.records) ? data.records : [];
           applyServerRecords(list);
           anySuccess = true;
+        } catch (err) {
+          errors.push(err.message);
         }
-        if (linksRes.status === 'fulfilled' && linksRes.value.ok) {
-          const linkData = await linksRes.value.json();
-          const links = Array.isArray(linkData) ? linkData : (linkData.links || linkData.data || []);
+      } else {
+        const isAbort = recordsRes.reason && recordsRes.reason.name === 'AbortError';
+        errors.push(isAbort ? 'records 連線逾時' : `records 連線失敗（${recordsRes.reason?.message || '網路或 CORS 錯誤'}）`);
+      }
+
+      if (linksRes.status === 'fulfilled') {
+        try {
+          const linkData = await parseAppsScriptJson(linksRes.value, 'links');
+          const links = Array.isArray(linkData.links) ? linkData.links : [];
           const lotteryRow = links.find(item =>
             String(item.link_key || '').trim() === 'lottery' ||
             String(item.category || '').includes('抽籤') ||
@@ -2305,55 +2654,70 @@
             if (lotteryEl) lotteryEl.href = String(lotteryRow.url).trim();
           }
           anySuccess = true;
+        } catch (err) {
+          errors.push(err.message);
         }
+      } else {
+        const isAbort = linksRes.reason && linksRes.reason.name === 'AbortError';
+        errors.push(isAbort ? 'links 連線逾時' : `links 連線失敗（${linksRes.reason?.message || '網路或 CORS 錯誤'}）`);
+      }
 
-        saveSharedCache();
-        syncTingInputs();
-        renderPolls();
-        renderTingSeatGuide();
-        renderWishes();
+      saveSharedCache();
+      syncTingInputs();
+      renderPolls();
+      renderTingSeatGuide();
+      renderWishes();
 
-        if (anySuccess) {
-          setSyncStatus('ok', '雲端已同步', true);
-          if (isManual) showToast('已完成雲端同步');
-        } else {
-          setSyncStatus('offline', '本機容錯模式', true);
-          if (isManual) showToast('暫無法連線，顯示本機快取');
-        }
-      } catch (e) {
-        setSyncStatus('offline', '離線本機容錯', true);
-        if (isManual) showToast('離線中，已保留本機資料');
+      if (anySuccess && errors.length === 0) {
+        setSyncStatus('ok', '雲端已同步', true);
+        if (isManual) showToast('已完成雲端同步');
+      } else if (anySuccess && errors.length > 0) {
+        const msg = `部分同步失敗：${errors[0]}`;
+        setSyncStatus('offline', msg, true);
+        if (isManual) showToast(msg);
+      } else {
+        const msg = `同步失敗：${errors[0] || '無法連線'}`;
+        setSyncStatus('offline', msg, true);
+        if (isManual) showToast(msg);
       }
     }
 
     async function postToSheet(payload, guardKey = '') {
       saveSharedCache();
       if (!SHEET_WEBHOOK_URL) {
-        setSyncStatus('offline', '本機已儲存', true);
+        setSyncStatus('offline', '寫入失敗：未設定部署網址', true);
         return;
       }
       if (guardKey && inflightKeys.has(guardKey)) return;
       if (guardKey) inflightKeys.add(guardKey);
 
-      setSyncStatus('syncing', '寫入中');
+      setSyncStatus('syncing', '同步中…');
       try {
-        await fetchWithTimeout(
+        const bodyObj = {
+          timestamp: new Date().toISOString(),
+          type: String(payload.type ?? ''),
+          poll_id: String(payload.poll_id ?? ''),
+          option: String(payload.option ?? ''),
+          voter: String(payload.voter ?? ''),
+          notes: String(payload.notes ?? '')
+        };
+        const res = await fetchWithTimeout(
           SHEET_WEBHOOK_URL,
           {
             method: 'POST',
-            mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              timestamp: new Date().toISOString(),
-              ...payload
-            })
+            body: JSON.stringify(bodyObj)
           },
-          6000
+          8000
         );
+        await parseAppsScriptJson(res, '寫入');
         setSyncStatus('ok', '已同步試算表', true);
       } catch (e) {
-        setSyncStatus('offline', '已存本機（待連線）', true);
-        showToast('網路較慢，已先存本機');
+        enqueuePending({ timestamp: new Date().toISOString(), type: String(payload.type ?? ''), poll_id: String(payload.poll_id ?? ''), option: String(payload.option ?? ''), voter: String(payload.voter ?? ''), notes: String(payload.notes ?? '') });
+        const isAbort = e && e.name === 'AbortError';
+        const reason = isAbort ? '寫入逾時（已暫存本機）' : `寫入失敗：${e?.message || '網路或權限錯誤'}`;
+        setSyncStatus('offline', reason, true);
+        showToast(reason);
       } finally {
         if (guardKey) inflightKeys.delete(guardKey);
       }
@@ -2513,13 +2877,7 @@
 
     const backToTopBtn = document.getElementById('back-to-top-btn');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 360) {
-        backToTopBtn.classList.remove('hidden');
-        backToTopBtn.classList.add('inline-flex');
-      } else {
-        backToTopBtn.classList.add('hidden');
-        backToTopBtn.classList.remove('inline-flex');
-      }
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 360);
     }, { passive: true });
 
     backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -2777,7 +3135,7 @@
             <details class="rounded-xl border border-dashed border-arirang-lavenderBorder bg-arirang-lavender/45 p-2.5 group/sub">
               <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-bold text-arirang-purpleDark">
                 <span class="min-w-0 truncate">📌 ${mergedTopics}</span>
-                <span class="shrink-0 text-[11px]">${mergedDone}/${mergedPolls.length} · <span class="group-open/sub:hidden">戳我 ▾</span><span class="hidden group-open/sub:inline">收合 ▴</span></span>
+                <span class="shrink-0 text-[11px]">${mergedDone}/${mergedPolls.length} · <span class="acc-arrow" aria-hidden="true">▾</span></span>
               </summary>
               <div class="mt-2.5 space-y-2.5">${mergedPolls.map(renderSinglePollCard).join('')}</div>
             </details>
@@ -2794,8 +3152,7 @@
               <div class="flex flex-col items-end gap-1 shrink-0">
                 <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">已完成 ${doneCount} / ${sortedPolls.length}</span>
                 <span class="text-[11px] font-bold text-arirang-purpleDark">
-                  <span class="group-open:hidden">戳我 ▾</span>
-                  <span class="hidden group-open:inline">收合 ▴</span>
+                  <span class="acc-arrow" aria-hidden="true">▾</span>
                 </span>
               </div>
             </summary>
@@ -2824,7 +3181,7 @@
         const seatPending = state.tingSeat.section ? 0 : 1;
         const pollsPending = POLL_DEFINITIONS.filter(p => !getPollCounts(p.id).isComplete).length;
         const totalPending = seatPending + pollsPending;
-        pendingSummaryEl.textContent = `展開待確認事項總表 (待確認 ${totalPending} / 6 項)`;
+        pendingSummaryEl.textContent = `待確認 ${totalPending}/6`;
       }
       updateItineraryPollBadges();
     }
@@ -2876,12 +3233,12 @@
         ctx.rotate(start + slice / 2);
         ctx.textAlign = 'right';
         ctx.fillStyle = isBlue ? '#FFFFFF' : '#1E3A8A';
-        ctx.font = 'bold 14px -apple-system, "Noto Sans TC", sans-serif';
-        ctx.fillText(opt, r - 16, 5);
+        ctx.font = 'bold 12px -apple-system, "Noto Sans TC", sans-serif';
+        ctx.fillText(opt, r - 12, 4);
         ctx.restore();
       });
       ctx.beginPath();
-      ctx.arc(cx, cx, 16, 0, Math.PI * 2);
+      ctx.arc(cx, cx, 13, 0, Math.PI * 2);
       ctx.fillStyle = '#0F2C59';
       ctx.fill();
       ctx.strokeStyle = '#FFFFFF';
@@ -3003,7 +3360,10 @@
 
       document.querySelectorAll('.del-wish-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.wishes = state.wishes.filter(item => item.id !== btn.dataset.delWish);
+          const delId = btn.dataset.delWish;
+          const delList = readJsonArray(DELETED_WISHES_KEY);
+          if (!delList.includes(delId)) { delList.push(delId); writeJsonArray(DELETED_WISHES_KEY, delList); }
+          state.wishes = state.wishes.filter(item => item.id !== delId);
           saveSharedCache();
           renderWishes();
           showToast('已移除');
@@ -3218,112 +3578,81 @@
           <p class="mt-1 text-xs text-arirang-muted leading-relaxed">${spot.desc}</p>
           <label class="mt-2.5 flex items-center gap-2.5 rounded-xl bg-arirang-bg p-2.5 cursor-pointer">
             <input type="checkbox" data-stamp-chk="${spot.id}" ${checked ? 'checked' : ''} class="stamp-chk h-4 w-4 rounded accent-arirang-purple shrink-0" />
-            <span class="text-xs font-bold text-arirang-ink">${checkLabel}</span>
+            <span class="text-xs font-bold ${checked ? 'text-arirang-purpleDark' : 'text-arirang-ink'}">${checkLabel}</span>
           </label>
         </div>
       `;
     }
 
     function bindSpotCheckboxes() {
-      spotsDetailPanel.querySelectorAll('.stamp-chk').forEach(chk => {
+      document.querySelectorAll('.stamp-chk').forEach(chk => {
         chk.addEventListener('change', (e) => {
           state.stampChecks[e.target.dataset.stampChk] = e.target.checked;
           saveSharedCache();
           renderSpots();
-          if (e.target.checked) showToast(activeSpotCat === 'stamp' ? '已記錄（記得按【領取】）' : '已標記完成');
         });
       });
     }
 
     function renderSpots() {
-      const stampItems = ALL_SPOTS.filter(s => s.cat === 'stamp');
-      const photoItems = ALL_SPOTS.filter(s => s.cat === 'photo');
-      const rewardItems = ALL_SPOTS.filter(s => s.cat === 'rewards');
-      const stamped = stampItems.filter(s => state.stampChecks[s.id]).length;
-      const photoDone = photoItems.filter(s => state.stampChecks[s.id]).length;
-      const rewardDone = rewardItems.filter(s => state.stampChecks[s.id]).length;
-
-      const stampCntEl = document.getElementById('badge-count-stamp');
-      const photoCntEl = document.getElementById('badge-count-photo');
-      const rewardCntEl = document.getElementById('badge-count-rewards');
-      if (stampCntEl) stampCntEl.textContent = `${stamped}/${stampItems.length}`;
-      if (photoCntEl) photoCntEl.textContent = `${photoDone}/${photoItems.length}`;
-      if (rewardCntEl) rewardCntEl.textContent = `${rewardDone}/${rewardItems.length}`;
+      ['stamp', 'photo', 'rewards'].forEach(cat => {
+        const list = ALL_SPOTS.filter(s => s.cat === cat);
+        const done = list.filter(s => !!state.stampChecks[s.id]).length;
+        const badgeEl = document.getElementById(`badge-count-${cat}`);
+        if (badgeEl) badgeEl.textContent = `${done}/${list.length}`;
+      });
 
       spotCatBtns.forEach(btn => {
-        const active = btn.dataset.spotCat === activeSpotCat;
-        btn.setAttribute('aria-pressed', String(active));
-        btn.className = active
+        const isAct = btn.dataset.spotCat === activeSpotCat;
+        btn.setAttribute('aria-pressed', String(isAct));
+        btn.className = isAct
           ? 'spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full soft-lav-active px-2 text-xs font-black transition whitespace-nowrap'
           : 'spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap';
       });
 
-      const filtered = ALL_SPOTS.filter(s => s.cat === activeSpotCat);
-
+      const list = ALL_SPOTS.filter(s => s.cat === activeSpotCat);
       if (activeSpotCat === 'stamp') {
-        spotsGridSelector.innerHTML = '';
-        spotsDetailPanel.innerHTML = filtered.map(renderSpotCardHtml).join('');
+        spotsGridSelector.classList.add('hidden');
+        spotsDetailPanel.innerHTML = list.map(renderSpotCardHtml).join('');
         bindSpotCheckboxes();
         return;
       }
 
-      if (!filtered.some(s => s.id === activeSpotId)) activeSpotId = filtered[0].id;
-      spotsGridSelector.innerHTML = filtered.map(spot => {
-        const selected = spot.id === activeSpotId;
-        return `<button type="button" data-spot-pick="${spot.id}" class="min-h-[40px] rounded-xl px-2.5 py-1 text-xs font-bold transition ${selected ? 'soft-lav-active' : 'bg-white text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder'}">${spot.short}</button>`;
+      spotsGridSelector.classList.remove('hidden');
+      if (!list.some(s => s.id === activeSpotId)) activeSpotId = list[0]?.id || '';
+      spotsGridSelector.innerHTML = list.map(s => {
+        const isAct = s.id === activeSpotId;
+        const checked = !!state.stampChecks[s.id];
+        return `<button type="button" data-spot-select="${s.id}" class="min-h-[38px] rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${isAct ? 'soft-lav-active' : 'bg-white border border-arirang-border text-arirang-ink hover:border-arirang-lavenderBorder'}">${checked ? '✓ ' : ''}${s.short}</button>`;
       }).join('');
-
       spotsGridSelector.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
-          activeSpotId = btn.dataset.spotPick;
+          activeSpotId = btn.dataset.spotSelect;
           renderSpots();
         });
       });
 
-      const current = filtered.find(s => s.id === activeSpotId) || filtered[0];
-      spotsDetailPanel.innerHTML = renderSpotCardHtml(current);
+      const spot = list.find(s => s.id === activeSpotId) || list[0];
+      spotsDetailPanel.innerHTML = spot ? renderSpotCardHtml(spot) : '';
       bindSpotCheckboxes();
     }
 
-    spotCatBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeSpotCat = btn.dataset.spotCat;
-        renderSpots();
-      });
-    });
+    spotCatBtns.forEach(btn => btn.addEventListener('click', () => {
+      activeSpotCat = btn.dataset.spotCat;
+      renderSpots();
+    }));
 
-    // Food Single-Row Flat Pill Switcher with Counts
-    const foodZoneBtns = document.querySelectorAll('.food-zone-btn');
-    const foodDetailPanel = document.getElementById('food-detail-panel');
-
-    function renderFoodZone(zoneKey) {
-      const zone = FOOD_ZONES[zoneKey] || FOOD_ZONES.jewel;
-      foodZoneBtns.forEach(btn => {
-        const active = btn.dataset.foodZone === zoneKey;
-        btn.setAttribute('aria-pressed', String(active));
-        btn.className = active
-          ? 'food-zone-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition soft-lav-active whitespace-nowrap'
-          : 'food-zone-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder whitespace-nowrap';
-      });
-      foodDetailPanel.innerHTML = zone.items.map((item, idx) => `
-        <div class="flex items-start justify-between gap-2 ${idx > 0 ? 'pt-2.5 border-t border-arirang-border/60' : ''}">
-          <div class="leading-relaxed"><strong class="text-arirang-ink">${item.name}</strong>：${item.desc}</div>
-          ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-arirang-bg px-2.5 py-1 font-bold text-arirang-ink hover:bg-arirang-lavenderSoft">${item.linkText}</a>` : ''}
-        </div>
-      `).join('');
-    }
-    foodZoneBtns.forEach(btn => btn.addEventListener('click', () => renderFoodZone(btn.dataset.foodZone)));
-
+    // Info Tab: Transport & Food
     const tmodeBtns = document.querySelectorAll('.tmode-btn');
     const transportModeOutput = document.getElementById('transport-mode-output');
     function renderTransportMode(mode) {
-      const info = LOCAL_TRANSPORT_MODES[mode] || LOCAL_TRANSPORT_MODES.mrt;
+      const m = LOCAL_TRANSPORT_MODES[mode] || LOCAL_TRANSPORT_MODES.mrt;
       tmodeBtns.forEach(btn => {
         btn.className = btn.dataset.tmode === mode
           ? 'tmode-btn shrink-0 rounded-full px-4 py-2 text-xs font-bold transition soft-lav-active whitespace-nowrap'
           : 'tmode-btn shrink-0 rounded-full px-4 py-2 text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder whitespace-nowrap';
       });
-      transportModeOutput.innerHTML = `<div class="font-bold text-sm text-arirang-purpleDark">${info.title}</div><ul class="space-y-1.5 text-arirang-ink/90 list-disc pl-4 leading-relaxed">${info.items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+      transportModeOutput.innerHTML = `<div class="font-black text-arirang-ink text-sm">${m.title}</div><ul class="space-y-1.5 text-arirang-muted list-disc pl-4 leading-relaxed">${m.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
     }
     tmodeBtns.forEach(btn => btn.addEventListener('click', () => renderTransportMode(btn.dataset.tmode)));
     renderTransportMode('mrt');
@@ -3331,1203 +3660,842 @@
     const toggleLawsBtn = document.getElementById('toggle-laws-btn');
     const lawsDetailBox = document.getElementById('laws-detail-box');
     toggleLawsBtn.addEventListener('click', () => {
-      const isHidden = lawsDetailBox.classList.contains('hidden');
       lawsDetailBox.classList.toggle('hidden');
-      toggleLawsBtn.textContent = isHidden ? '收合說明' : '戳我';
+      toggleLawsBtn.textContent = lawsDetailBox.classList.contains('hidden') ? '戳我' : '收合';
     });
 
+    const foodZoneBtns = document.querySelectorAll('.food-zone-btn');
+    const foodDetailPanel = document.getElementById('food-detail-panel');
+    function renderFoodZone(zoneKey) {
+      const z = FOOD_ZONES[zoneKey] || FOOD_ZONES.jewel;
+      foodZoneBtns.forEach(btn => {
+        const isAct = btn.dataset.foodZone === zoneKey;
+        btn.setAttribute('aria-pressed', String(isAct));
+        btn.className = isAct
+          ? 'food-zone-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition soft-lav-active whitespace-nowrap'
+          : 'food-zone-btn shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder whitespace-nowrap';
+      });
+      foodDetailPanel.innerHTML = `
+        <div class="font-black text-arirang-purpleDark text-sm border-b border-arirang-border pb-2">${z.label}</div>
+        <div class="space-y-2">
+          ${z.items.map(item => `
+            <div class="rounded-xl bg-arirang-bg p-3 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <strong class="text-arirang-ink">${item.name}</strong>
+                ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 font-bold text-arirang-purpleDark underline">${item.linkText}</a>` : ''}
+              </div>
+              <p class="text-arirang-muted leading-relaxed">${item.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    foodZoneBtns.forEach(btn => btn.addEventListener('click', () => renderFoodZone(btn.dataset.foodZone)));
+    renderFoodZone('jewel');
+
     // =========================================================
-    // 9:16 AVA STUDIO Canvas Engine
+    // 9:16 AVA STUDIO (1080×1920 Poster Generator)
     // =========================================================
+    const storyCanvas = document.getElementById('story-canvas');
     const storyDaySelect = document.getElementById('story-day-select');
+    const storyThemeBtns = document.querySelectorAll('.story-theme-btn');
+    const storyCountBtns = document.querySelectorAll('.story-count-btn');
     const storyLayoutGroup = document.getElementById('story-layout-group');
     const storyPhotoInput = document.getElementById('story-photo-input');
     const storyPhotoLabel = document.getElementById('story-photo-label');
     const storyClearPhotoBtn = document.getElementById('story-clear-photo-btn');
-    const btsSayBtn = document.getElementById('bts-say-btn');
-    const btsSayPreview = document.getElementById('bts-say-preview');
     const storyNoteInput = document.getElementById('story-note-input');
     const storyMvpInput = document.getElementById('story-mvp-input');
-    const storyGenerateBtn = document.getElementById('story-generate-btn');
+    const btsSayBtn = document.getElementById('bts-say-btn');
+    const btsSayPreview = document.getElementById('bts-say-preview');
     const storyRandomBtn = document.getElementById('story-random-btn');
+    const storyGenerateBtn = document.getElementById('story-generate-btn');
     const storyDownloadBtn = document.getElementById('story-download-btn');
-    const storyCopyBtn = document.getElementById('story-copy-btn');
     const storyShareBtn = document.getElementById('story-share-btn');
-    const storyCanvas = document.getElementById('story-canvas');
+    const storyCopyBtn = document.getElementById('story-copy-btn');
 
-    let loadedStoryImgs = [];
-    let storyTheme = 'red_poster'; // 'red_poster' | 'polaroid' | 'swim_team'
-    let storyPhotoCount = 2;       // 1 | 2 | 3 | 4
-    let layoutVariant = 0;
-    let activeLineIdx = 0;
-    let quoteLayoutStyle = 0;      // 0: big-quote magazine | 1: left vertical bar | 2: centered pill box
-    let activeSpellIdx = 0;
+    let currentStoryTheme = 'red_poster';
+    let targetPhotoCount = 2;
+    let currentLayoutVariant = 0;
+    let btsLineIdx = 0;
+    let currentSpellWatermark = AVA_SPELL_WATERMARKS[0];
+    let uploadedStoryImages = [];
+    let latestStoryBlob = null;
+    let latestStoryDataUrl = '';
+    let isStoryDirty = true;
 
-    function pickNextSpellWatermark() {
-      if (AVA_SPELL_WATERMARKS.length <= 1) return;
-      let next = Math.floor(Math.random() * AVA_SPELL_WATERMARKS.length);
-      if (next === activeSpellIdx) {
-        next = (next + 1) % AVA_SPELL_WATERMARKS.length;
-      }
-      activeSpellIdx = next;
+    function updateBtsPreview() {
+      const entry = BTS_LINES[btsLineIdx % BTS_LINES.length];
+      btsSayPreview.textContent = formatBtsLine(entry);
     }
-    let dateJitterAngle = 0.06;    // radians within [-8deg, +8deg]
-    let dateJitterSide = 'right';  // 'left' | 'right'
-
-    // Restore persisted reflection/MVP draft on reload (offline/low-battery resilience)
-    try {
-      const savedDraft = JSON.parse(localStorage.getItem('ava_studio_draft_v2') || '{}');
-      if (typeof savedDraft.note === 'string' && storyNoteInput) storyNoteInput.value = savedDraft.note;
-      if (typeof savedDraft.mvp === 'string' && storyMvpInput) storyMvpInput.value = savedDraft.mvp;
-      if (savedDraft.day && STORY_DAY_META[savedDraft.day]) storyDaySelect.value = savedDraft.day;
-    } catch (e) {}
-
-    function saveStoryDraft() {
-      try {
-        localStorage.setItem('ava_studio_draft_v2', JSON.stringify({
-          note: storyNoteInput ? storyNoteInput.value : '',
-          mvp: storyMvpInput ? storyMvpInput.value : '',
-          day: storyDaySelect.value
-        }));
-      } catch (e) {}
-    }
-
-    const DATE_BADGE_PRESETS = [
-      { deg: -6.5, side: 'left' },
-      { deg: -3.2, side: 'right' },
-      { deg: 4.0, side: 'left' },
-      { deg: 6.8, side: 'right' },
-      { deg: -5.0, side: 'right' },
-      { deg: 2.5, side: 'left' }
-    ];
-    let lastDatePresetIdx = -1;
-
-    function randomizeDateJitter() {
-      let nextIdx = Math.floor(Math.random() * DATE_BADGE_PRESETS.length);
-      if (DATE_BADGE_PRESETS.length > 1 && nextIdx === lastDatePresetIdx) {
-        nextIdx = (nextIdx + 1) % DATE_BADGE_PRESETS.length;
-      }
-      lastDatePresetIdx = nextIdx;
-      const preset = DATE_BADGE_PRESETS[nextIdx];
-      dateJitterAngle = (preset.deg * Math.PI) / 180;
-      dateJitterSide = preset.side;
-    }
-
-    if (navigator.share) storyShareBtn.classList.remove('hidden');
-
-    function updateBtsLinePreview() {
-      btsSayPreview.textContent = formatBtsLine(BTS_LINES[activeLineIdx] || BTS_LINES[0]).replace('\n', ' — ');
-    }
-
-    btsSayBtn.addEventListener('click', () => {
-      let next = Math.floor(Math.random() * BTS_LINES.length);
-      if (BTS_LINES.length > 1 && next === activeLineIdx) next = (next + 1) % BTS_LINES.length;
-      activeLineIdx = next;
-      quoteLayoutStyle = (quoteLayoutStyle + 1) % 3;
-      pickNextSpellWatermark();
-      randomizeDateJitter();
-      updateBtsLinePreview();
-      renderStoryCanvas();
-    });
 
     function renderStoryLayoutButtons() {
-      const opts = STORY_LAYOUT_OPTIONS[storyPhotoCount] || STORY_LAYOUT_OPTIONS[2];
-      if (!opts.some(o => o.id === layoutVariant)) layoutVariant = 0;
-      storyLayoutGroup.innerHTML = opts.map(o => {
-        const active = o.id === layoutVariant;
-        return `<button type="button" data-layout-id="${o.id}" class="min-h-[40px] rounded-xl px-1.5 text-[11px] font-bold transition ${active ? 'soft-lav-active' : 'bg-arirang-bg text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder'}">${o.label}</button>`;
-      }).join('');
+      const opts = STORY_LAYOUT_OPTIONS[targetPhotoCount] || STORY_LAYOUT_OPTIONS[2];
+      if (!opts.some(o => o.id === currentLayoutVariant)) currentLayoutVariant = opts[0].id;
+      storyLayoutGroup.innerHTML = opts.map(o => `
+        <button type="button" data-layout-id="${o.id}" class="min-h-[40px] rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${currentLayoutVariant === o.id ? 'soft-lav-active' : 'bg-arirang-bg text-arirang-ink border border-arirang-border'}">${o.label}</button>
+      `).join('');
       storyLayoutGroup.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
-          layoutVariant = Number(btn.dataset.layoutId);
+          currentLayoutVariant = Number(btn.dataset.layoutId);
           renderStoryLayoutButtons();
-          renderStoryCanvas();
+          renderStoryPoster();
         });
       });
     }
 
-    function updateStoryControls() {
-      document.querySelectorAll('.story-theme-btn').forEach(b => {
-        const active = b.dataset.storyTheme === storyTheme;
-        b.className = active
-          ? 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition soft-lav-active leading-tight'
-          : 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight';
-      });
-      document.querySelectorAll('.story-count-btn').forEach(b => {
-        const active = Number(b.dataset.photoCount) === storyPhotoCount;
-        b.className = active
-          ? 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active'
-          : 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border';
-      });
-      renderStoryLayoutButtons();
-    }
-
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function drawImageCover(ctx, img, x, y, w, h) {
-      const imgRatio = img.width / img.height;
-      const boxRatio = w / h;
-      let dw = w, dh = h, dx = x, dy = y;
-      if (imgRatio > boxRatio) {
-        dw = h * imgRatio;
-        dx = x - (dw - w) / 2;
-      } else {
-        dh = w / imgRatio;
-        dy = y - (dh - h) / 2;
-      }
-      ctx.drawImage(img, dx, dy, dw, dh);
-    }
-
-    // Character-safe & word-safe wrapping that strictly guarantees width <= maxW (never clips left/right)
-    function wrapCanvasLines(ctx, text, maxW, maxLines) {
-      const safeW = Math.max(80, maxW);
-      const paragraphs = String(text || '').split(/\n+/);
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split(/\r?\n/);
       const lines = [];
-      const pushBrokenToken = (tok) => {
-        let chunk = '';
-        for (const ch of Array.from(tok)) {
-          const next = chunk + ch;
-          if (ctx.measureText(next).width > safeW && chunk) {
-            lines.push(chunk);
-            chunk = ch;
-            if (lines.length >= maxLines) return '';
-          } else {
-            chunk = next;
-          }
-        }
-        return chunk;
-      };
       for (const para of paragraphs) {
-        const trimmed = para.trim();
-        if (!trimmed) continue;
-        const words = trimmed.split(/\s+/);
-        const isAsciiSpace = words.length > 2 && /[\x20-\x7E]/.test(trimmed);
-        const tokens = isAsciiSpace ? words : Array.from(trimmed);
-        const sep = isAsciiSpace ? ' ' : '';
-        let line = '';
-        for (const tok of tokens) {
-          const test = line ? line + sep + tok : tok;
-          if (ctx.measureText(test).width > safeW) {
-            if (line) {
-              lines.push(line);
-              if (lines.length >= maxLines) return lines;
-              line = '';
-            }
-            if (ctx.measureText(tok).width > safeW) {
-              line = pushBrokenToken(tok);
-              if (lines.length >= maxLines) return lines;
-            } else {
-              line = tok;
-            }
+        if (!para.trim()) continue;
+        let current = '';
+        for (const ch of para) {
+          const test = current + ch;
+          if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = ch;
           } else {
-            line = test;
+            current = test;
           }
         }
-        if (line && lines.length < maxLines) lines.push(line);
+        if (current) lines.push(current);
       }
       return lines;
     }
 
-    // Single-line clamped text helper: scales font down if needed, then appends ellipsis so text never overflows
-    function drawSafeSingleLine(ctx, text, x, y, maxW, opts = {}) {
-      const {
-        align = 'left',
-        fontFamily = '-apple-system, "Noto Sans TC", sans-serif',
-        fontWeight = '700',
-        fontSize = 26,
-        minFontSize = 18,
-        fontStyle = ''
-      } = opts;
-      const safeW = Math.max(60, maxW);
-      const raw = String(text || '');
-      let sz = fontSize;
-      const buildFont = (s) => `${fontStyle ? fontStyle + ' ' : ''}${fontWeight} ${s}px ${fontFamily}`;
-      ctx.font = buildFont(sz);
-      while (sz > minFontSize && ctx.measureText(raw).width > safeW) {
-        sz -= 1;
-        ctx.font = buildFont(sz);
-      }
-      let out = raw;
-      if (ctx.measureText(out).width > safeW) {
-        const chars = Array.from(out);
-        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > safeW) {
-          chars.pop();
-        }
-        out = chars.join('') + '…';
-      }
-      ctx.textAlign = align;
-      ctx.fillText(out, x, y);
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      ctx.lineTo(x + rr, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+      ctx.lineTo(x, y + rr);
+      ctx.quadraticCurveTo(x, y, x + rr, y);
+      ctx.closePath();
     }
 
-    function drawThreeCircleEmblem(ctx, cx, y, color, scale = 1.16) {
-      let cutout = '#FFFFFF';
-      if (storyTheme === 'red_poster') cutout = '#4A1822';
-      else if (storyTheme === 'polaroid') cutout = '#EFE1F7';
-      else if (storyTheme === 'swim_team') cutout = '#0369A1';
-      drawArirangThreeCirclesCanvas(ctx, cx, y, scale, color, cutout);
-    }
-
-    // Spell watermark: short stays top-right; long (> width aligned to the '2' of 2026) moves to bottom-right above the border line; no circles opposite the spell
-    function drawAvaWatermark(ctx, W, color) {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.textBaseline = 'alphabetic';
-      const spellText = AVA_SPELL_WATERMARKS[activeSpellIdx] || AVA_SPELL_WATERMARKS[0];
-      const isLongSpell = Array.from(spellText).length >= 16;
-      if (isLongSpell) {
-        drawSafeSingleLine(ctx, spellText, W - 76, 1742, 760, {
-          align: 'right',
-          fontWeight: '700',
-          fontSize: 18,
-          minFontSize: 13
-        });
-      } else {
-        drawSafeSingleLine(ctx, spellText, W - 76, 66, 520, {
-          align: 'right',
-          fontWeight: '700',
-          fontSize: 19,
-          minFontSize: 13
-        });
-      }
-      ctx.restore();
-    }
-
-    // Subtle -14 deg staggered repeating vector icons for Polaroid theme (richer contrast so details stay crisp)
-    function drawPolaroidWatermarkPattern(ctx, W, H) {
-      ctx.save();
-      ctx.translate(W / 2, H / 2);
-      ctx.rotate((-14 * Math.PI) / 180);
-      const stepX = 185;
-      const stepY = 175;
-      for (let row = -8; row <= 8; row++) {
-        const offsetX = (Math.abs(row) % 2) * 92;
-        for (let col = -6; col <= 6; col++) {
-          const x = col * stepX + offsetX;
-          const y = row * stepY;
-          const kind = Math.abs(row * 3 + col) % 4;
-          if (kind === 0) {
-            drawArirangThreeCirclesCanvas(ctx, x, y, 0.50, 'rgba(116, 68, 146, 0.145)', 'rgba(239, 225, 247, 0.96)');
-          } else if (kind === 1) {
-            ctx.save();
-            ctx.translate(x - 15, y - 20);
-            ctx.fillStyle = 'rgba(116, 78, 142, 0.14)';
-            ctx.beginPath();
-            ctx.moveTo(0, 0); ctx.lineTo(13, 10); ctx.lineTo(13, 34); ctx.lineTo(0, 44); ctx.closePath();
-            ctx.moveTo(32, 0); ctx.lineTo(19, 10); ctx.lineTo(19, 34); ctx.lineTo(32, 44); ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          } else if (kind === 2) {
-            ctx.save();
-            ctx.translate(x - 15, y - 20);
-            ctx.fillStyle = 'rgba(146, 86, 124, 0.14)';
-            ctx.beginPath();
-            ctx.moveTo(13, 0); ctx.lineTo(0, 10); ctx.lineTo(0, 34); ctx.lineTo(13, 44); ctx.closePath();
-            ctx.moveTo(19, 0); ctx.lineTo(32, 10); ctx.lineTo(32, 34); ctx.lineTo(19, 44); ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          } else {
-            ctx.save();
-            ctx.translate(x - 10, y - 19);
-            ctx.fillStyle = 'rgba(122, 86, 154, 0.135)';
-            ctx.fillRect(7, 0, 6, 4);
-            ctx.beginPath();
-            ctx.arc(10, 14, 9, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(7, 23); ctx.lineTo(13, 23); ctx.lineTo(14, 38); ctx.lineTo(6, 38); ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-      }
-      ctx.restore();
-    }
-
-    function drawSlotMedia(ctx, idx, x, y, w, h, radius, placeholderBg, placeholderInk) {
+    function drawCoverImage(ctx, img, x, y, w, h, radius = 0) {
       ctx.save();
       if (radius > 0) {
-        drawRoundedRect(ctx, x, y, w, h, radius);
+        drawRoundedRectPath(ctx, x, y, w, h, radius);
         ctx.clip();
       } else {
         ctx.beginPath();
         ctx.rect(x, y, w, h);
         ctx.clip();
       }
-      if (loadedStoryImgs.length > 0) {
-        drawImageCover(ctx, loadedStoryImgs[idx % loadedStoryImgs.length], x, y, w, h);
-      } else {
-        ctx.fillStyle = placeholderBg;
-        ctx.fillRect(x, y, w, h);
-        // Subtle inner dashed frame so empty photo slots look intentional and ready to drop photos into
-        ctx.strokeStyle = placeholderInk;
-        ctx.globalAlpha = 0.28;
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([10, 8]);
-        drawRoundedRect(ctx, x + 18, y + 18, Math.max(20, w - 36), Math.max(20, h - 36), Math.max(6, radius - 4));
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = placeholderInk;
-        drawSafeSingleLine(ctx, `PHOTO 0${idx + 1}`, x + w / 2, y + h / 2 + 8, w - 48, {
-          align: 'center',
-          fontWeight: '800',
-          fontSize: 28,
-          minFontSize: 18
-        });
-      }
+      const iw = img.naturalWidth || img.width || 1;
+      const ih = img.naturalHeight || img.height || 1;
+      const scale = Math.max(w / iw, h / ih);
+      const sw = w / scale;
+      const sh = h / scale;
+      const sx = (iw - sw) / 2;
+      const sy = (ih - sh) / 2;
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
       ctx.restore();
     }
 
-    function computeRectsForGrid(count, variant, px, py, pw, ph, gap) {
+    function buildPhotoSlots(x, y, w, h, count, variant) {
+      const g = 18;
       if (count === 1) {
-        if (variant === 1) return [{ x: px + 28, y: py + 28, w: pw - 56, h: ph - 56 }];
-        return [{ x: px, y: py, w: pw, h: ph }];
+        if (variant === 1) {
+          return [{ x: x + 46, y: y + 42, w: w - 92, h: h - 84, tilt: 0 }];
+        }
+        return [{ x, y, w, h, tilt: 0 }];
       }
       if (count === 2) {
         if (variant === 1) {
-          const cw = (pw - gap) / 2;
+          const halfW = (w - g) / 2;
           return [
-            { x: px, y: py, w: cw, h: ph },
-            { x: px + cw + gap, y: py, w: cw, h: ph }
+            { x, y, w: halfW, h, tilt: 0 },
+            { x: x + halfW + g, y, w: halfW, h, tilt: 0 }
           ];
         }
         if (variant === 2) {
-          const h0 = ph * 0.62;
-          const h1 = ph - h0 - gap;
           return [
-            { x: px, y: py, w: pw, h: h0 },
-            { x: px + pw * 0.1, y: py + h0 + gap, w: pw * 0.9, h: h1 }
+            { x, y, w: w * 0.64, h: h * 0.78, tilt: -0.025 },
+            { x: x + w * 0.36, y: y + h * 0.24, w: w * 0.64, h: h * 0.76, tilt: 0.028 }
           ];
         }
-        const ch = (ph - gap) / 2;
+        const halfH = (h - g) / 2;
         return [
-          { x: px, y: py, w: pw, h: ch },
-          { x: px, y: py + ch + gap, w: pw, h: ch }
+          { x, y, w, h: halfH, tilt: 0 },
+          { x, y: y + halfH + g, w, h: halfH, tilt: 0 }
         ];
       }
       if (count === 3) {
         if (variant === 1) {
-          const w0 = pw * 0.58;
-          const w1 = pw - w0 - gap;
-          const ch = (ph - gap) / 2;
+          const leftW = w * 0.56;
+          const rightW = w - leftW - g;
+          const rightH = (h - g) / 2;
           return [
-            { x: px, y: py, w: w0, h: ph },
-            { x: px + w0 + gap, y: py, w: w1, h: ch },
-            { x: px + w0 + gap, y: py + ch + gap, w: w1, h: ch }
+            { x, y, w: leftW, h, tilt: 0 },
+            { x: x + leftW + g, y, w: rightW, h: rightH, tilt: 0 },
+            { x: x + leftW + g, y: y + rightH + g, w: rightW, h: rightH, tilt: 0 }
           ];
         }
         if (variant === 2) {
-          const ch = (ph - gap * 2) / 3;
           return [
-            { x: px, y: py, w: pw * 0.92, h: ch },
-            { x: px + pw * 0.08, y: py + ch + gap, w: pw * 0.92, h: ch },
-            { x: px, y: py + (ch + gap) * 2, w: pw * 0.92, h: ch }
+            { x: x + 12, y: y + 10, w: w * 0.56, h: h * 0.52, tilt: -0.035 },
+            { x: x + w * 0.42, y: y + h * 0.16, w: w * 0.56, h: h * 0.52, tilt: 0.032 },
+            { x: x + w * 0.2, y: y + h * 0.48, w: w * 0.6, h: h * 0.5, tilt: -0.018 }
           ];
         }
-        const topH = ph * 0.56;
-        const botH = ph - topH - gap;
-        const halfW = (pw - gap) / 2;
+        const topH = h * 0.56;
+        const botH = h - topH - g;
+        const halfW = (w - g) / 2;
         return [
-          { x: px, y: py, w: pw, h: topH },
-          { x: px, y: py + topH + gap, w: halfW, h: botH },
-          { x: px + halfW + gap, y: py + topH + gap, w: halfW, h: botH }
+          { x, y, w, h: topH, tilt: 0 },
+          { x, y: y + topH + g, w: halfW, h: botH, tilt: 0 },
+          { x: x + halfW + g, y: y + topH + g, w: halfW, h: botH, tilt: 0 }
         ];
       }
+      // 4 photos
       if (variant === 1) {
-        const topH = ph * 0.58;
-        const botH = ph - topH - gap;
-        const cw = (pw - gap * 2) / 3;
+        const topH = h * 0.6;
+        const botH = h - topH - g;
+        const thirdW = (w - g * 2) / 3;
         return [
-          { x: px, y: py, w: pw, h: topH },
-          { x: px, y: py + topH + gap, w: cw, h: botH },
-          { x: px + cw + gap, y: py + topH + gap, w: cw, h: botH },
-          { x: px + (cw + gap) * 2, y: py + topH + gap, w: cw, h: botH }
+          { x, y, w, h: topH, tilt: 0 },
+          { x, y: y + topH + g, w: thirdW, h: botH, tilt: 0 },
+          { x: x + thirdW + g, y: y + topH + g, w: thirdW, h: botH, tilt: 0 },
+          { x: x + (thirdW + g) * 2, y: y + topH + g, w: thirdW, h: botH, tilt: 0 }
         ];
       }
       if (variant === 2) {
-        const cw = (pw - gap) / 2;
-        const hA = ph * 0.44;
-        const hB = ph - hA - gap;
+        const cw = w * 0.47;
+        const ch = h * 0.46;
         return [
-          { x: px, y: py, w: cw, h: hA },
-          { x: px + cw + gap, y: py, w: cw, h: hB },
-          { x: px, y: py + hA + gap, w: cw, h: hB },
-          { x: px + cw + gap, y: py + hB + gap, w: cw, h: hA }
+          { x: x + 8, y: y + 12, w: cw, h: ch, tilt: -0.03 },
+          { x: x + w - cw - 8, y: y + 26, w: cw, h: ch, tilt: 0.03 },
+          { x: x + 16, y: y + h - ch - 18, w: cw, h: ch, tilt: 0.025 },
+          { x: x + w - cw - 12, y: y + h - ch - 8, w: cw, h: ch, tilt: -0.025 }
         ];
       }
-      const cw = (pw - gap) / 2;
-      const ch = (ph - gap) / 2;
+      const cellW = (w - g) / 2;
+      const cellH = (h - g) / 2;
       return [
-        { x: px, y: py, w: cw, h: ch },
-        { x: px + cw + gap, y: py, w: cw, h: ch },
-        { x: px, y: py + ch + gap, w: cw, h: ch },
-        { x: px + cw + gap, y: py + ch + gap, w: cw, h: ch }
+        { x, y, w: cellW, h: cellH, tilt: 0 },
+        { x: x + cellW + g, y, w: cellW, h: cellH, tilt: 0 },
+        { x, y: y + cellH + g, w: cellW, h: cellH, tilt: 0 },
+        { x: x + cellW + g, y: y + cellH + g, w: cellW, h: cellH, tilt: 0 }
       ];
     }
 
-    // Strict visual hierarchy: Main Title (46px/900) > Lyric/Quote (38px/700) > Track Title & Year (23px/700 labeled) > Reflection (25px/500) > MVP & Date
-    function drawBtsQuoteAndReflection(ctx, opts) {
-      const { entry, x, y, maxW, maxBottomY = 1660, inkColor, subColor, accentColor, pillBg } = opts;
-      const safeW = Math.max(120, maxW);
-      let cy = y;
+    function drawSparkleStar(ctx, cx, cy, outerR, color, alpha = 0.72) {
       ctx.save();
-      ctx.textBaseline = 'alphabetic';
-
-      const quoteText = entry ? entry.text : '';
-      if (quoteLayoutStyle === 0) {
-        ctx.fillStyle = accentColor;
-        ctx.font = 'italic 800 54px Georgia, "Times New Roman", serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('“', x, cy + 8);
-        ctx.fillStyle = inkColor;
-        ctx.font = 'italic 700 37px Georgia, "Times New Roman", "Noto Serif TC", serif';
-        const qLines = wrapCanvasLines(ctx, quoteText, safeW - 42, 2);
-        qLines.forEach(line => {
-          ctx.fillText(line, x + 38, cy);
-          cy += 48;
-        });
-      } else if (quoteLayoutStyle === 1) {
-        ctx.fillStyle = inkColor;
-        ctx.font = 'italic 700 36px Georgia, "Times New Roman", "Noto Serif TC", serif';
-        const qLines = wrapCanvasLines(ctx, quoteText, safeW - 28, 2);
-        const barH = Math.max(44, qLines.length * 46 - 8);
-        ctx.fillStyle = accentColor;
-        ctx.fillRect(x, cy - 30, 6, barH);
-        ctx.fillStyle = inkColor;
-        ctx.textAlign = 'left';
-        qLines.forEach(line => {
-          ctx.fillText(line, x + 22, cy);
-          cy += 48;
-        });
-      } else {
-        drawRoundedRect(ctx, x, cy - 34, safeW, 74, 37);
-        ctx.fillStyle = pillBg;
-        ctx.fill();
-        ctx.fillStyle = inkColor;
-        drawSafeSingleLine(ctx, quoteText, x + safeW / 2, cy + 12, safeW - 48, {
-          align: 'center',
-          fontFamily: 'Georgia, "Times New Roman", "Noto Serif TC", serif',
-          fontStyle: 'italic',
-          fontWeight: '700',
-          fontSize: 32,
-          minFontSize: 20
-        });
-        cy += 64;
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : outerR * 0.28;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
-
-      // Secondary metadata row: explicitly labeled TRACK & RELEASE YEAR
-      if (entry && entry.type === 'lyric' && entry.title) {
-        cy += 4;
-        const yearPart = entry.year ? `  ·  RELEASE ${entry.year}` : '';
-        ctx.fillStyle = accentColor;
-        drawSafeSingleLine(ctx, `TRACK: ${entry.title}${yearPart}`, x, cy, safeW, {
-          align: 'left',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
-          fontWeight: '700',
-          fontSize: 22,
-          minFontSize: 16
-        });
-        cy += 34;
-      }
-
-      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
-      if (noteText && cy < maxBottomY - 24) {
-        cy += 6;
-        ctx.fillStyle = subColor;
-        ctx.font = '500 25px -apple-system, "Noto Sans TC", sans-serif';
-        ctx.textAlign = 'left';
-        const remainingLines = Math.max(1, Math.min(3, Math.floor((maxBottomY - cy) / 34)));
-        wrapCanvasLines(ctx, noteText, safeW, remainingLines).forEach(line => {
-          ctx.fillText(line, x, cy);
-          cy += 35;
-        });
-      }
+      ctx.closePath();
+      ctx.fill();
       ctx.restore();
-      return cy;
     }
 
-    function renderStoryCanvas() {
+    function drawBtsDoorLogo(ctx, cx, cy, scale, color, alpha = 0.2) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(-28, -40);
+      ctx.lineTo(-4, -22);
+      ctx.lineTo(-4, 24);
+      ctx.lineTo(-28, 40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(28, -40);
+      ctx.lineTo(4, -22);
+      ctx.lineTo(4, 24);
+      ctx.lineTo(28, 40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawArmyShieldLogo(ctx, cx, cy, scale, color, alpha = 0.2) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(-4, -40);
+      ctx.lineTo(-28, -22);
+      ctx.lineTo(-28, 24);
+      ctx.lineTo(-4, 40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(4, -40);
+      ctx.lineTo(28, -22);
+      ctx.lineTo(28, 24);
+      ctx.lineTo(4, 40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawArmyBombVector(ctx, cx, cy, scale, color, alpha = 0.22) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      drawRoundedRectPath(ctx, -7, -36, 14, 9, 3);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, -11, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-6, 9);
+      ctx.lineTo(6, 9);
+      ctx.lineTo(9, 40);
+      ctx.lineTo(-9, 40);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderStoryPoster() {
       const ctx = storyCanvas.getContext('2d');
-      const W = storyCanvas.width;
-      const H = storyCanvas.height;
-      const SAFE_X = 84;
-      const INNER_W = W - SAFE_X * 2;
-      const fullDayMeta = STORY_DAY_META[storyDaySelect.value] || STORY_DAY_META.ALL;
-      const metaParts = fullDayMeta.split(' · ');
-      const shortDateTape = metaParts[0] || 'DEC 16–20, 2026';
-      const englishPhrase = metaParts[1] || 'Five days chasing purple lights';
-      const entry = BTS_LINES[activeLineIdx] || BTS_LINES[0];
-      const namesOrder = THEME_NAME_ORDER[storyTheme] || THEME_NAME_ORDER.red_poster;
-      const count = storyPhotoCount;
-      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
-      const textOnlyMode = loadedStoryImgs.length === 0 && noteText.length > 0;
+      const W = 1080;
+      const H = 1920;
+      const fontSans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+
+      const dayKey = storyDaySelect.value;
+      const dateCaption = STORY_DAY_META[dayKey] || STORY_DAY_META.ALL;
+      const noteText = storyNoteInput.value.trim();
       const mvpText = storyMvpInput.value.trim();
+      const btsEntry = BTS_LINES[btsLineIdx % BTS_LINES.length];
 
-      if (storyTheme === 'red_poster') {
-        const g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, '#421620');
-        g.addColorStop(0.52, '#64212E');
-        g.addColorStop(1, '#36121A');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W, H);
-
-        const cornerTL = ctx.createRadialGradient(0, 0, 20, 0, 0, 560);
-        cornerTL.addColorStop(0, 'rgba(245, 232, 234, 0.14)');
-        cornerTL.addColorStop(1, 'rgba(245, 232, 234, 0)');
-        ctx.fillStyle = cornerTL;
-        ctx.fillRect(0, 0, W, H);
-
-        const cornerBR = ctx.createRadialGradient(W, H, 20, W, H, 560);
-        cornerBR.addColorStop(0, 'rgba(245, 232, 234, 0.12)');
-        cornerBR.addColorStop(1, 'rgba(245, 232, 234, 0)');
-        ctx.fillStyle = cornerBR;
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
-        for (let i = 0; i < 420; i++) {
-          const gx = (i * 197 + 31) % W;
-          const gy = (i * 353 + 17) % H;
-          ctx.fillRect(gx, gy, 2, 2);
+      const themes = {
+        red_poster: {
+          bg: '#8D172B',
+          frameBg: '#FFFDF8',
+          ink: '#FFFFFF',
+          sub: '#FDE8EC',
+          accent: '#FFFFFF',
+          cutout: '#8D172B',
+          slotBg: '#F4EEF1',
+          slotBorder: '#D4B8C0',
+          quoteBg: 'rgba(10, 8, 12, 0.34)',
+          quoteBorder: 'rgba(255, 255, 255, 0.36)',
+          footerColor: 'rgba(255, 240, 244, 0.88)'
+        },
+        polaroid: {
+          bg: '#EDE4FA',
+          frameBg: '#FFFFFF',
+          ink: '#312147',
+          sub: '#644B82',
+          accent: '#7A54C4',
+          cutout: '#FFFFFF',
+          slotBg: '#F4EEFC',
+          slotBorder: '#D6C4EE',
+          quoteBg: 'rgba(255, 255, 255, 0.90)',
+          quoteBorder: '#D5C0EF',
+          footerColor: 'rgba(84, 56, 118, 0.85)'
+        },
+        swim_team: {
+          bg: '#0E4C9E',
+          frameBg: '#FFFFFF',
+          ink: '#FFFFFF',
+          sub: '#DCEEFF',
+          accent: '#FFFFFF',
+          cutout: '#0E4C9E',
+          slotBg: '#EAF4FF',
+          slotBorder: '#9EC5F2',
+          quoteBg: 'rgba(8, 37, 80, 0.30)',
+          quoteBorder: 'rgba(214, 236, 255, 0.56)',
+          footerColor: 'rgba(220, 238, 255, 0.88)'
         }
+      };
 
-        // Localized pink-silver four-point stars & shimmer specks along corners/margins (clear of title & central card)
-        const drawFourPointStar = (sx, sy, outerR, innerR, fill) => {
-          ctx.save();
-          ctx.translate(sx, sy);
+      const th = themes[currentStoryTheme] || themes.red_poster;
+      const crewOrder = THEME_NAME_ORDER[currentStoryTheme] || THEME_NAME_ORDER.red_poster;
+
+      // 1. Background (distinct composition per style)
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (currentStoryTheme === 'red_poster') {
+        const bgGrad = ctx.createRadialGradient(W * 0.52, H * 0.26, 80, W * 0.5, H * 0.54, 1180);
+        bgGrad.addColorStop(0, '#B8213B');
+        bgGrad.addColorStop(0.56, '#841428');
+        bgGrad.addColorStop(1, '#4C0915');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Grayscale flame & smoke plumes rising from lower edges
+        const smokePuffs = [
+          { x: 180, y: 1710, r: 280, a: 0.24 },
+          { x: 520, y: 1800, r: 340, a: 0.22 },
+          { x: 890, y: 1720, r: 270, a: 0.24 },
+          { x: 120, y: 1410, r: 210, a: 0.14 },
+          { x: 960, y: 1440, r: 200, a: 0.13 },
+          { x: 380, y: 1560, r: 190, a: 0.12 },
+          { x: 740, y: 1550, r: 185, a: 0.12 }
+        ];
+        smokePuffs.forEach(p => {
+          const sg = ctx.createRadialGradient(p.x, p.y, 18, p.x, p.y, p.r);
+          sg.addColorStop(0, `rgba(218, 218, 224, ${p.a})`);
+          sg.addColorStop(0.55, `rgba(92, 92, 100, ${p.a * 0.55})`);
+          sg.addColorStop(1, 'rgba(18, 18, 20, 0)');
+          ctx.fillStyle = sg;
           ctx.beginPath();
-          for (let p = 0; p < 8; p++) {
-            const rad = p % 2 === 0 ? outerR : innerR;
-            const ang = (p * Math.PI) / 4;
-            const px = Math.cos(ang) * rad;
-            const py = Math.sin(ang) * rad;
-            if (p === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Subtle grayscale flame tongues at bottom margin
+        for (let i = 0; i < 6; i++) {
+          const fx = 90 + i * 180;
+          const fh = 150 + (i % 3) * 48;
+          const fg = ctx.createLinearGradient(fx, H, fx, H - fh);
+          fg.addColorStop(0, 'rgba(205, 205, 212, 0.22)');
+          fg.addColorStop(0.5, 'rgba(120, 120, 128, 0.10)');
+          fg.addColorStop(1, 'rgba(40, 40, 44, 0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.moveTo(fx - 76, H);
+          ctx.quadraticCurveTo(fx - 34, H - fh * 0.65, fx, H - fh);
+          ctx.quadraticCurveTo(fx + 36, H - fh * 0.62, fx + 76, H);
           ctx.closePath();
-          ctx.fillStyle = fill;
           ctx.fill();
-          ctx.restore();
-        };
-        [
-          [116, 108, 17, 4.2, 'rgba(255, 214, 232, 0.72)'],
-          [158, 156, 9, 2.2, 'rgba(242, 236, 245, 0.62)'],
-          [948, 128, 15, 3.8, 'rgba(255, 210, 230, 0.68)'],
-          [906, 176, 8, 2.0, 'rgba(245, 240, 248, 0.56)'],
-          [66, 620, 12, 3.0, 'rgba(255, 212, 231, 0.52)'],
-          [1014, 940, 13, 3.2, 'rgba(244, 238, 248, 0.54)'],
-          [64, 1510, 14, 3.4, 'rgba(255, 214, 232, 0.56)'],
-          [1016, 1570, 11, 2.8, 'rgba(242, 236, 245, 0.52)']
-        ].forEach(([sx, sy, oR, iR, col]) => drawFourPointStar(sx, sy, oR, iR, col));
-        [
-          [92, 190, 2.5], [186, 92, 2.0], [218, 142, 1.8],
-          [868, 104, 2.2], [978, 198, 2.4], [992, 520, 2.0],
-          [62, 1180, 2.2], [1018, 1230, 2.2], [68, 1660, 2.4], [1012, 1680, 2.0]
-        ].forEach(([px, py, pr], idx) => {
-          ctx.beginPath();
-          ctx.arc(px, py, pr, 0, Math.PI * 2);
-          ctx.fillStyle = idx % 2 === 0 ? 'rgba(255, 216, 235, 0.58)' : 'rgba(242, 238, 246, 0.52)';
-          ctx.fill();
-        });
-
-        // Film sprocket holes kept strictly inside outer margin (x = 20..42 and W-42..W-20)
-        ctx.strokeStyle = 'rgba(255, 190, 200, 0.35)';
-        ctx.fillStyle = 'rgba(26, 7, 12, 0.52)';
-        ctx.lineWidth = 1.5;
-        for (let sy = 48; sy < H - 180; sy += 76) {
-          drawRoundedRect(ctx, 20, sy, 22, 36, 4);
-          ctx.fill();
-          ctx.stroke();
-          drawRoundedRect(ctx, W - 42, sy, 22, 36, 4);
-          ctx.fill();
-          ctx.stroke();
         }
 
-        drawAvaWatermark(ctx, W, 'rgba(255, 235, 238, 0.58)');
-        drawThreeCircleEmblem(ctx, W / 2, 112, '#FF3B53', 1.18);
-        ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, 'TAIWANRANG 2026', W / 2, 206, INNER_W, {
-          align: 'center',
-          fontWeight: '900',
-          fontSize: 46,
-          minFontSize: 32
-        });
-        ctx.fillStyle = '#F9E8EB';
-        drawSafeSingleLine(ctx, englishPhrase, W / 2, 254, INNER_W, {
-          align: 'center',
-          fontWeight: '600',
-          fontSize: 25,
-          minFontSize: 18
-        });
-        ctx.fillStyle = '#FF3B53';
-        ctx.fillRect(SAFE_X, 282, INNER_W, 5);
+        // Local light-pink & silver-white sparkle cluster
+        const redSparkles = [
+          { x: 162, y: 186, r: 11, c: '#F8C8D4', a: 0.72 },
+          { x: 204, y: 158, r: 6, c: '#E6E6EE', a: 0.62 },
+          { x: 896, y: 178, r: 12, c: '#E6E6EE', a: 0.68 },
+          { x: 936, y: 212, r: 7, c: '#F8C8D4', a: 0.66 },
+          { x: 148, y: 1470, r: 9, c: '#F8C8D4', a: 0.54 },
+          { x: 928, y: 1456, r: 10, c: '#E6E6EE', a: 0.56 }
+        ];
+        redSparkles.forEach(s => drawSparkleStar(ctx, s.x, s.y, s.r, s.c, s.a));
 
-        const cardX = SAFE_X;
-        const cardW = INNER_W;
-        if (textOnlyMode) {
-          drawRoundedRect(ctx, cardX, 346, cardW, 1320, 22);
-          ctx.fillStyle = 'rgba(28, 9, 14, 0.72)';
+        // Film sprocket holes on both edges
+        ctx.fillStyle = 'rgba(18, 12, 16, 0.50)';
+        for (let sy = 56; sy < H - 40; sy += 76) {
+          drawRoundedRectPath(ctx, 20, sy, 22, 42, 6);
           ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 210, 218, 0.38)';
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-          const endY = drawBtsQuoteAndReflection(ctx, {
-            entry,
-            x: cardX + 42,
-            y: 520,
-            maxW: cardW - 84,
-            maxBottomY: 1520,
-            inkColor: '#FFFFFF',
-            subColor: '#F7E4E8',
-            accentColor: '#FF9AA7',
-            pillBg: 'rgba(255, 59, 83, 0.28)'
-          });
-          if (mvpText) {
-            ctx.fillStyle = '#FFE0E5';
-            drawSafeSingleLine(ctx, `MVP · ${mvpText}`, cardX + 42, Math.min(1610, endY + 46), cardW - 84, {
-              align: 'left',
-              fontWeight: '800',
-              fontSize: 24,
-              minFontSize: 18
-            });
-          }
-        } else {
-          // Balanced proportion: photo grid (y: 332..1262, h: 930) + high-contrast dark ticket info box (y: 1296..1696, h: 400)
-          const rects = computeRectsForGrid(count, layoutVariant, cardX, 332, cardW, 930, 18);
-          rects.forEach((rc, idx) => {
-            ctx.fillStyle = '#1B090D';
-            ctx.fillRect(rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10);
-            drawSlotMedia(ctx, idx, rc.x, rc.y, rc.w, rc.h, 0, '#3A1720', '#FFE4E8');
-            ctx.strokeStyle = 'rgba(255, 220, 226, 0.42)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(rc.x, rc.y, rc.w, rc.h);
-          });
-
-          drawRoundedRect(ctx, cardX, 1296, cardW, 400, 18);
-          ctx.fillStyle = 'rgba(26, 8, 13, 0.74)';
+          drawRoundedRectPath(ctx, W - 42, sy, 22, 42, 6);
           ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 200, 210, 0.36)';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          const endY = drawBtsQuoteAndReflection(ctx, {
-            entry,
-            x: cardX + 36,
-            y: 1372,
-            maxW: cardW - 72,
-            maxBottomY: 1612,
-            inkColor: '#FFFFFF',
-            subColor: '#F7E6E9',
-            accentColor: '#FF9BA8',
-            pillBg: 'rgba(255, 59, 83, 0.28)'
-          });
-          if (mvpText) {
-            ctx.fillStyle = '#FFE0E5';
-            drawSafeSingleLine(ctx, `MVP · ${mvpText}`, cardX + 36, Math.min(1662, endY + 26), cardW - 72, {
-              align: 'left',
-              fontWeight: '800',
-              fontSize: 23,
-              minFontSize: 18
-            });
-          }
         }
-
-        // Clamped tape date sticker strictly inside safe zone
-        ctx.save();
-        const tapeX = dateJitterSide === 'left' ? SAFE_X + 166 : W - SAFE_X - 166;
-        ctx.translate(tapeX, 332);
-        ctx.rotate(dateJitterAngle * 0.7);
-        drawRoundedRect(ctx, -148, -23, 296, 46, 5);
-        ctx.fillStyle = '#C81930';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, `DATE: ${shortDateTape}`, 0, 7, 272, {
-          align: 'center',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-          fontWeight: '800',
-          fontSize: 19,
-          minFontSize: 15
-        });
-        ctx.restore();
-
-        // Bottom commemorative ticket stub strip
-        ctx.fillStyle = '#C41930';
-        ctx.fillRect(0, H - 150, W, 150);
-        ctx.save();
-        ctx.setLineDash([12, 10]);
-        ctx.strokeStyle = 'rgba(255,255,255,0.78)';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(34, H - 150);
-        ctx.lineTo(W - 34, H - 150);
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = '#F7F6FA';
-        ctx.beginPath();
-        ctx.arc(0, H - 150, 26, -Math.PI / 2, Math.PI / 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(W, H - 150, 26, Math.PI / 2, (Math.PI * 3) / 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 64, INNER_W, {
-          align: 'center',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
-          fontWeight: '800',
-          fontSize: 27,
-          minFontSize: 19
-        });
-      } else if (storyTheme === 'polaroid') {
-        // Deeper soft plum-lavender base so stickers, emblems, and borders never wash out
-        const g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, '#F5E4F0');
-        g.addColorStop(0.55, '#E7D5F7');
-        g.addColorStop(1, '#F8E9DF');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W, H);
-
-        drawPolaroidWatermarkPattern(ctx, W, H);
-
-        // Subtle outer journal border for crisp framing
-        drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 28);
-        ctx.strokeStyle = 'rgba(116, 68, 146, 0.34)';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        drawAvaWatermark(ctx, W, 'rgba(84, 42, 114, 0.52)');
-        drawThreeCircleEmblem(ctx, W / 2, 112, '#7C43A6', 1.12);
-
-        ctx.fillStyle = '#3B2050';
-        drawSafeSingleLine(ctx, 'TAIWANRANG 2026', W / 2, 206, INNER_W, {
-          align: 'center',
-          fontWeight: '900',
-          fontSize: 46,
-          minFontSize: 32
-        });
-        ctx.fillStyle = '#573274';
-        drawSafeSingleLine(ctx, englishPhrase, W / 2, 254, INNER_W, {
-          align: 'center',
-          fontWeight: '700',
-          fontSize: 25,
-          minFontSize: 18
-        });
-
-        if (textOnlyMode) {
-          drawRoundedRect(ctx, SAFE_X, 346, INNER_W, 1340, 22);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fill();
-          ctx.strokeStyle = '#B88AD9';
-          ctx.lineWidth = 3.5;
-          ctx.stroke();
-          const endY = drawBtsQuoteAndReflection(ctx, {
-            entry,
-            x: SAFE_X + 42,
-            y: 520,
-            maxW: INNER_W - 84,
-            maxBottomY: 1520,
-            inkColor: '#2B1A3A',
-            subColor: '#523C66',
-            accentColor: '#7C43A6',
-            pillBg: 'rgba(222, 196, 245, 0.78)'
-          });
-          if (mvpText) {
-            ctx.fillStyle = '#8C3566';
-            drawSafeSingleLine(ctx, `MVP · ${mvpText}`, SAFE_X + 42, Math.min(1580, endY + 38), INNER_W - 84, {
-              align: 'left',
-              fontWeight: '800',
-              fontSize: 24,
-              minFontSize: 18
-            });
-          }
-          ctx.save();
-          ctx.translate(dateJitterSide === 'left' ? SAFE_X + 165 : W - SAFE_X - 165, 1622);
-          ctx.rotate(dateJitterAngle * 0.6);
-          drawRoundedRect(ctx, -142, -25, 284, 50, 25);
-          ctx.fillStyle = '#F3E8FC';
-          ctx.fill();
-          ctx.strokeStyle = '#7C43A6';
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-          ctx.fillStyle = '#4B236A';
-          drawSafeSingleLine(ctx, `DATE: ${shortDateTape}`, 0, 7, 252, {
-            align: 'center',
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            fontWeight: '800',
-            fontSize: 19,
-            minFontSize: 15
-          });
-          ctx.restore();
-        } else {
-          // Balanced polaroid composition inside safe horizontal bounds (never touches edges)
-          const polaroidSets = {
-            1: [
-              [{ cx: W / 2, cy: 785, w: 720, h: 780, rot: -0.035 }],
-              [{ cx: W / 2 + 12, cy: 785, w: 680, h: 790, rot: 0.04 }]
-            ],
-            2: [
-              [{ cx: 402, cy: 675, w: 540, h: 600, rot: -0.06 }, { cx: 690, cy: 945, w: 460, h: 495, rot: 0.065 }],
-              [{ cx: 350, cy: 795, w: 455, h: 590, rot: -0.045 }, { cx: 730, cy: 775, w: 455, h: 590, rot: 0.05 }],
-              [{ cx: 552, cy: 645, w: 600, h: 530, rot: 0.035 }, { cx: 438, cy: 1010, w: 420, h: 420, rot: -0.075 }]
-            ],
-            3: [
-              [{ cx: 440, cy: 640, w: 540, h: 530, rot: -0.045 }, { cx: 745, cy: 815, w: 380, h: 410, rot: 0.075 }, { cx: 365, cy: 1010, w: 420, h: 400, rot: 0.035 }],
-              [{ cx: 350, cy: 620, w: 430, h: 455, rot: -0.075 }, { cx: 725, cy: 665, w: 420, h: 445, rot: 0.065 }, { cx: 535, cy: 1005, w: 490, h: 440, rot: -0.03 }],
-              [{ cx: 640, cy: 640, w: 520, h: 500, rot: 0.05 }, { cx: 335, cy: 825, w: 390, h: 410, rot: -0.07 }, { cx: 680, cy: 1015, w: 410, h: 395, rot: -0.035 }]
-            ],
-            4: [
-              [{ cx: 345, cy: 605, w: 410, h: 425, rot: -0.06 }, { cx: 735, cy: 625, w: 395, h: 405, rot: 0.06 }, { cx: 360, cy: 1000, w: 400, h: 410, rot: 0.05 }, { cx: 730, cy: 990, w: 410, h: 415, rot: -0.05 }],
-              [{ cx: 475, cy: 615, w: 550, h: 455, rot: -0.035 }, { cx: 300, cy: 1005, w: 310, h: 340, rot: -0.065 }, { cx: 550, cy: 1025, w: 310, h: 340, rot: 0.035 }, { cx: 795, cy: 985, w: 310, h: 340, rot: 0.07 }],
-              [{ cx: 680, cy: 615, w: 440, h: 435, rot: 0.06 }, { cx: 340, cy: 650, w: 385, h: 395, rot: -0.075 }, { cx: 715, cy: 1005, w: 385, h: 395, rot: -0.045 }, { cx: 360, cy: 1015, w: 420, h: 410, rot: 0.05 }]
-            ]
-          };
-          const frames = (polaroidSets[count] || polaroidSets[2])[layoutVariant % (polaroidSets[count] || polaroidSets[2]).length];
-          frames.forEach((f, idx) => {
-            ctx.save();
-            ctx.translate(f.cx, f.cy);
-            ctx.rotate(f.rot);
-            ctx.shadowColor = 'rgba(84, 42, 114, 0.22)';
-            ctx.shadowBlur = 24;
-            ctx.shadowOffsetY = 10;
-            drawRoundedRect(ctx, -f.w / 2, -f.h / 2, f.w, f.h, 8);
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fill();
-            ctx.shadowBlur = 0;
-            ctx.shadowOffsetY = 0;
-            ctx.strokeStyle = '#C9A4E3';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            // Washi tape sticker accent at top of polaroid
-            drawRoundedRect(ctx, -58, -f.h / 2 - 14, 116, 26, 4);
-            ctx.fillStyle = 'rgba(156, 106, 222, 0.55)';
-            ctx.fill();
-
-            drawSlotMedia(ctx, idx, -f.w / 2 + 20, -f.h / 2 + 20, f.w - 40, f.h - 92, 4, '#EADAF6', '#573274');
-            if (idx === frames.length - 1) {
-              ctx.save();
-              ctx.translate(0, f.h / 2 - 36);
-              drawRoundedRect(ctx, -138, -21, 276, 42, 21);
-              ctx.fillStyle = '#F5ECFD';
-              ctx.fill();
-              ctx.strokeStyle = '#7C43A6';
-              ctx.lineWidth = 2;
-              ctx.stroke();
-              ctx.fillStyle = '#4B236A';
-              drawSafeSingleLine(ctx, `DATE: ${shortDateTape}`, 0, 6, 246, {
-                align: 'center',
-                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                fontWeight: '800',
-                fontSize: 18,
-                minFontSize: 14
-              });
-              ctx.restore();
-            }
-            ctx.restore();
-          });
-
-          drawRoundedRect(ctx, SAFE_X, 1296, INNER_W, 400, 24);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-          ctx.fill();
-          ctx.strokeStyle = '#B88AD9';
-          ctx.lineWidth = 3;
-          ctx.stroke();
-
-          const endY = drawBtsQuoteAndReflection(ctx, {
-            entry,
-            x: SAFE_X + 36,
-            y: 1372,
-            maxW: INNER_W - 72,
-            maxBottomY: 1612,
-            inkColor: '#2B1A3A',
-            subColor: '#523C66',
-            accentColor: '#7C43A6',
-            pillBg: 'rgba(222, 196, 245, 0.78)'
-          });
-          if (mvpText) {
-            ctx.fillStyle = '#8C3566';
-            drawSafeSingleLine(ctx, `MVP · ${mvpText}`, SAFE_X + 36, Math.min(1662, endY + 26), INNER_W - 72, {
-              align: 'left',
-              fontWeight: '800',
-              fontSize: 23,
-              minFontSize: 18
-            });
-          }
-        }
-
-        ctx.fillStyle = '#4B236A';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, 1814, INNER_W, {
-          align: 'center',
-          fontWeight: '800',
-          fontSize: 29,
-          minFontSize: 20
-        });
-      } else {
-        // Swim Team theme: crisp lane lines, strong athletic contrast, strict safe margins
-        ctx.fillStyle = '#EBF7FF';
-        ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
-        [150, 345, 540, 735, 930].forEach(lx => {
-          ctx.fillRect(lx - 8, 0, 16, H);
-          ctx.fillStyle = '#0369A1';
-          ctx.fillRect(lx - 18, 296, 36, 12);
-          ctx.fillRect(lx - 18, H - 158, 36, 12);
-          ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
-        });
-
-        ctx.fillStyle = '#0369A1';
-        ctx.fillRect(0, 0, W, 282);
-        ctx.fillStyle = '#38BDF8';
-        ctx.fillRect(0, 282, W, 14);
-        drawAvaWatermark(ctx, W, 'rgba(255, 255, 255, 0.68)');
-        drawThreeCircleEmblem(ctx, W / 2, 110, '#FFFFFF', 1.16);
-        ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, 'TAIWANRANG 2026', W / 2, 206, INNER_W, {
-          align: 'center',
-          fontWeight: '900',
-          fontSize: 46,
-          minFontSize: 32
-        });
-        ctx.fillStyle = '#E0F2FE';
-        drawSafeSingleLine(ctx, englishPhrase, W / 2, 254, INNER_W, {
-          align: 'center',
-          fontWeight: '700',
-          fontSize: 25,
-          minFontSize: 18
-        });
-
-        // Scoreboard date bar cleanly aligned to SAFE_X
-        const stripW = 356;
-        const stripX = dateJitterSide === 'left' ? SAFE_X : W - SAFE_X - stripW;
-        drawRoundedRect(ctx, stripX, 316, stripW, 46, 10);
-        ctx.fillStyle = '#082F49';
-        ctx.fill();
-        ctx.strokeStyle = '#38BDF8';
+        ctx.strokeStyle = 'rgba(255, 232, 236, 0.28)';
         ctx.lineWidth = 2;
+        ctx.strokeRect(58, 48, W - 116, H - 96);
+
+        // Angled cream masking tape strip with 2026/12/16-20
+        ctx.save();
+        ctx.translate(W - 226, 118);
+        ctx.rotate(0.085);
+        ctx.fillStyle = 'rgba(248, 238, 214, 0.94)';
+        drawRoundedRectPath(ctx, -148, -26, 296, 52, 5);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(166, 134, 96, 0.42)';
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.fillStyle = '#E0F2FE';
-        drawSafeSingleLine(ctx, `DATE: ${shortDateTape}`, stripX + stripW / 2, 346, stripW - 28, {
-          align: 'center',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-          fontWeight: '800',
-          fontSize: 19,
-          minFontSize: 15
-        });
+        ctx.fillStyle = '#4A101B';
+        ctx.font = `800 22px ${fontSans}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('2026/12/16-20', 0, 8);
+        ctx.restore();
+      } else if (currentStoryTheme === 'polaroid') {
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#F5ECFD');
+        bgGrad.addColorStop(0.55, '#EFE5FA');
+        bgGrad.addColorStop(1, '#FBEBF4');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
 
-        if (textOnlyMode) {
-          drawRoundedRect(ctx, SAFE_X, 386, INNER_W, 1300, 18);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fill();
-          ctx.strokeStyle = '#0284C7';
-          ctx.lineWidth = 4;
-          ctx.stroke();
-          const endY = drawBtsQuoteAndReflection(ctx, {
-            entry,
-            x: SAFE_X + 38,
-            y: 560,
-            maxW: INNER_W - 76,
-            maxBottomY: 1550,
-            inkColor: '#082F49',
-            subColor: '#1E5B7D',
-            accentColor: '#0284C7',
-            pillBg: 'rgba(186, 230, 253, 0.72)'
-          });
-          if (mvpText) {
-            ctx.fillStyle = '#0369A1';
-            drawSafeSingleLine(ctx, `MVP · ${mvpText}`, SAFE_X + 38, Math.min(1635, endY + 38), INNER_W - 76, {
-              align: 'left',
-              fontWeight: '900',
-              fontSize: 24,
-              minFontSize: 18
-            });
-          }
-        } else {
-          const rects = computeRectsForGrid(count, layoutVariant, SAFE_X, 382, INNER_W, 880, 22);
-          rects.forEach((rc, idx) => {
-            ctx.fillStyle = '#0284C7';
-            drawRoundedRect(ctx, rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10, 20);
-            ctx.fill();
-            drawSlotMedia(ctx, idx, rc.x, rc.y, rc.w, rc.h, 16, '#CBEBFA', '#075985');
-            const badgeW = Math.min(118, rc.w - 28);
-            drawRoundedRect(ctx, rc.x + 14, rc.y + 14, badgeW, 36, 10);
-            ctx.fillStyle = 'rgba(3, 105, 161, 0.94)';
-            ctx.fill();
-            ctx.fillStyle = '#FFFFFF';
-            drawSafeSingleLine(ctx, `LANE 0${idx + 1}`, rc.x + 14 + badgeW / 2, rc.y + 39, badgeW - 14, {
-              align: 'center',
-              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-              fontWeight: '900',
-              fontSize: 17,
-              minFontSize: 13
-            });
-          });
-
-          drawRoundedRect(ctx, SAFE_X, 1296, INNER_W, 400, 18);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fill();
-          ctx.strokeStyle = '#0284C7';
-          ctx.lineWidth = 4;
-          ctx.stroke();
-
-          const endY = drawBtsQuoteAndReflection(ctx, {
-            entry,
-            x: SAFE_X + 36,
-            y: 1372,
-            maxW: INNER_W - 72,
-            maxBottomY: 1612,
-            inkColor: '#082F49',
-            subColor: '#1E5B7D',
-            accentColor: '#0284C7',
-            pillBg: 'rgba(186, 230, 253, 0.72)'
-          });
-          if (mvpText) {
-            ctx.fillStyle = '#0369A1';
-            drawSafeSingleLine(ctx, `MVP · ${mvpText}`, SAFE_X + 36, Math.min(1662, endY + 26), INNER_W - 72, {
-              align: 'left',
-              fontWeight: '900',
-              fontSize: 23,
-              minFontSize: 18
-            });
+        // Soft pink-purple pastel background vector motifs (dense rhythmic grid)
+        for (let gy = 96; gy < H - 60; gy += 210) {
+          for (let gx = 84; gx < W - 40; gx += 225) {
+            const ox = gx + (((gy / 210) | 0) % 2 ? 52 : -14);
+            const cellIdx = (((gx / 225) | 0) + ((gy / 210) | 0)) % 4;
+            if (cellIdx === 0) {
+              drawBtsDoorLogo(ctx, ox, gy, 0.48, '#A985D8', 0.24);
+            } else if (cellIdx === 1) {
+              drawArmyShieldLogo(ctx, ox, gy, 0.48, '#CE8CB2', 0.24);
+            } else if (cellIdx === 2) {
+              drawArmyBombVector(ctx, ox, gy, 0.48, '#9F7CD0', 0.22);
+            } else {
+              drawSparkleStar(ctx, ox, gy, 15, '#CC86B4', 0.28);
+            }
           }
         }
+        ctx.strokeStyle = 'rgba(122, 84, 196, 0.16)';
+        ctx.lineWidth = 2;
+        for (let y = 78; y < H; y += 78) {
+          ctx.beginPath();
+          ctx.moveTo(48, y);
+          ctx.lineTo(W - 48, y);
+          ctx.stroke();
+        }
+      } else {
+        // Blue & white swim team lane motif (single "swimmer" identity)
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#0C4694');
+        bgGrad.addColorStop(0.55, '#1259B5');
+        bgGrad.addColorStop(1, '#0A3B7E');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
 
-        ctx.fillStyle = '#0369A1';
-        ctx.fillRect(0, H - 144, W, 144);
-        ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 62, INNER_W, {
-          align: 'center',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
-          fontWeight: '900',
-          fontSize: 27,
-          minFontSize: 19
-        });
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.11)';
+        ctx.fillRect(92, 0, 12, H);
+        ctx.fillRect(W - 104, 0, 12, H);
+        for (let ly = 84; ly < H - 80; ly += 84) {
+          ctx.fillStyle = ly % 168 === 0 ? 'rgba(255, 255, 255, 0.22)' : 'rgba(130, 198, 255, 0.22)';
+          ctx.fillRect(88, ly, 20, 42);
+          ctx.fillRect(W - 108, ly, 20, 42);
+        }
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let x = 120; x <= W - 120; x += 40) {
+          const wy = 1812 + Math.sin(x * 0.04) * 7;
+          if (x === 120) ctx.moveTo(x, wy);
+          else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
       }
+
+      // 2. Top Header: enlarged Arirang three circles & clean single-line subtitle
+      drawArirangThreeCirclesCanvas(ctx, W / 2, 134, 1.88, th.accent, th.cutout);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = th.sub;
+      ctx.font = `700 22px ${fontSans}`;
+      if (currentStoryTheme === 'swim_team') {
+        ctx.fillText('swimmer', W / 2, 200);
+      } else {
+        ctx.fillText(dateCaption, W / 2, 200);
+      }
+
+      ctx.fillStyle = th.ink;
+      ctx.font = currentStoryTheme === 'polaroid'
+        ? `700 44px ${fontSans}`
+        : `900 48px ${fontSans}`;
+      ctx.fillText(currentStoryTheme === 'swim_team' ? 'SWIMMER CLUB' : "BTS THE CITY 'ARIRANG'", W / 2, 260);
+
+      // 3. Central Photo Card
+      const cardX = currentStoryTheme === 'polaroid' ? 92 : 76;
+      const cardY = 304;
+      const cardW = W - cardX * 2;
+      const cardH = currentStoryTheme === 'polaroid' ? 1026 : 996;
+
+      ctx.save();
+      if (currentStoryTheme === 'polaroid') {
+        ctx.translate(W / 2, cardY + cardH / 2);
+        ctx.rotate(-0.014);
+        ctx.translate(-W / 2, -(cardY + cardH / 2));
+      }
+      ctx.shadowColor = currentStoryTheme === 'polaroid' ? 'rgba(92, 54, 145, 0.18)' : 'rgba(8, 12, 28, 0.30)';
+      ctx.shadowBlur = currentStoryTheme === 'polaroid' ? 32 : 24;
+      ctx.shadowOffsetY = 12;
+      ctx.fillStyle = th.frameBg;
+      drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, currentStoryTheme === 'polaroid' ? 14 : 22);
+      ctx.fill();
+      ctx.restore();
+
+      if (currentStoryTheme === 'polaroid') {
+        ctx.save();
+        ctx.translate(W / 2, cardY + 2);
+        ctx.rotate(-0.03);
+        ctx.fillStyle = 'rgba(236, 178, 212, 0.72)';
+        drawRoundedRectPath(ctx, -110, -18, 220, 36, 4);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const pad = 28;
+      const innerX = cardX + pad;
+      const innerY = cardY + pad;
+      const innerW = cardW - pad * 2;
+      const innerH = cardH - pad * 2 - (currentStoryTheme === 'polaroid' ? 94 : 62);
+      const slots = buildPhotoSlots(innerX, innerY, innerW, innerH, targetPhotoCount, currentLayoutVariant);
+
+      slots.forEach((slot, idx) => {
+        const img = uploadedStoryImages[idx];
+        ctx.save();
+        if (slot.tilt) {
+          ctx.translate(slot.x + slot.w / 2, slot.y + slot.h / 2);
+          ctx.rotate(slot.tilt);
+          ctx.translate(-(slot.x + slot.w / 2), -(slot.y + slot.h / 2));
+        }
+        if (img) {
+          drawCoverImage(ctx, img, slot.x, slot.y, slot.w, slot.h, 12);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 6;
+          drawRoundedRectPath(ctx, slot.x, slot.y, slot.w, slot.h, 12);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = th.slotBg;
+          drawRoundedRectPath(ctx, slot.x, slot.y, slot.w, slot.h, 12);
+          ctx.fill();
+          ctx.strokeStyle = th.slotBorder;
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([10, 8]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#5F5573';
+          ctx.font = `700 22px ${fontSans}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`PHOTO 0${idx + 1}`, slot.x + slot.w / 2, slot.y + slot.h / 2 + 8);
+        }
+        ctx.restore();
+      });
+
+      ctx.fillStyle = currentStoryTheme === 'polaroid' ? '#583F77' : (currentStoryTheme === 'swim_team' ? '#0E4C9E' : '#8D172B');
+      ctx.font = `800 21px ${fontSans}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(crewOrder, W / 2, cardY + cardH - (currentStoryTheme === 'polaroid' ? 38 : 26));
+
+      // 4. BTS quote / original-title lyric block + optional note & optional MVP
+      let cursorY = cardY + cardH + 46;
+      const boxW = W - 140;
+      const boxX = 70;
+      const isLyric = btsEntry && btsEntry.type === 'lyric';
+      const quoteBody = btsEntry ? btsEntry.text : '';
+      const headerLabel = isLyric
+        ? `${btsEntry.title}${btsEntry.year ? ` · ${btsEntry.year}` : ''}`
+        : 'BTS';
+
+      ctx.font = currentStoryTheme === 'polaroid'
+        ? `700 32px ${fontSans}`
+        : `800 30px ${fontSans}`;
+      const quoteLines = wrapCanvasLines(ctx, quoteBody, boxW - 76).slice(0, 3);
+      const headerOffset = isLyric ? 42 : 0;
+      const quoteBoxH = Math.max(108, headerOffset + quoteLines.length * 44 + 52);
+
+      ctx.fillStyle = th.quoteBg;
+      drawRoundedRectPath(ctx, boxX, cursorY, boxW, quoteBoxH, 20);
+      ctx.fill();
+      ctx.strokeStyle = th.quoteBorder;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      if (isLyric) {
+        ctx.fillStyle = th.sub;
+        ctx.font = `700 21px ${fontSans}`;
+        ctx.fillText(headerLabel, W / 2, cursorY + 42);
+      }
+
+      ctx.fillStyle = th.ink;
+      ctx.font = currentStoryTheme === 'polaroid'
+        ? `700 32px ${fontSans}`
+        : `800 30px ${fontSans}`;
+      quoteLines.forEach((line, i) => {
+        ctx.fillText(line, W / 2, cursorY + (isLyric ? 90 : 58) + i * 44);
+      });
+      cursorY += quoteBoxH + 26;
+
+      if (noteText) {
+        ctx.fillStyle = th.sub;
+        ctx.font = `600 25px ${fontSans}`;
+        const noteLines = wrapCanvasLines(ctx, noteText, boxW - 40).slice(0, 3);
+        noteLines.forEach((line, i) => {
+          ctx.fillText(line, W / 2, cursorY + 26 + i * 38);
+        });
+        cursorY += noteLines.length * 38 + 24;
+      }
+
+      if (mvpText) {
+        ctx.fillStyle = th.ink;
+        ctx.font = `800 24px ${fontSans}`;
+        ctx.fillText(`MVP · ${mvpText}`, W / 2, cursorY + 22);
+      }
+
+      // 5. Subtle spell watermark + single footer line (AVA positioned per style)
+      ctx.fillStyle = th.footerColor;
+      ctx.globalAlpha = 0.56;
+      ctx.font = `600 20px ${fontSans}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(currentSpellWatermark, W / 2, H - 98);
+      ctx.globalAlpha = 1;
+
+      if (currentStoryTheme === 'swim_team') {
+        ctx.textAlign = 'left';
+        ctx.font = `800 21px ${fontSans}`;
+        ctx.fillText('AVA · 2026 SG', 76, H - 54);
+      } else {
+        ctx.textAlign = 'center';
+        ctx.font = `700 21px ${fontSans}`;
+        ctx.fillText('Made by Ava  ·  2026 SG', W / 2, H - 54);
+      }
+
+      isStoryDirty = true;
+      latestStoryDataUrl = storyCanvas.toDataURL('image/png');
     }
 
-    document.querySelectorAll('.story-theme-btn').forEach(btn => {
+    async function ensureStoryBlob() {
+      if (latestStoryBlob && !isStoryDirty) return latestStoryBlob;
+      renderStoryPoster();
+      return await new Promise((resolve) => {
+        storyCanvas.toBlob((blob) => {
+          latestStoryBlob = blob;
+          isStoryDirty = false;
+          resolve(blob);
+        }, 'image/png');
+      });
+    }
+
+    storyThemeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        storyTheme = btn.dataset.storyTheme;
-        pickNextSpellWatermark();
-        randomizeDateJitter();
-        updateStoryControls();
-        renderStoryCanvas();
+        currentStoryTheme = btn.dataset.storyTheme;
+        storyThemeBtns.forEach(b => {
+          b.className = b.dataset.storyTheme === currentStoryTheme
+            ? 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition soft-lav-active leading-tight'
+            : 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight';
+        });
+        renderStoryPoster();
       });
     });
 
-    document.querySelectorAll('.story-count-btn').forEach(btn => {
+    storyCountBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        storyPhotoCount = Number(btn.dataset.photoCount);
-        updateStoryControls();
-        renderStoryCanvas();
+        targetPhotoCount = Number(btn.dataset.photoCount);
+        storyCountBtns.forEach(b => {
+          b.className = Number(b.dataset.photoCount) === targetPhotoCount
+            ? 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active'
+            : 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border';
+        });
+        renderStoryLayoutButtons();
+        renderStoryPoster();
       });
-    });
-
-    storyRandomBtn.addEventListener('click', () => {
-      const themes = ['red_poster', 'polaroid', 'swim_team'];
-      storyTheme = themes[Math.floor(Math.random() * themes.length)];
-      const opts = STORY_LAYOUT_OPTIONS[storyPhotoCount] || STORY_LAYOUT_OPTIONS[2];
-      layoutVariant = opts[Math.floor(Math.random() * opts.length)].id;
-      activeLineIdx = Math.floor(Math.random() * BTS_LINES.length);
-      quoteLayoutStyle = (quoteLayoutStyle + 1) % 3;
-      pickNextSpellWatermark();
-      randomizeDateJitter();
-      updateBtsLinePreview();
-      updateStoryControls();
-      renderStoryCanvas();
-      showToast('庭禕施法完成！已隨機抽搭');
     });
 
     storyPhotoInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []).slice(0, 4);
       if (!files.length) return;
       try {
-        const dataUrls = await Promise.all(files.map(f => compressImageFile(f, 960, 0.85)));
-        const imgs = await Promise.all(dataUrls.map(url => new Promise((res, rej) => {
-          const im = new Image();
-          im.onload = () => res(im);
-          im.onerror = rej;
-          im.src = url;
-        })));
-        loadedStoryImgs = imgs;
-        storyPhotoCount = Math.min(4, Math.max(1, imgs.length));
-        storyPhotoLabel.textContent = `已上傳 ${imgs.length} 張照片（點此更換）`;
+        const loaded = [];
+        for (const f of files) {
+          const compressed = await compressImageFile(f, 1280, 0.88);
+          const img = await new Promise((res, rej) => {
+            const im = new Image();
+            im.onload = () => res(im);
+            im.onerror = rej;
+            im.src = compressed;
+          });
+          loaded.push(img);
+        }
+        uploadedStoryImages = loaded;
+        targetPhotoCount = loaded.length;
+        storyCountBtns.forEach(b => {
+          b.className = Number(b.dataset.photoCount) === targetPhotoCount
+            ? 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active'
+            : 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border';
+        });
+        storyPhotoLabel.textContent = `📷 已選 ${loaded.length} 張照片（點此重選）`;
         storyClearPhotoBtn.classList.remove('hidden');
-        updateStoryControls();
-        renderStoryCanvas();
-        showToast(`已載入 ${imgs.length} 張照片`);
+        renderStoryLayoutButtons();
+        renderStoryPoster();
+        showToast(`已載入 ${loaded.length} 張照片`);
       } catch (err) {
-        showToast('照片讀取失敗');
+        showToast('讀取照片失敗');
       }
       storyPhotoInput.value = '';
     });
 
     storyClearPhotoBtn.addEventListener('click', () => {
-      loadedStoryImgs = [];
+      uploadedStoryImages = [];
       storyPhotoLabel.textContent = '📷 上傳本機照片（最多 4 張）';
       storyClearPhotoBtn.classList.add('hidden');
-      renderStoryCanvas();
+      renderStoryPoster();
       showToast('已清除照片');
     });
 
-    [storyDaySelect, storyNoteInput, storyMvpInput].filter(Boolean).forEach(el => {
-      el.addEventListener('input', () => {
-        saveStoryDraft();
-        renderStoryCanvas();
+    btsSayBtn.addEventListener('click', () => {
+      btsLineIdx = (btsLineIdx + 1) % BTS_LINES.length;
+      updateBtsPreview();
+      renderStoryPoster();
+    });
+
+    storyRandomBtn.addEventListener('click', () => {
+      const themeKeys = ['red_poster', 'polaroid', 'swim_team'];
+      currentStoryTheme = themeKeys[Math.floor(Math.random() * themeKeys.length)];
+      storyThemeBtns.forEach(b => {
+        b.className = b.dataset.storyTheme === currentStoryTheme
+          ? 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition soft-lav-active leading-tight'
+          : 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight';
       });
-      el.addEventListener('change', () => {
-        saveStoryDraft();
-        renderStoryCanvas();
-      });
+      const opts = STORY_LAYOUT_OPTIONS[targetPhotoCount] || STORY_LAYOUT_OPTIONS[2];
+      currentLayoutVariant = opts[Math.floor(Math.random() * opts.length)].id;
+      btsLineIdx = Math.floor(Math.random() * BTS_LINES.length);
+      currentSpellWatermark = AVA_SPELL_WATERMARKS[Math.floor(Math.random() * AVA_SPELL_WATERMARKS.length)];
+      updateBtsPreview();
+      renderStoryLayoutButtons();
+      renderStoryPoster();
+      showToast('已施展魔法切換組合');
+    });
+
+    [storyDaySelect, storyNoteInput, storyMvpInput].forEach(el => {
+      el.addEventListener('input', () => renderStoryPoster());
+      el.addEventListener('change', () => renderStoryPoster());
     });
 
     storyGenerateBtn.addEventListener('click', () => {
-      pickNextSpellWatermark();
-      randomizeDateJitter();
-      renderStoryCanvas();
+      currentSpellWatermark = AVA_SPELL_WATERMARKS[Math.floor(Math.random() * AVA_SPELL_WATERMARKS.length)];
+      renderStoryPoster();
       showToast('已更新 9:16 圖卡');
     });
 
-    storyDownloadBtn.addEventListener('click', () => {
-      renderStoryCanvas();
-      const link = document.createElement('a');
-      link.download = `ava-studio-${storyDaySelect.value.toLowerCase()}.png`;
-      link.href = storyCanvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('已下載 9:16 PNG');
+    storyDownloadBtn.addEventListener('click', async () => {
+      const blob = await ensureStoryBlob();
+      const fileName = `ava-studio-sg2026-${storyDaySelect.value.toLowerCase()}.png`;
+      if (blob && navigator.canShare) {
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: '9:16 AVA STUDIO' });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      }
+      const url = blob ? URL.createObjectURL(blob) : latestStoryDataUrl;
+      if (!url) { showToast('請先產生圖卡'); return; }
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      const wrap = document.getElementById('story-fallback-wrap');
+      const img = document.getElementById('story-fallback-img');
+      if (wrap && img && latestStoryDataUrl) {
+        img.src = latestStoryDataUrl;
+        wrap.classList.remove('hidden');
+      }
+      if (blob) setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('已觸發下載（若無反應可長按下方預覽圖）');
     });
+    if (storyShareBtn) {
+      storyShareBtn.addEventListener('click', () => storyDownloadBtn.click());
+    }
 
     storyCopyBtn.addEventListener('click', () => {
-      const btsText = formatBtsLine(BTS_LINES[activeLineIdx] || BTS_LINES[0]);
-      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
-      copyTextFallback(noteText ? `${btsText}\n${noteText}` : btsText, '已複製句子');
-    });
-
-    storyShareBtn.addEventListener('click', () => {
-      renderStoryCanvas();
-      storyCanvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const file = new File([blob], 'ava-studio.png', { type: 'image/png' });
-        try {
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: '9:16 AVA STUDIO', files: [file] });
-          } else {
-            await navigator.share({ title: '9:16 AVA STUDIO' });
-          }
-        } catch (e) {}
-      }, 'image/png');
+      const entry = BTS_LINES[btsLineIdx % BTS_LINES.length];
+      copyTextFallback(formatBtsLine(entry), '已複製句子');
     });
 
     // Initial render
@@ -4535,18 +4503,17 @@
     renderCompactPrepLinks();
     renderBiasPhoto();
     renderActiveVoterBar();
-    renderPolls();
-    updateWishAutoPreview();
-    renderWishes();
-    renderConcertBag();
     syncTingInputs();
-    renderTingSeatGuide();
+    renderPolls();
+    renderWishes();
     renderSpots();
-    renderFoodZone('jewel');
-    updateBtsLinePreview();
-    updateStoryControls();
-    renderStoryCanvas();
-    syncFromSheet(false);
+    renderConcertBag();
+    renderTingSeatGuide();
+    updateWishAutoPreview();
+    updateBtsPreview();
+    renderStoryLayoutButtons();
+    renderStoryPoster();
+    flushPendingQueue().finally(() => syncFromSheet(false));
   </script>
 </body>
 </html>
