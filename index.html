@@ -165,26 +165,37 @@
     .v2-hero-shell {
       max-width: 42rem;
       margin: 0 auto;
-      padding: 16px 16px 18px;
+      padding: 12px 14px 16px;
     }
-    .v2-status-pill {
-      display: inline-flex;
+    .v2-sync-strip {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      background: #ffffff;
-      border: 1px solid #c9b8f3;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #d8cbf5;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12.5px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: #4f4668;
-      box-shadow: 0 3px 10px rgba(75, 46, 200, 0.06);
+      line-height: 1.25;
+    }
+    .v2-sync-strip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .v2-sync-strip-hint {
+      font-size: 10px;
+      font-weight: 600;
+      color: #7c6f99;
+      white-space: nowrap;
     }
     .v2-hero-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 232px;
-      gap: 16px;
-      align-items: center;
+      display: block;
     }
     .v2-ticket-wrap {
       display: flex;
@@ -195,9 +206,15 @@
       background: linear-gradient(180deg, #ffffff 0%, #fcfbff 100%);
       border: 1.5px solid #dfd6f6;
       border-radius: 22px;
-      padding: 15px 18px 14px;
+      padding: 14px 16px 14px;
       box-shadow: 0 12px 30px rgba(75, 46, 200, 0.08);
       position: relative;
+    }
+    .v2-hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 114px;
+      gap: 12px;
+      align-items: start;
     }
     .v2-badge-cluster {
       display: flex;
@@ -205,79 +222,70 @@
       justify-content: flex-start;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
-    }
-    .v2-right-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
+      margin-bottom: 7px;
     }
     .v2-polaroid-signature {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 28px;
-      padding: 2px 8px;
-      border: none;
-      background: transparent;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
+      margin-top: 3px;
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       color: #7c6f99;
-      cursor: pointer;
-      transition: color 0.15s ease;
-    }
-    .v2-polaroid-signature:hover,
-    .v2-polaroid-signature:focus-visible {
-      color: #4b2ec8;
-      text-decoration: underline;
+      line-height: 1.2;
+      user-select: none;
     }
     .v2-brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: #ffffff;
       border: 1px solid #d7cef0;
       border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 12px;
+      padding: 4px 11px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: #b86a5e;
       box-shadow: 0 2px 6px rgba(75, 46, 200, 0.04);
     }
     .v2-tour-eyebrow {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.14em;
       color: #b86a5e;
-      margin: 0 0 6px;
+      margin: 0 0 5px;
     }
     .v2-hero-title {
-      font-size: clamp(20px, 3.1vw, 27px);
+      font-size: clamp(22px, 5.4vw, 29px);
       font-weight: 900;
-      line-height: 1.24;
-      letter-spacing: -0.01em;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
       color: #161320;
       margin: 0 0 8px;
+    }
+    .v2-hero-title-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(16px, 3.8vw, 20px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #3d3363;
     }
     .v2-hero-meta-row {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 5px;
+      margin-top: 8px;
+      margin-bottom: 6px;
       position: relative;
     }
     .v2-hero-date {
-      font-size: clamp(19px, 2.7vw, 24px);
-      font-weight: 900;
+      font-size: clamp(14px, 3.1vw, 16.5px);
+      font-weight: 800;
       color: #4b2ec8;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
     .v2-hero-crew-hotel {
       text-align: left;
@@ -398,25 +406,26 @@
     }
     .v2-polaroid-card {
       width: 100%;
+      max-width: 114px;
       background: #ffffff;
       border: 1px solid #e5ddf7;
-      border-radius: 10px;
-      padding: 12px 12px 10px;
-      box-shadow: 0 12px 26px rgba(60, 34, 168, 0.1);
-      transform: rotate(1.8deg);
+      border-radius: 9px;
+      padding: 6px 6px 7px;
+      box-shadow: 0 8px 18px rgba(60, 34, 168, 0.1);
+      transform: rotate(1.6deg);
       position: relative;
       cursor: pointer;
       text-align: center;
     }
     .v2-polaroid-tape {
       position: absolute;
-      top: -9px;
+      top: -6px;
       left: 50%;
       transform: translateX(-50%) rotate(-3deg);
-      width: 68px;
-      height: 18px;
-      background: rgba(203, 184, 248, 0.68);
-      border-radius: 3px;
+      width: 40px;
+      height: 11px;
+      background: rgba(203, 184, 248, 0.72);
+      border-radius: 2px;
       pointer-events: none;
     }
     .v2-polaroid-photo-slot {
@@ -428,7 +437,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 12px;
+      padding: 6px;
       color: #2f2844;
     }
     .v2-polaroid-photo-slot img {
@@ -438,24 +447,20 @@
       display: block;
     }
     .v2-polaroid-caption {
-      margin-top: 10px;
-      font-size: 12px;
+      margin-top: 5px;
+      font-size: 9px;
       font-weight: 800;
       color: #4f4668;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
-    @media (max-width: 720px) {
-      .v2-hero-stage {
-        grid-template-columns: 1fr;
+    @media (max-width: 420px) {
+      .v2-hero-top-grid {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        gap: 9px;
       }
       .v2-polaroid-card {
-        max-width: 240px;
-        width: 100%;
-        margin: 4px auto 0;
-        transform: rotate(1deg);
-      }
-      .v2-hero-action-bar {
-        padding: 0;
+        max-width: 100px;
       }
       .v2-hero-action-btn {
         font-size: 12px;
@@ -513,21 +518,53 @@
   <!-- Poster Ticket-Stub Hero Header -->
   <header class="relative z-20 hero-mist-gradient border-b border-arirang-border">
     <div class="v2-hero-shell">
+      <div id="sync-status-badge" class="v2-sync-strip" role="status" aria-live="polite">
+        <span class="v2-sync-strip-left">
+          <span id="sync-dot" class="h-2 w-2 rounded-full bg-emerald-500 sync-pulse shrink-0"></span>
+          <span id="sync-text">準備同步</span>
+        </span>
+        <span class="v2-sync-strip-hint">離線快取保護中</span>
+      </div>
+
       <div class="v2-hero-stage">
         <div class="v2-ticket-wrap">
           <div id="hero-notice-card" class="v2-hero-ticket-card">
-            <div class="v2-badge-cluster">
-              <span class="v2-brand-pill">
-                <svg id="header-arirang-svg" width="44" height="16" viewBox="0 0 44 16" class="shrink-0 block" aria-label="ARIRANG three circles"></svg>
-                <span>TAIWANRANG</span>
-              </span>
+            <div class="v2-hero-top-grid">
+              <div class="min-w-0">
+                <div class="v2-badge-cluster">
+                  <span class="v2-brand-pill">
+                    <svg id="header-arirang-svg" width="44" height="16" viewBox="0 0 44 16" class="shrink-0 block" aria-label="ARIRANG three circles"></svg>
+                    <span>TAIWANRANG</span>
+                  </span>
+                </div>
+
+                <p class="v2-tour-eyebrow">SINGAPORE TOUR PASS</p>
+                <h1 class="v2-hero-title">BTS THE CITY 'ARIRANG'<span class="v2-hero-title-sub">逮丸郎出發SG</span></h1>
+                <div class="v2-hero-date">2026/12/16–20</div>
+              </div>
+
+              <div class="v2-polaroid-card" title="戳我上傳本命拍立得">
+                <span class="v2-polaroid-tape" aria-hidden="true"></span>
+                <label for="bias-photo-input" class="block cursor-pointer">
+                  <div class="v2-polaroid-photo-slot">
+                    <img id="bias-photo-img" alt="我的本命照" class="hidden h-full w-full object-cover" />
+                    <div id="bias-photo-placeholder" class="flex flex-col items-center justify-center">
+                      <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="margin-bottom:3px;">
+                        <path d="M18 31s-12-7.5-12-16.2C6 10.5 9.3 7.5 13.2 7.5c2.2 0 4.1 1.1 4.8 2.8.7-1.7 2.6-2.8 4.8-2.8 3.9 0 7.2 3 7.2 7.3C30 23.5 18 31 18 31z" fill="#8b6fe8" stroke="#1e1930" stroke-width="2.1"/>
+                      </svg>
+                      <div style="font-size:10.5px;font-weight:900;line-height:1.15;">本命拍立得</div>
+                      <div style="font-size:9px;color:#5d5475;margin-top:2px;">戳我</div>
+                    </div>
+                  </div>
+                </label>
+                <input id="bias-photo-input" type="file" accept="image/*" class="hidden" />
+                <div class="v2-polaroid-caption">SG · 12/16–20</div>
+                <span class="v2-polaroid-signature">Ava studio</span>
+                <button type="button" id="clear-bias-photo-btn" class="hidden absolute bottom-1 right-1 rounded bg-white/95 px-1 text-[9px] font-bold text-arirang-redDark">清除</button>
+              </div>
             </div>
 
-            <p class="v2-tour-eyebrow">SINGAPORE TOUR PASS</p>
-            <h1 class="v2-hero-title">BTS THE CITY 'ARIRANG'逮丸郎出發SG</h1>
-
             <div class="v2-hero-meta-row">
-              <div class="v2-hero-date">2026/12/16-20</div>
               <div class="v2-hero-crew-hotel">
                 <div class="v2-hero-crew">張 · 瀚 · 舒 · 婷</div>
                 <div>
@@ -566,33 +603,6 @@
             <a href="https://sg-bts-checklist.tiiny.site/" target="_blank" rel="noopener noreferrer" class="v2-hero-action-btn">舒茜老師小提醒</a>
             <a href="https://liff.line.me/1655320992-Y8GowEpw/g/aoFtY9JgCKh8ffhcEJKW7L" target="_blank" rel="noopener noreferrer" class="v2-hero-action-btn">💰 LINE分帳 ↗</a>
           </nav>
-        </div>
-
-        <div class="v2-right-col">
-          <div id="sync-status-badge" class="v2-status-pill shrink-0">
-            <span id="sync-dot" class="h-2 w-2 rounded-full bg-emerald-500 sync-pulse"></span>
-            <span id="sync-text">準備同步</span>
-          </div>
-
-          <div class="v2-polaroid-card" title="點擊上傳本命拍立得">
-            <span class="v2-polaroid-tape" aria-hidden="true"></span>
-            <label for="bias-photo-input" class="block cursor-pointer">
-              <div class="v2-polaroid-photo-slot">
-                <img id="bias-photo-img" alt="我的本命照" class="hidden h-full w-full object-cover" />
-                <div id="bias-photo-placeholder" class="flex flex-col items-center justify-center">
-                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="margin-bottom:6px;">
-                    <path d="M18 31s-12-7.5-12-16.2C6 10.5 9.3 7.5 13.2 7.5c2.2 0 4.1 1.1 4.8 2.8.7-1.7 2.6-2.8 4.8-2.8 3.9 0 7.2 3 7.2 7.3C30 23.5 18 31 18 31z" fill="#8b6fe8" stroke="#1e1930" stroke-width="2.1"/>
-                  </svg>
-                  <div style="font-size:15px;font-weight:900;">本命拍立得</div>
-                  <div style="font-size:12px;color:#5d5475;margin-top:2px;">點此上傳</div>
-                </div>
-              </div>
-            </label>
-            <input id="bias-photo-input" type="file" accept="image/*" class="hidden" />
-            <div class="v2-polaroid-caption">SG · 12/16-20</div>
-            <button type="button" id="polaroid-ava-studio-btn" class="v2-polaroid-signature" title="切換至 9:16 AVA STUDIO">AVA STUDIO</button>
-            <button type="button" id="clear-bias-photo-btn" class="hidden absolute bottom-2 right-2.5 rounded bg-white/95 px-1.5 text-[10px] font-bold text-arirang-redDark">清除</button>
-          </div>
         </div>
       </div>
     </div>
@@ -658,7 +668,7 @@
               <h3 class="mt-1 text-sm sm:text-base font-black text-arirang-ink leading-snug">左營高鐵 → 桃園機捷 → 桃機 T2 關鍵轉乘</h3>
             </div>
             <span class="text-xs font-bold text-arirang-purpleDark shrink-0 pt-1">
-              <span class="group-open:hidden">展開 ▾</span>
+              <span class="group-open:hidden">戳我 ▾</span>
               <span class="hidden group-open:inline">收合 ▴</span>
             </span>
           </summary>
@@ -703,7 +713,7 @@
               <summary class="cursor-pointer list-none flex items-center justify-between gap-2 min-h-[36px] text-xs font-black text-arirang-purpleDark">
                 <span id="prep-pending-summary-label">展開待確認事項總表 (待確認 6 / 6 項)</span>
                 <span class="shrink-0">
-                  <span class="group-open:hidden">明細 ▾</span>
+                  <span class="group-open:hidden">戳我 ▾</span>
                   <span class="hidden group-open:inline">收合 ▴</span>
                 </span>
               </summary>
@@ -724,7 +734,7 @@
                     </tr>
                     <tr>
                       <td class="py-2 pr-2 font-bold text-arirang-purpleDark align-top">Day 3 環球</td>
-                      <td class="py-2 pr-2 font-medium text-arirang-ink">USS 快速通關 ＆ 是否留園至 21:00 閉園（10:00–21:00 營運）</td>
+                      <td class="py-2 pr-2 font-medium text-arirang-ink">USS 快速通關 ＆ 晚上是否留園看 21:00 煙火</td>
                       <td class="py-2 text-arirang-purpleDark font-semibold text-right align-top">入園後滾動決定</td>
                     </tr>
                     <tr>
@@ -800,7 +810,7 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="wish-count-badge" class="rounded-full bg-arirang-lavenderSoft px-2.5 py-0.5 text-xs font-bold text-arirang-purpleDark">0 項</span>
             <span class="text-xs font-bold text-arirang-purpleDark">
-              <span class="group-open:hidden">展開 ▾</span>
+              <span class="group-open:hidden">戳我 ▾</span>
               <span class="hidden group-open:inline">收合 ▴</span>
             </span>
           </div>
@@ -864,10 +874,10 @@
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 1</span>
-              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">節奏：輕鬆不趕路</span>
+              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 1 · 12/16（三）</span>
+              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">輕鬆不趕路</span>
             </div>
-            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/16（三）抵達首日｜Jewel 首章 → 機場進市區 → 濱海灣單向夜景</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">抵達首日｜Jewel 首章與濱海灣單向夜景</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
               👗 穿搭：薄外套 / SWIM 外套
             </div>
@@ -877,17 +887,33 @@
           </a>
         </div>
 
-        <ul class="mt-3.5 space-y-2.5 text-xs text-arirang-ink leading-relaxed list-disc pl-4">
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">08:25–13:25</span> <strong>星宇 JX771 抵樟宜 T2</strong>：出關順延約 30 分鐘，走冷氣連通空橋步行 5–10 分鐘至 Jewel（Skytrain 不停靠 Jewel）。</li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">14:30–16:00 · 集章 #1</span> <strong>Jewel 4F 寶可夢中心樓下 BTS 集章</strong>（停留約 1.5 小時）：開 GPS 掃碼並按【領取】，可順逛寶可夢中心。 <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></li>
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">16:00–18:15</span> <strong>機場進市區前往 Travelodge Harbourfront</strong>（4 人帶行李首選 6 人座大車約 25–30 分鐘；其餘選項見下方比較）。 <a href="https://www.google.com/maps/search/?api=1&query=Changi+Airport+Terminal+2+Arrival+Pick-up" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-arirang-lavenderSoft px-2 py-0.5 font-bold text-arirang-purpleDark ml-1">🚕 T2 上車區 ↗</a> <a href="https://www.google.com/maps/search/?api=1&query=Travelodge+Harbourfront+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 飯店</a></li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">18:30–22:00 · 集章 #2</span> <strong>濱海灣單向夜景 → 濱海灣花園 21:35 超級樹特別場</strong>（約 3–3.5 小時）：Raffles Place 出發單向經魚尾獅 → 雙螺旋橋 → 金沙 → 花園（超級樹區約 1～1.5 小時），散場由 Bayfront 搭地鐵回飯店。 <a href="https://www.google.com/maps/search/?api=1&query=Supertree+Grove+Gardens+by+the+Bay+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></li>
-        </ul>
+        <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-lavenderSoft px-2 py-0.5 text-[11px] font-extrabold text-arirang-purpleDark">13:25 抵達</span>
+            <h3 class="text-sm font-black text-arirang-ink">星宇 JX771 抵樟宜 T2</h3>
+            <p class="text-arirang-muted">08:25 起飛；出關順延約 30 分鐘後，走冷氣連通空橋步行 5–10 分鐘至 Jewel（Skytrain 不停靠 Jewel）。</p>
+          </div>
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-redLight px-2 py-0.5 text-[11px] font-extrabold text-arirang-redDark">午後彈性 · 集章 #1</span>
+            <h3 class="text-sm font-black text-arirang-ink">Jewel 4F 寶可夢中心樓下 BTS 集章</h3>
+            <p class="text-arirang-muted">開 GPS 掃碼並按【領取】，順逛寶可夢中心。 <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></p>
+          </div>
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-lavenderSoft px-2 py-0.5 text-[11px] font-extrabold text-arirang-purpleDark">傍晚彈性</span>
+            <h3 class="text-sm font-black text-arirang-ink">進市區入住 Travelodge Harbourfront</h3>
+            <p class="text-arirang-muted">4 人帶行李首選 6 人座大車（約 25–30 分鐘）。 <a href="https://www.google.com/maps/search/?api=1&query=Changi+Airport+Terminal+2+Arrival+Pick-up" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-arirang-lavenderSoft px-2 py-0.5 font-bold text-arirang-purpleDark ml-1">🚕 T2 上車區 ↗</a> <a href="https://www.google.com/maps/search/?api=1&query=Travelodge+Harbourfront+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 飯店</a></p>
+          </div>
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-redLight px-2 py-0.5 text-[11px] font-extrabold text-arirang-redDark">21:35 特別場 · 集章 #2</span>
+            <h3 class="text-sm font-black text-arirang-ink">濱海灣單向夜景 → 濱海灣花園超級樹</h3>
+            <p class="text-arirang-muted">晚間從 Raffles Place 出發單向經魚尾獅 → 雙螺旋橋 → 金沙 → 花園，散場由 Bayfront 搭地鐵回飯店。 <a href="https://www.google.com/maps/search/?api=1&query=Supertree+Grove+Gardens+by+the+Bay+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></p>
+          </div>
+        </div>
 
         <details class="mt-3 rounded-xl bg-arirang-bg p-3 text-xs">
           <summary class="cursor-pointer list-none flex items-center justify-between font-bold text-arirang-purpleDark">
             <span>🚐 12/16 樟宜機場 → Travelodge Harbourfront 交通比較</span>
-            <span class="text-[11px]">展開 ▾</span>
+            <span class="text-[11px]">戳我 ▾</span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 text-arirang-ink/90 list-disc pl-4 leading-relaxed">
             <li><strong>計程車（推薦 4 人分攤）</strong>：跳表約 <strong>SGD 25–45</strong>，另加機場附加費 <strong>SGD 6–8</strong>，直達飯店免搬行李上下月台。</li>
@@ -903,10 +929,10 @@
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="rounded-full bg-arirang-red px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 2 · CONCERT DAY</span>
-              <span class="rounded-full bg-arirang-lavenderSoft px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">上午留白養體力</span>
+              <span class="rounded-full bg-arirang-red px-2.5 py-0.5 text-[11px] font-bold text-white">DAY 2 · 12/17（四）</span>
+              <span class="rounded-full bg-arirang-lavenderSoft px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">CONCERT DAY</span>
             </div>
-            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/17（四）主戰場｜BTS WORLD TOUR 'ARIRANG' 演唱會日</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">主戰場｜BTS WORLD TOUR 'ARIRANG' 演唱會日</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-redLight px-2.5 py-1 text-xs font-semibold text-arirang-redDark">
               👗 穿搭：幼幼園主題穿搭
             </div>
@@ -916,11 +942,23 @@
           </a>
         </div>
 
-        <ul class="mt-3.5 space-y-2.5 text-xs text-arirang-ink leading-relaxed list-disc pl-4">
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">10:30–13:30</span> <strong>自由睡飽與早午餐</strong>：隨身小包嚴格限制 <strong>≤ 35×20×30 cm</strong>，禁帶專業相機、長柄傘、自拍棒與外食飲料。</li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">14:00–17:30 · 集章 #3</span> <strong>MRT 環線直達 Stadium (CC6) → Feel Alive Zone 拍照集章</strong>（約 3–3.5 小時）：河濱步道打卡＋數位集章，晚餐先在 Kallang Wave Mall 吃飽。 <a href="https://www.google.com/maps/search/?api=1&query=National+Stadium+Singapore+Pick-up+Point" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-arirang-lavenderSoft px-2 py-0.5 font-bold text-arirang-purpleDark ml-1">🚕 體育場上車區 ↗</a></li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">17:30 安檢 · 19:00 開唱</span> <strong id="itin-seat-line">席位：張・瀚・舒 PB13 區 9 排</strong>（進場＋演出約 4 小時）：屋頂燈光若 19:30 亮起<strong>需等散場後再看</strong>；宵夜於 Kallang Wave Mall，回程搭<strong>環線從 Stadium (CC6) 直達 HarbourFront (CC29)</strong>。</li>
-        </ul>
+        <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-lavenderSoft px-2 py-0.5 text-[11px] font-extrabold text-arirang-purpleDark">上午至中午彈性</span>
+            <h3 class="text-sm font-black text-arirang-ink">睡飽養體力與早午餐</h3>
+            <p class="text-arirang-muted">隨身小包嚴格限制 <strong>≤ 35×20×30 cm</strong>，禁帶專業相機、長柄傘、自拍棒與外食飲料。</p>
+          </div>
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-redLight px-2 py-0.5 text-[11px] font-extrabold text-arirang-redDark">午後彈性 · 集章 #3</span>
+            <h3 class="text-sm font-black text-arirang-ink">MRT 環線直達 Stadium (CC6) → Feel Alive Zone</h3>
+            <p class="text-arirang-muted">河濱步道拍照＋數位集章，晚餐先在 Kallang Wave Mall 吃飽。 <a href="https://www.google.com/maps/search/?api=1&query=National+Stadium+Singapore+Pick-up+Point" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-arirang-lavenderSoft px-2 py-0.5 font-bold text-arirang-purpleDark ml-1">🚕 體育場上車區 ↗</a></p>
+          </div>
+          <div class="rounded-xl bg-arirang-redLight/45 border border-arirang-red/30 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-red px-2 py-0.5 text-[11px] font-extrabold text-white">17:30 安檢 · 19:00 開唱</span>
+            <h3 id="itin-seat-line" class="text-sm font-black text-arirang-ink">席位：張・瀚・舒 PB13 區 9 排</h3>
+            <p class="text-arirang-muted">屋頂燈光若 19:30 亮起<strong>需等散場後再看</strong>；宵夜於 Kallang Wave Mall，回程搭<strong>環線從 Stadium (CC6) 直達 HarbourFront (CC29)</strong>。</p>
+          </div>
+        </div>
       </article>
 
       <!-- DAY 3 -->
@@ -928,10 +966,10 @@
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 3</span>
-              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">留園看煙火 vs. 玩夠提早走</span>
+              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 3 · 12/18（五）</span>
+              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">10:00–21:00</span>
             </div>
-            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/18（五）海島全日｜新加坡環球影城（含最新小小兵樂園）</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">海島全日｜新加坡環球影城 USS（聯動 12/16–22）</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
               👗 穿搭：阿里郎球衣
             </div>
@@ -943,8 +981,21 @@
 
         <div id="itin-poll-status-day3" class="mt-3"></div>
 
+        <div class="mt-3.5 rounded-xl bg-arirang-lavender/65 border border-arirang-lavenderBorder/80 p-3.5 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <h3 class="text-sm font-black text-arirang-purpleDark">🎢 必玩路線／動線建議</h3>
+            <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">搭配 12/16–22 BTS THE CITY ARIRANG</span>
+          </div>
+          <ul class="space-y-1.5 text-arirang-ink/95 list-disc pl-4 leading-relaxed">
+            <li><span class="rounded bg-white px-1.5 py-0.5 font-extrabold text-arirang-purpleDark">10:00 開園先衝</span> <strong>Minion Land 小小兵樂園</strong>（小小兵鬧翻天 3D、Buggie Boogie 旋轉木馬）。</li>
+            <li><strong>經典 3 強接續</strong>：變形金剛 3D → 木乃伊復仇記 → 太空堡壘雙軌雲霄飛車（善用 <strong>Single Rider</strong> 省快通）；輕鬆補鞋貓劍客、芝麻街義大利麵太空戰。</li>
+            <li><strong>失落的世界替代玩法</strong>：跳過維修關閉項目，改搭<strong>高空滑翔翼</strong>與<strong>旋轉恐龍</strong>；建議 11:30 提早進室內吃午餐吹冷氣補水。</li>
+            <li><span class="rounded bg-white px-1.5 py-0.5 font-extrabold text-arirang-redDark">出園順路 · 集章 #4/#7</span> <strong>名勝世界會議中心 Fan Village / 免預約 POP-UP / 海灘集章</strong>（視手機電量與體力；Fan Village 至 22:00），單軌排長隊走<strong>跨海步道 10–15 分鐘回 VivoCity</strong>。 <a href="https://www.google.com/maps/search/?api=1&query=VivoCity+Pick-up+Point" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">VivoCity 上車區 ↗</a></li>
+          </ul>
+        </div>
+
         <div class="mt-3 rounded-xl bg-arirang-bg p-3 space-y-2">
-          <div class="text-xs font-bold text-arirang-ink">🎢 16:00 園內滾動切換離園節奏：</div>
+          <div class="text-xs font-bold text-arirang-ink">午後彈性切換離園節奏（營業至 21:00）：</div>
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" data-d3mode="early" class="d3-mode-btn rounded-xl px-2 py-2 text-xs font-bold transition soft-lav-active leading-tight">🌿 玩夠提早離園</button>
             <button type="button" data-d3mode="fireworks" class="d3-mode-btn rounded-xl px-2 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">🎆 留園看 21:00 煙火</button>
@@ -952,23 +1003,18 @@
           <div id="day3-mode-box"></div>
         </div>
 
-        <ul class="mt-3.5 space-y-2.5 text-xs text-arirang-ink leading-relaxed list-disc pl-4">
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">09:30 出發 · 10:00–21:00 營運</span> <strong>新加坡環球影城</strong>（12/16–22 搭配 BTS THE CITY ARIRANG 聯動活動；住宿 Travelodge Harbourfront）：VivoCity 3F 搭聖淘沙捷運 5 分鐘直達。 <a href="https://www.google.com/maps/search/?api=1&query=VivoCity+Pick-up+Point" target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-arirang-lavenderSoft px-2 py-0.5 font-bold text-arirang-purpleDark ml-1">🚕 VivoCity 上車區 ↗</a></li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">設施關閉＆營運提醒</span> <strong>侏羅紀河流探險（Jurassic Park Rapids Adventure）2026/12/1–2027/06/30 維修關閉</strong>（部分平台標示至 7/31，12/18 無法搭乘；失落的世界仍可搭高空滑翔翼與旋轉恐龍）；<strong>未來水世界（WaterWorld）及其他演出／設施狀態</strong>請以入園當日官方 App 公告為準（先前紀錄曾有停演或調整情形）。</li>
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">天候＆再入園提醒</span> 12 月午後易有短暫陣雨／雷雨，戶外設施可能短暫暫停；標準門票通常不提供當日再入園。</li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">出園順路加碼 · 集章 #4/#7</span> <strong>名勝世界會議中心免預約 POP-UP / Fan Village / 海灘集章</strong>（視手機電量與體力選去；Fan Village 至 22:00；Weverse Go 掃碼務必按【領取】）；單軌排長隊可直接走<strong>跨海步道 10–15 分鐘回 VivoCity</strong>。 <a href="https://www.google.com/maps/search/?api=1&query=Resorts+World+Convention+Centre+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></li>
-        </ul>
-
-        <details class="mt-3 rounded-xl bg-arirang-lavender/70 p-3 text-xs">
-          <summary class="cursor-pointer font-bold text-arirang-purpleDark list-none flex items-center justify-between gap-2">
-            <span>🎢 必玩路線＆離線速查小抄</span>
-            <span class="text-[11px] shrink-0">展開 ▾</span>
+        <details class="mt-3 rounded-xl bg-arirang-redLight/65 border border-arirang-red/35 p-3 text-xs group">
+          <summary class="cursor-pointer font-bold text-arirang-redDark list-none flex items-center justify-between gap-2">
+            <span>⚠️ 設施關閉與 2026 入園注意事項</span>
+            <span class="text-[11px] shrink-0">
+              <span class="group-open:hidden">戳我 ▾</span>
+              <span class="hidden group-open:inline">收合 ▴</span>
+            </span>
           </summary>
-          <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1 text-arirang-ink/90 list-disc pl-4 leading-relaxed">
-            <li><strong>開園先衝</strong>：Minion Land 小小兵樂園（小小兵鬧翻天 3D、Buggie Boogie 旋轉木馬）。</li>
-            <li><strong>經典 3 強</strong>：變形金剛 3D、木乃伊復仇記、太空堡壘雙軌雲霄飛車；輕鬆選鞋貓劍客、芝麻街義大利麵太空戰。</li>
-            <li><strong>省快通與裝水</strong>：善用 <strong>Single Rider</strong>；攜帶空水瓶於園內飲水機免費裝水補水，並備妥輕便雨具應對午後陣雨。</li>
-            <li><strong>用餐與補水提醒</strong>：建議避開 12:00–13:30 尖峰用餐（可提早 11:30 吃午餐並進室內吹冷氣補水回血）。</li>
+          <ul class="mt-2 pt-2 border-t border-arirang-red/25 space-y-1.5 text-arirang-ink/90 list-disc pl-4 leading-relaxed">
+            <li><strong>侏羅紀河流探險（Jurassic Park Rapids Adventure）</strong>自 2026/12/1 至 2027/06/30（部分平台標示至 7/31）維修關閉，12/18 無法搭乘；失落的世界區域仍可搭高空滑翔翼與旋轉恐龍。</li>
+            <li><strong>未來水世界（WaterWorld）</strong>自 2026 年 5 月訓練突發事件後停運至年底，12 月仍處於停演或調整中（多話驢耍寶秀等項目亦可能停演），入園前與當日以 USS 官方 App 公告為準。</li>
+            <li>12 月午後易有短暫陣雨／雷雨，戶外設施可能短暫暫停；標準單日門票通常不提供當日再入園。</li>
           </ul>
         </details>
       </article>
@@ -978,10 +1024,10 @@
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 4</span>
+              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 4 · 12/19（六）</span>
               <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">滾動式調整日</span>
             </div>
-            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/19（六）白天彈性三選一 ⇄ 市政區雙館 ⇄ 傍晚分流</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">白天三選一 ⇄ 市政區雙館 ⇄ 傍晚分流</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
               👗 穿搭：建議排入「吊嘎」＋薄罩衫/防曬
             </div>
@@ -994,7 +1040,7 @@
         <div id="itin-poll-status-day4" class="mt-3"></div>
 
         <div class="mt-3.5 rounded-xl bg-arirang-lavender/60 p-3.5 space-y-2.5">
-          <span class="text-xs font-bold text-arirang-purpleDark">分段 01｜10:00–16:00 白天三選一</span>
+          <span class="inline-block rounded bg-white px-2 py-0.5 text-[11px] font-extrabold text-arirang-purpleDark">白天彈性分段｜三選一</span>
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" data-d4day="relaxed" class="d4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition soft-lav-active leading-tight">😴 選項 A<br><span class="text-[10px] font-normal">睡飽省力版</span></button>
             <button type="button" data-d4day="bird" class="d4-day-btn rounded-xl px-1.5 py-2 text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border leading-tight">🦜 選項 B<br><span class="text-[10px] font-normal">鳥園＋張先走</span></button>
@@ -1006,8 +1052,8 @@
         <div class="mt-3 rounded-xl bg-arirang-bg p-3.5 space-y-1.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="text-xs font-bold text-arirang-purpleDark">分段 02｜16:00–19:30 固定核心：市政區雙館 · 集章 #6</span>
-              <div class="mt-0.5 font-bold text-sm text-arirang-ink">國家美術館 POP-UP ⇄ 新加坡國家博物館 Dance Mirror</div>
+              <span class="inline-block rounded bg-arirang-redLight px-2 py-0.5 text-[11px] font-extrabold text-arirang-redDark">16:30 / 20:00 預約節點 · 集章 #6</span>
+              <h3 class="mt-1 text-sm font-black text-arirang-ink">國家美術館 POP-UP ⇄ 新加坡國家博物館 Dance Mirror</h3>
             </div>
             <a href="https://www.google.com/maps/search/?api=1&query=National+Museum+of+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-white border border-arirang-border px-2.5 py-1 text-[11px] font-bold text-arirang-ink hover:border-arirang-lavenderBorder">📍 博物館</a>
           </div>
@@ -1016,7 +1062,7 @@
 
         <div class="mt-3 rounded-xl bg-arirang-bg p-3.5">
           <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-            <span class="text-xs font-bold text-arirang-ink">分段 03｜傍晚至晚間三組動線（19:30 後）</span>
+            <span class="text-xs font-bold text-arirang-ink">傍晚至晚間三組動線（含 20:30 無人機秀）</span>
             <a href="https://bts-popup-booking.venue.zone/en/27/singapore-2026/booking/date" target="_blank" rel="noopener noreferrer" class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">刷 POP-UP 釋出 ↗</a>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
@@ -1033,10 +1079,10 @@
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 5</span>
+              <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 5 · 12/20（日）</span>
               <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">先託運再輕鬆逛</span>
             </div>
-            <h2 class="mt-1.5 text-base sm:text-lg font-black text-arirang-ink leading-snug">12/20（日）退房返程｜先託運再兩手空空逛 Jewel 回家</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">退房返程｜先託運再兩手空空逛 Jewel 回家</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
               👗 穿搭：寬鬆舒適衣物＋機上備 SWIM 外套
             </div>
@@ -1046,12 +1092,23 @@
           </a>
         </div>
 
-        <ul class="mt-3.5 space-y-2.5 text-xs text-arirang-ink leading-relaxed list-disc pl-4">
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">11:00–11:30 退房</span> <strong>6 人座大車前往樟宜 T2</strong>（車程約 25–30 分鐘）。</li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">12:00–12:30 先託運</span> <strong>eTRS 退稅登記 → 星宇 T2 第 12 排櫃檯</strong>：滿 S$100 託運退稅先登記再報到領登機證。</li>
-          <li><span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 font-bold text-arirang-purpleDark">12:30–13:30</span> <strong>兩手空空逛 Jewel</strong>（約 1 小時）：吃午餐、補買伴手禮與補掃集章。 <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></li>
-          <li><span class="rounded bg-arirang-redLight px-1.5 py-0.5 font-bold text-arirang-redDark">13:30 過關 · 14:45 起飛</span> <strong>星宇 JX772 返台</strong>（19:25 抵桃園）：14:00 前到登機門安檢並先倒空水瓶。</li>
-        </ul>
+        <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-lavenderSoft px-2 py-0.5 text-[11px] font-extrabold text-arirang-purpleDark">11:00 退房</span>
+            <h3 class="text-sm font-black text-arirang-ink">6 人座大車前往樟宜 T2</h3>
+            <p class="text-arirang-muted">車程約 25–30 分鐘，直達第二航廈。</p>
+          </div>
+          <div class="rounded-xl bg-arirang-bg/85 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-redLight px-2 py-0.5 text-[11px] font-extrabold text-arirang-redDark">中午先託運</span>
+            <h3 class="text-sm font-black text-arirang-ink">eTRS 退稅登記 → 星宇 T2 第 12 排櫃檯</h3>
+            <p class="text-arirang-muted">滿 S$100 託運退稅先登記再報到領登機證，隨後兩手空空逛 Jewel 吃午餐與補掃集章。 <a href="https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener noreferrer" class="font-bold text-arirang-purpleDark underline ml-1">📍 導航</a></p>
+          </div>
+          <div class="rounded-xl bg-arirang-redLight/45 border border-arirang-red/30 p-3 space-y-1">
+            <span class="inline-block rounded bg-arirang-red px-2 py-0.5 text-[11px] font-extrabold text-white">13:30 過關 · 14:45 起飛</span>
+            <h3 class="text-sm font-black text-arirang-ink">星宇 JX772 返台（19:25 抵桃園）</h3>
+            <p class="text-arirang-muted">14:00 前抵達登機門安檢並先倒空水瓶。</p>
+          </div>
+        </div>
       </article>
     </section>
 
@@ -1075,7 +1132,7 @@
           <div class="flex flex-col items-end gap-1 shrink-0">
             <span id="concert-pack-progress" class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-1 text-xs font-bold text-arirang-purpleDark">0 / 7</span>
             <span class="text-[11px] font-bold text-arirang-purpleDark">
-              <span class="group-open:hidden">展開 ▾</span>
+              <span class="group-open:hidden">戳我 ▾</span>
               <span class="hidden group-open:inline">收合 ▴</span>
             </span>
           </div>
@@ -1212,7 +1269,7 @@
       <div id="info-laws" class="scroll-mt-[76px] rounded-2xl border-2 border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-base font-black text-arirang-ink">⚠️ 新加坡避雷 5 大重點</h2>
-          <button type="button" id="toggle-laws-btn" class="rounded-xl bg-arirang-redLight px-3 py-1.5 text-xs font-bold text-arirang-redDark hover:opacity-90 transition shrink-0">展開說明</button>
+          <button type="button" id="toggle-laws-btn" class="rounded-xl bg-arirang-redLight px-3 py-1.5 text-xs font-bold text-arirang-redDark hover:opacity-90 transition shrink-0">戳我</button>
         </div>
         <ol class="space-y-1 text-xs font-semibold text-arirang-ink list-decimal pl-4">
           <li>MRT 地鐵與公車禁飲食（連白開水都不行）</li>
@@ -1234,7 +1291,7 @@
         <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
           <h2 class="text-base font-black text-arirang-ink">🏨 入住飯店 ＆ 駐新加坡台北代表處急難救助</h2>
           <span class="text-xs font-bold text-arirang-purpleDark shrink-0">
-            <span class="group-open:hidden">展開 ▾</span>
+            <span class="group-open:hidden">戳我 ▾</span>
             <span class="hidden group-open:inline">收合 ▴</span>
           </span>
         </summary>
@@ -1293,7 +1350,7 @@
         <details open class="rounded-xl bg-arirang-bg p-3 text-xs space-y-2 group">
           <summary class="cursor-pointer list-none flex items-center justify-between font-black text-arirang-purpleDark">
             <span>🏝️ 聖淘沙 / VivoCity / RWS（7 項）</span>
-            <span class="text-[11px]"><span class="group-open:hidden">展開 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
+            <span class="text-[11px]"><span class="group-open:hidden">戳我 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 list-disc pl-4 text-arirang-ink leading-relaxed">
             <li><strong>BTS THE CITY ARIRANG Sentosa Express</strong>｜VivoCity ↔ Beach｜12/16–20 07:00–00:00｜一般車資，順路遇主題車廂即可，不必特地等。</li>
@@ -1309,7 +1366,7 @@
         <details class="rounded-xl bg-arirang-bg p-3 text-xs space-y-2 group">
           <summary class="cursor-pointer list-none flex items-center justify-between font-black text-arirang-purpleDark">
             <span>🏛️ 市政區 / 克拉碼頭 / 烏節路 / 加冷 / 紐巴魯 / 交通卡車（6 項）</span>
-            <span class="text-[11px]"><span class="group-open:hidden">展開 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
+            <span class="text-[11px]"><span class="group-open:hidden">戳我 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 list-disc pl-4 text-arirang-ink leading-relaxed">
             <li><strong>國家美術館 Pop After Pop 藝術路線</strong>｜國家美術館｜12/16–20 10:00–19:00｜含集章點與拍貼機，留意 19:00 閉館與預約/排隊狀況。</li>
@@ -1324,7 +1381,7 @@
         <details class="rounded-xl bg-arirang-bg p-3 text-xs space-y-2 group">
           <summary class="cursor-pointer list-none flex items-center justify-between font-black text-arirang-purpleDark">
             <span>🌃 濱海灣 / 星耀樟宜 / 萬態 / 日常連鎖與餐廳（4 項）</span>
-            <span class="text-[11px]"><span class="group-open:hidden">展開 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
+            <span class="text-[11px]"><span class="group-open:hidden">戳我 ▾</span><span class="hidden group-open:inline">收合 ▴</span></span>
           </summary>
           <ul class="mt-2 pt-2 border-t border-arirang-border space-y-1.5 list-disc pl-4 text-arirang-ink leading-relaxed">
             <li><strong>濱海灣花園擎天樹燈光音樂秀</strong>｜濱海灣花園｜12/16–20 21:35–21:50｜挑順路晚上看 15 分鐘即可，留意夜間散場交通。</li>
@@ -1342,32 +1399,39 @@
     <!-- TAB 5: 📍 集章地圖（數位集章一次展開全部站點）             -->
     <!-- ========================================================= -->
     <section id="tab-stamps" class="tab-panel hidden space-y-3.5">
-      <div class="rounded-2xl border-2 border-arirang-border bg-white p-4 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-black text-arirang-ink">BTS THE CITY 集章＆戰利品重點</h2>
-          <span id="stamp-progress-badge" class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-1 text-xs font-bold text-arirang-purpleDark">數位已集 0 / 7</span>
-        </div>
+      <div class="rounded-2xl border-2 border-arirang-border bg-white p-4 shadow-sm space-y-2.5">
+        <h2 class="text-base font-black text-arirang-ink">🏆 數位與實體集章重點</h2>
         <ul class="space-y-1 text-xs text-arirang-ink list-disc pl-4 leading-relaxed">
-          <li><strong>現在有 Weverse Go 可以開啟使用</strong>：開 GPS 掃碼後務必按【領取】；集滿 <strong>5 個</strong>可換 <code>SINGAPORE Special Badge</code>（共 7 點、容錯 2 點）。</li>
-          <li><strong>實體章＆聯名</strong>：New Bahru DIY 印章、CHAGEE 實體集章卡。</li>
-          <li><strong>日期提醒</strong>：樟宜 Cloud9 Piazza 主展區為 12/22–12/24，我們 12/20 返台請專攻 <strong>Jewel 4F 寶可夢中心樓下與雨漩渦</strong>。</li>
+          <li><strong>Weverse Go 數位集章</strong>：開 GPS 掃碼後務必按【領取】；集滿 <strong>5 個</strong>可換 <code>SINGAPORE Special Badge</code>（共 7 點、容錯 2 點）。</li>
+          <li><strong>檔期提醒</strong>：樟宜 Cloud9 Piazza 主展區為 12/22–12/24，12/20 返台請專攻 <strong>Jewel 4F 寶可夢中心樓下與雨漩渦</strong>。</li>
         </ul>
-        <div class="flex flex-wrap gap-2">
-          <a href="https://www.visitsingapore.com/travel-tips/travelling-to-singapore/seasonal-highlights/bts-the-city-arirang-singapore/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">🌐 VisitSingapore 官方總覽 ↗</a>
-          <a href="https://www.google.com/maps/d/u/0/edit?mid=1DIE7_NL1-yKqdpi46dNu9A6RboYi6x8&usp=sharing" target="_blank" rel="noopener noreferrer" class="rounded-xl soft-lav-active px-3 py-2 text-xs font-bold hover:opacity-90 transition">📲 開啟 Google Maps App ↗</a>
+        <div class="flex flex-wrap gap-2 pt-0.5">
+          <a href="https://www.visitsingapore.com/travel-tips/travelling-to-singapore/seasonal-highlights/bts-the-city-arirang-singapore/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">🌐 官方總覽 ↗</a>
+          <a href="https://www.google.com/maps/d/u/0/edit?mid=1DIE7_NL1-yKqdpi46dNu9A6RboYi6x8&usp=sharing" target="_blank" rel="noopener noreferrer" class="rounded-xl soft-lav-active px-3 py-1.5 text-xs font-bold hover:opacity-90 transition">📲 地圖清單 ↗</a>
         </div>
       </div>
 
-      <!-- Compact Single-Row Pill Category Switcher (dynamic counts synced to ALL_SPOTS) -->
+      <div class="rounded-2xl border-2 border-arirang-border bg-white p-4 shadow-sm space-y-2">
+        <h2 class="text-base font-black text-arirang-ink">🎁 戰利品與實體周邊重點</h2>
+        <ul class="space-y-1 text-xs text-arirang-ink list-disc pl-4 leading-relaxed">
+          <li><strong>實體印章與聯名卡</strong>：New Bahru 現場 DIY 印章、Orchard Gateway CHAGEE 實體集章卡。</li>
+          <li><strong>限量套餐贈品</strong>：Starbucks、Toast Box、KFC 紫餐與 Raffles Hotel 特調皆為限量供應，路過先確認庫存。</li>
+        </ul>
+      </div>
+
+      <!-- Compact Single-Row Category Buttons with Per-Category Completion Badges -->
       <div class="grid grid-cols-3 gap-1.5">
-        <button type="button" id="spot-cat-stamp" data-spot-cat="stamp" aria-pressed="true" class="spot-cat-btn h-[46px] inline-flex items-center justify-center gap-1 rounded-full soft-lav-active px-2 text-xs font-black transition whitespace-nowrap">
-          <span>🏆 數位集章 (7)</span>
+        <button type="button" id="spot-cat-stamp" data-spot-cat="stamp" aria-pressed="true" class="spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full soft-lav-active px-2 text-xs font-black transition whitespace-nowrap">
+          <span>集章</span>
+          <span id="badge-count-stamp" class="rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-extrabold text-arirang-purpleDark">0/7</span>
         </button>
-        <button type="button" id="spot-cat-photo" data-spot-cat="photo" aria-pressed="false" class="spot-cat-btn h-[46px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap">
-          <span>📸 拍照燈光 (5)</span>
+        <button type="button" id="spot-cat-photo" data-spot-cat="photo" aria-pressed="false" class="spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap">
+          <span>拍照</span>
+          <span id="badge-count-photo" class="rounded-full bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-extrabold text-arirang-purpleDark">0/5</span>
         </button>
-        <button type="button" id="spot-cat-rewards" data-spot-cat="rewards" aria-pressed="false" class="spot-cat-btn h-[46px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap">
-          <span>🎁 實體周邊 (6)</span>
+        <button type="button" id="spot-cat-rewards" data-spot-cat="rewards" aria-pressed="false" class="spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap">
+          <span>周邊</span>
+          <span id="badge-count-rewards" class="rounded-full bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-extrabold text-arirang-purpleDark">0/6</span>
         </button>
       </div>
 
@@ -1483,7 +1547,7 @@
   </main>
 
   <footer class="relative z-10 mx-auto max-w-2xl px-4 pt-8 pb-4 text-center">
-    <p class="text-[11px] font-semibold tracking-[0.14em] text-arirang-muted/85">Made by AVA &nbsp;·&nbsp; 2026 SG</p>
+    <p class="text-[11px] font-semibold tracking-[0.14em] text-arirang-muted/85">Made by Ava &nbsp;·&nbsp; 2026 SG</p>
   </footer>
 
   <!-- Corner Floating Controls -->
@@ -1509,7 +1573,7 @@
         type="button"
         id="pixel-swimmer-btn"
         aria-label="游泳小人：切換防彈旅途小提示"
-        title="點我切換防彈／旅途小提示"
+        title="戳我"
         class="flex items-center gap-1.5 rounded-full border-2 border-arirang-lavenderBorder bg-white/95 px-2.5 py-2 shadow-lg backdrop-blur-sm hover:bg-arirang-lavenderSoft transition"
       >
         <svg width="28" height="18" viewBox="0 0 16 10" class="pixelated shrink-0" aria-hidden="true">
@@ -1841,15 +1905,15 @@
       early: {
         title: '🌿 選擇 A：玩夠提早離園（省力、隔天不鐵腿）',
         points: [
-          '當日營運時段為 10:00–21:00（住宿 Travelodge Harbourfront）；約 16:30–17:30 玩完主要設施與拍照後離園，避開 21:00 閉園散場人潮。',
-          '出園順逛名勝世界（12/16–22 搭配 BTS THE CITY ARIRANG 聯動活動）會議中心 Fan Village / 免預約 POP-UP（約 45 分鐘），回 VivoCity 吃飯早休息。'
+          '約 16:30–17:30 玩完主要設施與拍照後離園，避開 21:00 散場人潮。',
+          '出園順逛名勝世界會議中心 Fan Village / 免預約 POP-UP（約 45 分鐘），回 VivoCity 吃飯早休息。'
         ]
       },
       fireworks: {
-        title: '🎆 選擇 B：留園至晚間收尾（21:00 閉園前彈性安排）',
+        title: '🎆 選擇 B：留園看 19:30 投影秀 ＋ 21:00 BTS 煙火',
         points: [
-          'USS 標準一日票通常不提供當日再入園（出園即無法再入園），且 12 月午後易有短暫陣雨／雷雨，戶外設施可能短暫暫停、票券不因天候退費，若想留到 21:00 閉園前請全程留園。',
-          '14:00–16:00 安排室內設施或冷氣休息回血；晚間依官方 App 當日公告與 12/16–22 聖淘沙 ARIRANG 活動動線彈性收尾，散場可走跨海步道回飯店。'
+          '午後先在室內餐廳與冷氣區回血，保留體力一路玩到晚間。',
+          '19:30 觀賞投影秀、21:00 看煙火，散場單軌排長隊可直接走跨海步道回飯店。'
         ]
       }
     };
@@ -2713,7 +2777,7 @@
             <details class="rounded-xl border border-dashed border-arirang-lavenderBorder bg-arirang-lavender/45 p-2.5 group/sub">
               <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-bold text-arirang-purpleDark">
                 <span class="min-w-0 truncate">📌 ${mergedTopics}</span>
-                <span class="shrink-0 text-[11px]">${mergedDone}/${mergedPolls.length} · <span class="group-open/sub:hidden">展開 ▾</span><span class="hidden group-open/sub:inline">收合 ▴</span></span>
+                <span class="shrink-0 text-[11px]">${mergedDone}/${mergedPolls.length} · <span class="group-open/sub:hidden">戳我 ▾</span><span class="hidden group-open/sub:inline">收合 ▴</span></span>
               </summary>
               <div class="mt-2.5 space-y-2.5">${mergedPolls.map(renderSinglePollCard).join('')}</div>
             </details>
@@ -2730,7 +2794,7 @@
               <div class="flex flex-col items-end gap-1 shrink-0">
                 <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2 py-0.5 text-[10px] font-bold text-arirang-purpleDark">已完成 ${doneCount} / ${sortedPolls.length}</span>
                 <span class="text-[11px] font-bold text-arirang-purpleDark">
-                  <span class="group-open:hidden">投票 ▾</span>
+                  <span class="group-open:hidden">戳我 ▾</span>
                   <span class="hidden group-open:inline">收合 ▴</span>
                 </span>
               </div>
@@ -3133,12 +3197,13 @@
     const spotCatBtns = document.querySelectorAll('.spot-cat-btn');
     const spotsGridSelector = document.getElementById('spots-grid-selector');
     const spotsDetailPanel = document.getElementById('spots-detail-panel');
-    const stampBadge = document.getElementById('stamp-progress-badge');
-
     function renderSpotCardHtml(spot) {
       const isStamp = spot.cat === 'stamp';
-      const checked = isStamp && !!state.stampChecks[spot.id];
+      const checked = !!state.stampChecks[spot.id];
       const tagColor = isStamp ? 'bg-arirang-lavenderSoft text-arirang-purpleDark border border-arirang-lavenderBorder' : (spot.cat === 'rewards' ? 'bg-arirang-bg text-arirang-ink border border-arirang-border' : 'bg-arirang-redLight text-arirang-redDark');
+      const checkLabel = isStamp
+        ? (checked ? '已標記集章完成（取消勾選可重設）' : '標記此數位章已領取')
+        : (checked ? '已標記完成（取消勾選可重設）' : '標記已完成／已入手');
       return `
         <div class="rounded-2xl border-2 border-arirang-border bg-white p-3.5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3151,14 +3216,23 @@
           </div>
           <h3 class="mt-2 text-sm font-black ${checked ? 'line-through text-arirang-muted' : 'text-arirang-ink'}">${spot.name}</h3>
           <p class="mt-1 text-xs text-arirang-muted leading-relaxed">${spot.desc}</p>
-          ${isStamp ? `
-            <label class="mt-2.5 flex items-center gap-2.5 rounded-xl bg-arirang-bg p-2.5 cursor-pointer">
-              <input type="checkbox" data-stamp-chk="${spot.id}" ${checked ? 'checked' : ''} class="stamp-chk h-4 w-4 rounded accent-arirang-purple shrink-0" />
-              <span class="text-xs font-bold text-arirang-ink">${checked ? '已標記集章完成（取消勾選可重設）' : '標記此數位章已領取'}</span>
-            </label>
-          ` : ''}
+          <label class="mt-2.5 flex items-center gap-2.5 rounded-xl bg-arirang-bg p-2.5 cursor-pointer">
+            <input type="checkbox" data-stamp-chk="${spot.id}" ${checked ? 'checked' : ''} class="stamp-chk h-4 w-4 rounded accent-arirang-purple shrink-0" />
+            <span class="text-xs font-bold text-arirang-ink">${checkLabel}</span>
+          </label>
         </div>
       `;
+    }
+
+    function bindSpotCheckboxes() {
+      spotsDetailPanel.querySelectorAll('.stamp-chk').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          state.stampChecks[e.target.dataset.stampChk] = e.target.checked;
+          saveSharedCache();
+          renderSpots();
+          if (e.target.checked) showToast(activeSpotCat === 'stamp' ? '已記錄（記得按【領取】）' : '已標記完成');
+        });
+      });
     }
 
     function renderSpots() {
@@ -3166,18 +3240,22 @@
       const photoItems = ALL_SPOTS.filter(s => s.cat === 'photo');
       const rewardItems = ALL_SPOTS.filter(s => s.cat === 'rewards');
       const stamped = stampItems.filter(s => state.stampChecks[s.id]).length;
-      stampBadge.textContent = `數位已集 ${stamped} / ${stampItems.length}`;
+      const photoDone = photoItems.filter(s => state.stampChecks[s.id]).length;
+      const rewardDone = rewardItems.filter(s => state.stampChecks[s.id]).length;
 
-      document.getElementById('spot-cat-stamp').textContent = `🏆 數位集章 (${stampItems.length})`;
-      document.getElementById('spot-cat-photo').textContent = `📸 拍照燈光 (${photoItems.length})`;
-      document.getElementById('spot-cat-rewards').textContent = `🎁 實體周邊 (${rewardItems.length})`;
+      const stampCntEl = document.getElementById('badge-count-stamp');
+      const photoCntEl = document.getElementById('badge-count-photo');
+      const rewardCntEl = document.getElementById('badge-count-rewards');
+      if (stampCntEl) stampCntEl.textContent = `${stamped}/${stampItems.length}`;
+      if (photoCntEl) photoCntEl.textContent = `${photoDone}/${photoItems.length}`;
+      if (rewardCntEl) rewardCntEl.textContent = `${rewardDone}/${rewardItems.length}`;
 
       spotCatBtns.forEach(btn => {
         const active = btn.dataset.spotCat === activeSpotCat;
         btn.setAttribute('aria-pressed', String(active));
         btn.className = active
-          ? 'spot-cat-btn h-[46px] inline-flex items-center justify-center gap-1 rounded-full soft-lav-active px-2 text-xs font-black transition whitespace-nowrap'
-          : 'spot-cat-btn h-[46px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap';
+          ? 'spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full soft-lav-active px-2 text-xs font-black transition whitespace-nowrap'
+          : 'spot-cat-btn h-[44px] inline-flex items-center justify-center gap-1 rounded-full border border-arirang-border bg-white px-2 text-xs font-bold text-arirang-ink transition hover:border-arirang-lavenderBorder whitespace-nowrap';
       });
 
       const filtered = ALL_SPOTS.filter(s => s.cat === activeSpotCat);
@@ -3185,14 +3263,7 @@
       if (activeSpotCat === 'stamp') {
         spotsGridSelector.innerHTML = '';
         spotsDetailPanel.innerHTML = filtered.map(renderSpotCardHtml).join('');
-        spotsDetailPanel.querySelectorAll('.stamp-chk').forEach(chk => {
-          chk.addEventListener('change', (e) => {
-            state.stampChecks[e.target.dataset.stampChk] = e.target.checked;
-            saveSharedCache();
-            renderSpots();
-            if (e.target.checked) showToast('已記錄（記得按【領取】）');
-          });
-        });
+        bindSpotCheckboxes();
         return;
       }
 
@@ -3211,6 +3282,7 @@
 
       const current = filtered.find(s => s.id === activeSpotId) || filtered[0];
       spotsDetailPanel.innerHTML = renderSpotCardHtml(current);
+      bindSpotCheckboxes();
     }
 
     spotCatBtns.forEach(btn => {
@@ -3261,7 +3333,7 @@
     toggleLawsBtn.addEventListener('click', () => {
       const isHidden = lawsDetailBox.classList.contains('hidden');
       lawsDetailBox.classList.toggle('hidden');
-      toggleLawsBtn.textContent = isHidden ? '收合說明' : '展開說明';
+      toggleLawsBtn.textContent = isHidden ? '收合說明' : '戳我';
     });
 
     // =========================================================
@@ -3503,32 +3575,27 @@
       drawArirangThreeCirclesCanvas(ctx, cx, y, scale, color, cutout);
     }
 
-    // Rotating spell watermark + balancing Arirang three circles on the opposite side when long
+    // Spell watermark: short stays top-right; long (> width aligned to the '2' of 2026) moves to bottom-right above the border line; no circles opposite the spell
     function drawAvaWatermark(ctx, W, color) {
       ctx.save();
       ctx.fillStyle = color;
       ctx.textBaseline = 'alphabetic';
       const spellText = AVA_SPELL_WATERMARKS[activeSpellIdx] || AVA_SPELL_WATERMARKS[0];
       const isLongSpell = Array.from(spellText).length >= 16;
-      const spellMaxW = isLongSpell ? 700 : 560;
-      drawSafeSingleLine(ctx, spellText, W - 76, 66, spellMaxW, {
-        align: 'right',
-        fontWeight: '700',
-        fontSize: 19,
-        minFontSize: 13
-      });
-
       if (isLongSpell) {
-        let emblemFill = 'rgba(255, 224, 228, 0.44)';
-        let emblemCutout = '#4A1822';
-        if (storyTheme === 'polaroid') {
-          emblemFill = 'rgba(116, 68, 146, 0.34)';
-          emblemCutout = '#EFE1F7';
-        } else if (storyTheme === 'swim_team') {
-          emblemFill = 'rgba(255, 255, 255, 0.48)';
-          emblemCutout = '#0369A1';
-        }
-        drawArirangThreeCirclesCanvas(ctx, 134, 60, 0.72, emblemFill, emblemCutout);
+        drawSafeSingleLine(ctx, spellText, W - 76, 1742, 760, {
+          align: 'right',
+          fontWeight: '700',
+          fontSize: 18,
+          minFontSize: 13
+        });
+      } else {
+        drawSafeSingleLine(ctx, spellText, W - 76, 66, 520, {
+          align: 'right',
+          fontWeight: '700',
+          fontSize: 19,
+          minFontSize: 13
+        });
       }
       ctx.restore();
     }
