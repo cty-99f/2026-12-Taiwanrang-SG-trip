@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ATLAS · Stamp Rally & Pocket Guide (2026.12.16–12.20 SG)</title>
+  <style>
+    :root {
+      --bg: #faf7fc;
+      --card: #ffffff;
+      --lavender: #c4b5fd;
+      --lavender-soft: #efeaff;
+      --lavender-deep: #6d599e;
+      --morandi-red: #b5535c;
+      --crimson: #8f2d3b;
+      --crimson-soft: #f9eaec;
+      --ink: #2f2633;
+      --muted: #66596d;
+      --border: #e5dceb;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 14px 14px 40px;
+      background: linear-gradient(170deg, #fbf8fd 0%, #f3ecfa 52%, #f9eff0 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 4px 2px 2px;
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--lavender-soft);
+      border: 1px solid #d9cdf7;
+      color: var(--lavender-deep);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .tip-close {
+      background: transparent;
+      border: none;
+      color: var(--lavender-deep);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      line-height: 1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(109, 89, 158, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+    .count-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+    }
+    .badge.red {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+    .stamp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .spot-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 11px;
+      background: #fcfbfe;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spot-item.done {
+      background: #f5f0ff;
+      border-color: #c8b8f5;
+    }
+    .spot-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .spot-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+    .spot-check input {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--lavender-deep);
+      flex-shrink: 0;
+    }
+    .spot-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .spot-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .spot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f3edf7;
+      color: var(--muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .map-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid #e6c1c6;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fbf9fd;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-deep);
+      color: var(--lavender-deep);
+    }
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      user-select: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .chev {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    details[open] .chev {
+      transform: rotate(180deg);
+    }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+    .subhead {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="brand">ATLAS</span>
+      <span class="sub">2026/12/16 – 12/20 SG 集章與口袋名單</span>
+    </header>
+
+    <div class="tip-bar" id="tipBar">
+      <span>勾選狀態會自動保存在本機瀏覽器；每個點位都附精簡地圖標籤。</span>
+      <button type="button" class="tip-close" id="closeTipBtn" aria-label="關閉提示">×</button>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">數位集章與兌換點</h2>
+        <div class="count-row">
+          <span class="badge" id="stampCount">集章 0 / 5</span>
+          <span class="badge red" id="lootCount">兌換 0 / 2</span>
+        </div>
+      </div>
+
+      <div class="subhead">集章點位</div>
+      <div class="stamp-grid" id="stampList"></div>
+
+      <div class="divider"></div>
+      <div class="subhead">兌換點</div>
+      <div class="stamp-grid" id="lootList"></div>
+    </section>
+
+    <section class="card">
+      <details open>
+        <summary>
+          <span>順路美食 &amp; 口袋名單</span>
+          <span class="chev">▾</span>
+        </summary>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+          <div class="pill-row" id="regionPills">
+            <button type="button" class="pill active" data-region="all">全部</button>
+            <button type="button" class="pill" data-region="sentosa">聖淘沙 / VivoCity</button>
+            <button type="button" class="pill" data-region="civic">市政區 / 克拉碼頭 / 烏節路</button>
+            <button type="button" class="pill" data-region="bay">濱海灣 / 星耀樟宜</button>
+          </div>
+          <div class="stamp-grid" id="pocketList"></div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ava_sg_atlas_v1";
+
+    const STAMPS = [
+      {
+        id: "st-jewel",
+        name: "Jewel Changi Airport",
+        area: "星耀樟宜",
+        window: "12/16 – 12/20",
+        transit: "MRT Changi Airport",
+        map: "https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore"
+      },
+      {
+        id: "st-orchard",
+        name: "Orchard Central · POP-UP",
+        area: "烏節路",
+        window: "12/16 – 12/20",
+        transit: "MRT Somerset",
+        map: "https://www.google.com/maps/search/?api=1&query=Orchard+Central+Singapore"
+      },
+      {
+        id: "st-museum",
+        name: "National Museum of Singapore",
+        area: "市政區",
+        window: "12/16 – 12/20",
+        transit: "MRT Bras Basah",
+        map: "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Singapore"
+      },
+      {
+        id: "st-gallery",
+        name: "National Gallery Singapore",
+        area: "市政區",
+        window: "12/16 – 12/20",
+        transit: "MRT City Hall",
+        map: "https://www.google.com/maps/search/?api=1&query=National+Gallery+Singapore"
+      },
+      {
+        id: "st-palawan",
+        name: "Sentosa Palawan Beach",
+        area: "聖淘沙",
+        window: "12/16 – 12/20",
+        transit: "Sentosa Express Beach",
+        map: "https://www.google.com/maps/search/?api=1&query=Palawan+Beach+Sentosa+Singapore"
+      }
+    ];
+
+    const LOOTS = [
+      {
+        id: "lt-orchard",
+        name: "Orchard Central 兌換櫃檯",
+        area: "烏節路",
+        window: "12/16 – 12/20",
+        transit: "MRT Somerset",
+        map: "https://www.google.com/maps/search/?api=1&query=Orchard+Central+Singapore"
+      },
+      {
+        id: "lt-stadium",
+        name: "Singapore National Stadium 周邊點",
+        area: "加冷",
+        window: "12/17 演唱會順路",
+        transit: "MRT Stadium",
+        map: "https://www.google.com/maps/search/?api=1&query=Singapore+National+Stadium"
+      }
+    ];
+
+    const POCKETS = [
+      {
+        region: "sentosa",
+        name: "VivoCity 順路補給",
+        note: "住宿 Travelodge Harbourfront 對面，往返聖淘沙與環球影城必經。",
+        transit: "MRT HarbourFront",
+        map: "https://www.google.com/maps/search/?api=1&query=VivoCity+Singapore"
+      },
+      {
+        region: "sentosa",
+        name: "Universal Studios Singapore",
+        note: "12/18 10:00–21:00，入園後不可重複進出；留意天候暫停公告。",
+        transit: "Sentosa Express Waterfront",
+        map: "https://www.google.com/maps/search/?api=1&query=Universal+Studios+Singapore"
+      },
+      {
+        region: "civic",
+        name: "松發肉骨茶（克拉碼頭）",
+        note: "不辣胡椒湯底友善同行口味，逛完市政區可順路吃。",
+        transit: "MRT Clarke Quay",
+        map: "https://www.google.com/maps/search/?api=1&query=Song+Fa+Bak+Kut+Teh+New+Bridge+Road+Singapore"
+      },
+      {
+        region: "civic",
+        name: "JUMBO Seafood（克拉碼頭）",
+        note: "多人分食方便，建議依當日排隊狀況決定是否入座。",
+        transit: "MRT Clarke Quay",
+        map: "https://www.google.com/maps/search/?api=1&query=JUMBO+Seafood+Riverside+Point+Singapore"
+      },
+      {
+        region: "civic",
+        name: "New Bahru 選物與散步",
+        note: "12/16–12/20 區間內可與烏節路或克拉碼頭串聯。",
+        transit: "MRT Fort Canning",
+        map: "https://www.google.com/maps/search/?api=1&query=New+Bahru+Singapore"
+      },
+      {
+        region: "bay",
+        name: "Gardens by the Bay",
+        note: "傍晚散步銜接夜間燈光，避開正午曝曬。",
+        transit: "MRT Bayfront",
+        map: "https://www.google.com/maps/search/?api=1&query=Gardens+by+the+Bay+Singapore"
+      },
+      {
+        region: "bay",
+        name: "Jewel Changi 雨漩渦",
+        note: "抵達或返程預留時間拍照與集章。",
+        transit: "MRT Changi Airport",
+        map: "https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore"
+      }
+    ];
+
+    function loadChecked() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecked(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    const checked = loadChecked();
+    let activeRegion = "all";
+
+    function createCheckItem(item) {
+      const wrap = document.createElement("div");
+      wrap.className = "spot-item" + (checked[item.id] ? " done" : "");
+      wrap.innerHTML = `
+        <div class="spot-top">
+          <label class="spot-check">
+            <input type="checkbox" ${checked[item.id] ? "checked" : ""} />
+            <div>
+              <div class="spot-name">${item.name}</div>
+              <div class="spot-meta">${item.area} · ${item.window}</div>
+            </div>
+          </label>
+        </div>
+        <div class="spot-actions">
+          <span class="tag">${item.transit}</span>
+          <a class="map-tag" href="${item.map}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>
+        </div>
+      `;
+      const cb = wrap.querySelector("input");
+      cb.addEventListener("change", () => {
+        checked[item.id] = cb.checked;
+        saveChecked(checked);
+        renderChecklists();
+      });
+      return wrap;
+    }
+
+    function renderChecklists() {
+      const stampList = document.getElementById("stampList");
+      const lootList = document.getElementById("lootList");
+      stampList.innerHTML = "";
+      lootList.innerHTML = "";
+
+      let sDone = 0;
+      STAMPS.forEach((item) => {
+        if (checked[item.id]) sDone++;
+        stampList.appendChild(createCheckItem(item));
+      });
+
+      let lDone = 0;
+      LOOTS.forEach((item) => {
+        if (checked[item.id]) lDone++;
+        lootList.appendChild(createCheckItem(item));
+      });
+
+      document.getElementById("stampCount").textContent = `集章 ${sDone} / ${STAMPS.length}`;
+      document.getElementById("lootCount").textContent = `兌換 ${lDone} / ${LOOTS.length}`;
+    }
+
+    function renderPockets() {
+      const list = document.getElementById("pocketList");
+      list.innerHTML = "";
+      const rows = activeRegion === "all"
+        ? POCKETS
+        : POCKETS.filter((p) => p.region === activeRegion);
+
+      rows.forEach((p) => {
+        const el = document.createElement("div");
+        el.className = "spot-item";
+        el.innerHTML = `
+          <div class="spot-name">${p.name}</div>
+          <div class="spot-meta">${p.note}</div>
+          <div class="spot-actions">
+            <span class="tag">${p.transit}</span>
+            <a class="map-tag" href="${p.map}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    document.querySelectorAll("#regionPills .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#regionPills .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderPockets();
+      });
+    });
+
+    document.getElementById("closeTipBtn").addEventListener("click", () => {
+      document.getElementById("tipBar").style.display = "none";
+    });
+
+    renderChecklists();
+    renderPockets();
+  </script>
+</body>
+</html>
