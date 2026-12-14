@@ -922,7 +922,6 @@
     .food-zone-btn,
     .attr-tag,
     .story-count-btn,
-    #story-share-btn,
     #close-wheel-modal-btn,
     #swimmer-tip-close,
     #toggle-laws-btn,
@@ -1964,17 +1963,17 @@
     <!-- ========================================================= -->
     <!-- TAB 6: ✨ 9:16 AVA STUDIO                                 -->
     <!-- ========================================================= -->
-    <section id="tab-story" class="tab-panel hidden space-y-5">
-      <div class="rounded-2xl border-2 border-arirang-border bg-white p-4 sm:p-5 shadow-sm space-y-4">
+    <section id="tab-story" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl border-2 border-arirang-border bg-white p-3.5 sm:p-4 shadow-sm space-y-2.5">
         <div>
           <h2 class="text-base sm:text-lg font-black text-arirang-ink">9:16 AVA STUDIO</h2>
           <p class="mt-0.5 text-xs font-semibold text-arirang-muted">心得限動 📸 純本機合成，弱網可用</p>
         </div>
 
-        <div class="space-y-3">
+        <div class="space-y-2">
           <div>
-            <label for="story-day-select" class="block text-xs font-bold text-arirang-ink mb-1.5">1. 日期範圍</label>
-            <select id="story-day-select" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2.5 text-xs font-bold text-arirang-ink focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none">
+            <label for="story-day-select" class="block text-xs font-bold text-arirang-ink mb-1">1. 日期範圍</label>
+            <select id="story-day-select" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none">
               <option value="ALL">DEC 16–20, 2026 · Five days chasing purple lights</option>
               <option value="D1">D1 · DEC 16, 2026 · Touchdown at Jewel and Marina Bay glow</option>
               <option value="D2">D2 · DEC 17, 2026 · ARIRANG night at National Stadium</option>
@@ -1985,16 +1984,16 @@
           </div>
 
           <div>
-            <span class="block text-xs font-bold text-arirang-ink mb-1.5">2. 風格切換</span>
+            <span class="block text-xs font-bold text-arirang-ink mb-1">2. 風格切換</span>
             <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-story-theme="red_poster" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition soft-lav-active leading-tight">紅底海報風</button>
-              <button type="button" data-story-theme="polaroid" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight">粉紫拍立得風</button>
-              <button type="button" data-story-theme="swim_team" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight">藍白游泳隊風</button>
+              <button type="button" data-story-theme="red_poster" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition soft-lav-active leading-tight">紅底海報風</button>
+              <button type="button" data-story-theme="polaroid" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight">粉紫拍立得風</button>
+              <button type="button" data-story-theme="swim_team" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight">藍白游泳隊風</button>
             </div>
           </div>
 
           <div>
-            <span class="block text-xs font-bold text-arirang-ink mb-1.5">3. 照片數量</span>
+            <span class="block text-xs font-bold text-arirang-ink mb-1">3. 照片數量</span>
             <div class="grid grid-cols-4 gap-1.5">
               <button type="button" data-photo-count="1" class="story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border">1 張</button>
               <button type="button" data-photo-count="2" class="story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active">2 張</button>
@@ -2004,57 +2003,58 @@
           </div>
 
           <div>
-            <span class="block text-xs font-bold text-arirang-ink mb-1.5">4. 照片排列方式</span>
+            <span class="block text-xs font-bold text-arirang-ink mb-1">4. 照片排列方式</span>
             <div id="story-layout-group" class="grid grid-cols-2 gap-1.5"></div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <label for="story-photo-input" class="inline-flex flex-1 min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
+            <label for="story-photo-input" class="inline-flex flex-1 min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
               <span id="story-photo-label">📷 上傳本機照片（最多 4 張）</span>
             </label>
             <input id="story-photo-input" type="file" accept="image/*" multiple class="hidden" />
-            <button type="button" id="story-clear-photo-btn" class="hidden min-h-[44px] rounded-xl bg-arirang-redLight px-3.5 py-2 text-xs font-bold text-arirang-redDark hover:opacity-90 transition">清除照片</button>
+            <button type="button" id="story-clear-photo-btn" class="hidden min-h-[44px] rounded-xl bg-arirang-redLight px-3.5 py-1.5 text-xs font-bold text-arirang-redDark hover:opacity-90 transition">清除照片</button>
           </div>
 
-          <div class="space-y-1.5">
+          <div class="space-y-1">
             <span class="block text-xs font-bold text-arirang-ink">5. 防彈隨機金句／歌詞／名言</span>
-            <div class="flex items-center gap-2">
-              <button type="button" id="bts-say-btn" class="flex-1 min-h-[44px] rounded-xl soft-lav-active px-3 py-2 text-xs font-bold hover:opacity-90 transition">
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="bts-say-btn" class="flex-1 min-h-[42px] rounded-xl soft-lav-active px-3 py-1.5 text-xs font-bold hover:opacity-90 transition">
                 💜 防彈有話要說
               </button>
             </div>
-            <div id="bts-say-preview" class="rounded-xl bg-arirang-bg border border-arirang-border px-3 py-2 text-xs font-semibold text-arirang-ink leading-snug"></div>
+            <div id="bts-say-preview" class="rounded-xl bg-arirang-bg border border-arirang-border px-3 py-1.5 text-sm font-bold text-arirang-ink leading-relaxed"></div>
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="story-note-input" class="text-xs font-bold text-arirang-ink">6. 自由輸入心得（選填，不傳照片也能生成）</label>
+            <div class="flex items-center justify-between mb-1">
+              <label for="story-note-input" class="text-xs font-bold text-arirang-ink">6. 自由輸入心得（最多160字）</label>
               <span id="story-note-count" class="text-[11px] font-semibold text-arirang-muted tabular-nums">0 / 160</span>
             </div>
-            <textarea id="story-note-input" rows="3" maxlength="160" placeholder="寫下今天在新加坡最想記住的瞬間…留空則自動隱藏" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2.5 text-xs text-arirang-ink leading-relaxed focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none resize-y"></textarea>
+            <textarea id="story-note-input" rows="2" maxlength="160" placeholder="寫下今天在新加坡最想記住的瞬間…留空則自動隱藏" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-1.5 text-sm text-arirang-ink leading-relaxed focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none resize-y"></textarea>
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between mb-1">
               <label for="story-mvp-input" class="text-xs font-bold text-arirang-ink">7. 本日 MVP（選填）</label>
               <span id="story-mvp-count" class="text-[11px] font-semibold text-arirang-muted tabular-nums">0 / 60</span>
             </div>
-            <input id="story-mvp-input" type="text" maxlength="60" placeholder="留空則不顯示" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2.5 text-xs text-arirang-ink focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none" />
+            <input id="story-mvp-input" type="text" maxlength="60" placeholder="留空則不顯示" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-1.5 text-sm font-bold text-arirang-ink leading-snug focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none" />
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="story-random-btn" class="min-h-[46px] rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-2.5 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" id="story-random-btn" class="min-h-[44px] rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
               ✨ 讓庭禕變魔法
             </button>
-            <button type="button" id="story-generate-btn" class="min-h-[46px] rounded-xl soft-lav-active px-3 py-2.5 text-xs font-bold hover:opacity-90 transition">
+            <button type="button" id="story-generate-btn" class="min-h-[44px] rounded-xl soft-lav-active px-3 py-2 text-xs font-bold hover:opacity-90 transition">
               🎨 立即更新 9:16 圖卡
             </button>
           </div>
         </div>
 
-        <div class="pt-3 border-t border-arirang-border space-y-3">
-          <div class="mx-auto w-full max-w-[270px] overflow-hidden rounded-2xl border-2 border-arirang-border bg-arirang-bg shadow-md aspect-[9/16]">
-            <canvas id="story-canvas" width="1080" height="1920" class="block h-full w-full"></canvas>
+        <div class="pt-2 border-t border-arirang-border space-y-2.5">
+          <div id="story-preview-stage" class="relative mx-auto w-full max-w-[270px] overflow-hidden rounded-2xl border-2 border-arirang-border bg-arirang-bg shadow-md aspect-[9/16]">
+            <div id="story-polaroid-svg-host" class="pointer-events-none absolute inset-0 z-0 hidden" aria-hidden="true"></div>
+            <canvas id="story-canvas" width="1080" height="1920" class="relative z-10 block h-full w-full"></canvas>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -2064,7 +2064,6 @@
             <button type="button" id="story-copy-btn" class="min-h-[44px] rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink hover:border-arirang-lavenderBorder transition">
               📋 複製句子
             </button>
-            <button type="button" id="story-share-btn" class="hidden col-span-2 min-h-[40px] rounded-xl border border-arirang-lavenderBorder bg-white px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition">📲 系統分享面板</button>
           </div>
           <div id="story-fallback-wrap" class="hidden rounded-xl border border-arirang-border bg-arirang-bg p-2.5 text-center space-y-1.5">
             <p class="text-[11px] font-bold text-arirang-ink">若瀏覽器未自動存檔，請長按下方圖片「加入照片／儲存影像」</p>
@@ -4222,7 +4221,6 @@
     const storyRandomBtn = document.getElementById('story-random-btn');
     const storyDownloadBtn = document.getElementById('story-download-btn');
     const storyCopyBtn = document.getElementById('story-copy-btn');
-    const storyShareBtn = document.getElementById('story-share-btn');
     const storyCanvas = document.getElementById('story-canvas');
 
     let loadedStoryImgs = [];
@@ -4331,8 +4329,6 @@
       dateJitterAngle = (preset.deg * Math.PI) / 180;
       dateJitterSide = preset.side;
     }
-
-    if (navigator.share && storyShareBtn) storyShareBtn.classList.remove('hidden');
 
     function updateBtsLinePreview() {
       btsSayPreview.textContent = formatBtsLine(BTS_LINES[activeLineIdx] || BTS_LINES[0]).replace('\n', ' — ');
@@ -4496,19 +4492,85 @@
       drawArirangThreeCirclesCanvas(ctx, cx, y, scale, color, cutout);
     }
 
-    // Spell watermark: short stays top-right; long (> width aligned to the '2' of 2026) moves to bottom-right above the border line; no circles opposite the spell
+    // Spell easter-egg watermark: placed strictly in top-right or bottom-right safe whitespace per theme,
+    // avoiding film sprocket holes, swim lane lines, date pills, and vector motifs, with a subtle tone-matched
+    // backing pill and softer opacity. Uses the exact same Canvas draw path for both live preview and PNG export.
     function drawAvaWatermark(ctx, W, color) {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.textBaseline = 'alphabetic';
       const spell = AVA_SPELL_WATERMARKS[activeSpellIdx] || AVA_SPELL_WATERMARKS[0];
-      drawSafeSingleLine(ctx, spell, W - 56, 1894, 620, {
-        align: 'right',
-        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", sans-serif',
-        fontWeight: '700',
-        fontSize: 16,
-        minFontSize: 12
-      });
+      const fontFamily = 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", sans-serif';
+      const preferTopRight = dateJitterSide === 'left';
+
+      let anchorX = W - 84;
+      let anchorY = 1866;
+      let maxW = 460;
+      let padX = 12;
+      let pillH = 26;
+      let pillRadius = 13;
+      let bgFill = 'rgba(247, 236, 252, 0.72)';
+      let bgStroke = 'rgba(124, 67, 166, 0.14)';
+      let textColor = 'rgba(84, 42, 114, 0.34)';
+
+      if (storyTheme === 'red_poster') {
+        // Stay inside content area (x <= W - 84) to clear right film sprocket holes (x >= W - 42),
+        // and auto-flip between inner top-right and inner bottom-right (above ticket stub) if date badge sits top-right.
+        anchorX = W - 84;
+        maxW = 330;
+        anchorY = preferTopRight ? 62 : 1752;
+        bgFill = 'rgba(54, 18, 26, 0.68)';
+        bgStroke = 'rgba(255, 224, 230, 0.12)';
+        textColor = 'rgba(255, 232, 236, 0.34)';
+      } else if (storyTheme === 'polaroid') {
+        // Clear border frame (34px) and vector motifs by backing with a soft lavender-cream pill.
+        anchorX = W - 62;
+        maxW = 420;
+        anchorY = preferTopRight ? 68 : 1858;
+        bgFill = 'rgba(245, 234, 250, 0.84)';
+        bgStroke = 'rgba(116, 68, 146, 0.14)';
+        textColor = 'rgba(75, 35, 106, 0.33)';
+      } else {
+        // Swim team theme: sit inside the solid top-right header band (y <= 246) or bottom-right footer band
+        // (y >= H - 144) so it never touches vertical swim lanes or the date strip.
+        anchorX = W - 84;
+        maxW = 360;
+        anchorY = preferTopRight ? 58 : 1890;
+        bgFill = 'rgba(3, 105, 161, 0.78)';
+        bgStroke = 'rgba(224, 242, 254, 0.14)';
+        textColor = 'rgba(224, 242, 254, 0.36)';
+      }
+
+      ctx.save();
+      let fontSize = 15;
+      const minFontSize = 11;
+      const safeTextW = Math.max(80, maxW - padX * 2);
+      ctx.font = `700 ${fontSize}px ${fontFamily}`;
+      while (fontSize > minFontSize && ctx.measureText(spell).width > safeTextW) {
+        fontSize -= 1;
+        ctx.font = `700 ${fontSize}px ${fontFamily}`;
+      }
+      let display = spell;
+      if (ctx.measureText(display).width > safeTextW) {
+        const chars = Array.from(display);
+        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > safeTextW) {
+          chars.pop();
+        }
+        display = chars.join('') + '…';
+      }
+      const measuredW = ctx.measureText(display).width;
+      const pillW = Math.min(maxW, measuredW + padX * 2);
+      const pillX = anchorX - pillW;
+      const pillY = anchorY - Math.round(pillH * 0.72);
+
+      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, pillRadius);
+      ctx.fillStyle = bgFill;
+      ctx.fill();
+      ctx.strokeStyle = bgStroke;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor || color;
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'right';
+      ctx.fillText(display, anchorX - padX, anchorY);
       ctx.restore();
     }
 
@@ -4635,129 +4697,327 @@
       ];
     }
 
-    // Strict visual hierarchy: Main Title (46px/900) > Lyric/Quote (38px/700) > Track Title & Year (23px/700 labeled) > Reflection (25px/500) > MVP & Date
-    function drawBtsQuoteAndReflection(ctx, opts) {
-      const { entry, x, y, maxW, maxBottomY = 1660, boxTop = null, boxH = null, inkColor, subColor, accentColor, pillBg } = opts;
-      const safeW = Math.max(120, maxW);
-      let cy = y;
-      if (boxTop !== null && boxH !== null) {
-        const qText = entry ? entry.text : '';
-        ctx.save();
-        let estH = 0;
-        if (quoteLayoutStyle === 0) {
-          ctx.font = 'italic 700 37px Georgia, "Times New Roman", "Noto Serif TC", serif';
-          estH += Math.max(1, wrapCanvasLines(ctx, qText, safeW - 42, 2).length) * 48;
-        } else if (quoteLayoutStyle === 1) {
-          ctx.font = 'italic 700 36px Georgia, "Times New Roman", "Noto Serif TC", serif';
-          estH += Math.max(1, wrapCanvasLines(ctx, qText, safeW - 28, 2).length) * 48;
-        } else {
-          estH += 64;
+    // Shared SVG vector watermark definition for the soft pink-lavender Polaroid theme (1080x1920)
+    // Contains all 6 motifs: ARIRANG three circles, ARMY door mark, BTS door mark, ARMY Bomb lightstick, KEEP SWIMMING, I PURPLE U
+    const POLAROID_WATERMARK_SLOTS = [
+      { kind: 'arirang', x: 112, y: 120, rot: -11, scale: 0.72, op: 0.115 },
+      { kind: 'army',    x: 966, y: 132, rot: 12,  scale: 0.80, op: 0.115 },
+      { kind: 'bomb',    x: 204, y: 274, rot: -16, scale: 0.86, op: 0.12 },
+      { kind: 'swim',    x: 874, y: 270, rot: 7,   scale: 0.78, op: 0.115 },
+      { kind: 'bts',     x: 78,  y: 446, rot: -9,  scale: 0.82, op: 0.12 },
+      { kind: 'purple',  x: 988, y: 462, rot: 11,  scale: 0.76, op: 0.115 },
+      { kind: 'arirang', x: 992, y: 654, rot: 9,   scale: 0.70, op: 0.11 },
+      { kind: 'bomb',    x: 84,  y: 678, rot: 14,  scale: 0.84, op: 0.115 },
+      { kind: 'swim',    x: 114, y: 888, rot: -8,  scale: 0.74, op: 0.105 },
+      { kind: 'bts',     x: 990, y: 892, rot: 10,  scale: 0.80, op: 0.115 },
+      { kind: 'purple',  x: 86,  y: 1106, rot: 8,  scale: 0.76, op: 0.115 },
+      { kind: 'army',    x: 984, y: 1114, rot: -12, scale: 0.80, op: 0.115 },
+      { kind: 'arirang', x: 126, y: 1296, rot: 6,  scale: 0.70, op: 0.11 },
+      { kind: 'bomb',    x: 964, y: 1294, rot: -15, scale: 0.82, op: 0.115 },
+      { kind: 'swim',    x: 68,  y: 1524, rot: -90, scale: 0.72, op: 0.105 },
+      { kind: 'purple',  x: 1012, y: 1532, rot: 90, scale: 0.72, op: 0.105 },
+      { kind: 'bts',     x: 138, y: 1796, rot: -7, scale: 0.78, op: 0.12 },
+      { kind: 'arirang', x: 328, y: 1812, rot: 5,  scale: 0.66, op: 0.11 },
+      { kind: 'army',    x: 752, y: 1812, rot: -5, scale: 0.78, op: 0.12 },
+      { kind: 'bomb',    x: 946, y: 1796, rot: 14, scale: 0.82, op: 0.12 },
+      // Subtle interior accents peeking naturally between tilted Polaroids
+      { kind: 'purple',  x: 540, y: 318, rot: -4,  scale: 0.76, op: 0.095 },
+      { kind: 'swim',    x: 542, y: 816, rot: 3,   scale: 0.80, op: 0.085 },
+      { kind: 'arirang', x: 540, y: 1352, rot: 0,  scale: 0.68, op: 0.095 }
+    ];
+
+    function buildPolaroidMotifSvgGroup(item, idx) {
+      const col = '#6D3B96';
+      const { kind, x, y, rot, scale, op } = item;
+      let inner = '';
+      if (kind === 'arirang') {
+        const maskId = `ari-wm-mask-${idx}`;
+        inner = `
+          <defs>
+            <mask id="${maskId}">
+              <rect x="-64" y="-24" width="128" height="48" fill="#FFFFFF"/>
+              <circle cx="-36" cy="0" r="4.6" fill="#000000"/>
+              <rect x="-15" y="-6.2" width="30" height="2.8" fill="#000000"/>
+              <rect x="-15" y="3.4" width="30" height="2.8" fill="#000000"/>
+              <rect x="21" y="-6.2" width="30" height="2.8" fill="#000000"/>
+              <rect x="21" y="3.4" width="30" height="2.8" fill="#000000"/>
+              <rect x="33.8" y="-3.6" width="4.4" height="7.2" fill="#000000"/>
+            </mask>
+          </defs>
+          <g mask="url(#${maskId})" fill="${col}">
+            <circle cx="-36" cy="0" r="13.5"/>
+            <circle cx="0" cy="0" r="13.5"/>
+            <circle cx="36" cy="0" r="13.5"/>
+          </g>
+        `;
+      } else if (kind === 'bts') {
+        inner = `
+          <polygon points="-22,-32 -2.8,-21 -2.8,14 -22,25" fill="${col}"/>
+          <polygon points="2.8,-21 22,-32 22,25 2.8,14" fill="${col}"/>
+          <text x="0" y="42" text-anchor="middle" fill="${col}" font-family="Arial Black, -apple-system, sans-serif" font-weight="900" font-size="16" letter-spacing="2.2">BTS</text>
+        `;
+      } else if (kind === 'army') {
+        inner = `
+          <polygon points="-22,-21 -2.8,-32 -2.8,25 -22,14" fill="${col}"/>
+          <polygon points="2.8,-32 22,-21 22,14 2.8,25" fill="${col}"/>
+          <text x="0" y="42" text-anchor="middle" fill="${col}" font-family="Arial Black, -apple-system, sans-serif" font-weight="900" font-size="14.5" letter-spacing="1.6">ARMY</text>
+        `;
+      } else if (kind === 'bomb') {
+        inner = `
+          <rect x="-3.2" y="-42" width="6.4" height="5.5" rx="1.6" fill="${col}"/>
+          <circle cx="0" cy="-18" r="18.5" fill="none" stroke="${col}" stroke-width="3.6"/>
+          <path d="M-8,-23 A10,10 0 0,1 6,-28" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="-7.5" y="0" width="15" height="6.5" rx="2.2" fill="${col}"/>
+          <rect x="-5.5" y="6" width="11" height="31" rx="4.2" fill="${col}"/>
+          <path d="M0,37 C0,47 10,49 11,42" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>
+        `;
+      } else if (kind === 'swim') {
+        inner = `
+          <path d="M-56,-9 Q-42,-17 -28,-9 T0,-9 T28,-9 T56,-9" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="0" y="10" text-anchor="middle" fill="${col}" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-weight="900" font-size="15" letter-spacing="1.8">KEEP SWIMMING</text>
+        `;
+      } else {
+        inner = `
+          <path d="M0,-24 C-3,-30 -12,-30 -12,-22 C-12,-15 0,-8 0,-8 C0,-8 12,-15 12,-22 C12,-30 3,-30 0,-24 Z" fill="${col}"/>
+          <text x="0" y="12" text-anchor="middle" fill="${col}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="15.5" letter-spacing="2">I PURPLE U</text>
+        `;
+      }
+      return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})" opacity="${op}">${inner}</g>`;
+    }
+
+    function buildPolaroidWatermarkSvg(W = 1080, H = 1920) {
+      const motifsSvg = POLAROID_WATERMARK_SLOTS.map((it, idx) => buildPolaroidMotifSvgGroup(it, idx)).join('');
+      return `<svg id="polaroid-wm-svg" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;">
+        <defs>
+          <linearGradient id="polaroid-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F5E4F0"/>
+            <stop offset="55%" stop-color="#E7D5F7"/>
+            <stop offset="100%" stop-color="#F8E9DF"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="${W}" height="${H}" fill="url(#polaroid-bg-grad)"/>
+        ${motifsSvg}
+      </svg>`;
+    }
+
+    function syncPolaroidSvgHost(isPolaroid) {
+      const host = document.getElementById('story-polaroid-svg-host');
+      if (!host) return;
+      if (isPolaroid) {
+        if (!host.dataset.hydrated) {
+          host.innerHTML = buildPolaroidWatermarkSvg(1080, 1920);
+          host.dataset.hydrated = '1';
         }
-        if (entry && entry.type === 'lyric' && entry.title) estH += 38;
-        const mvpCheck = storyMvpInput ? storyMvpInput.value.trim() : '';
-        if (mvpCheck) estH += 40;
-        const noteCheck = storyNoteInput ? storyNoteInput.value.trim() : '';
-        if (noteCheck) {
-          ctx.font = '500 25px -apple-system, "Noto Sans TC", sans-serif';
-          estH += 4 + Math.min(3, Math.max(1, wrapCanvasLines(ctx, noteCheck, safeW, 3).length)) * 35;
+        host.classList.remove('hidden');
+      } else {
+        host.classList.add('hidden');
+      }
+    }
+
+    function loadPolaroidSvgImage() {
+      return new Promise((resolve) => {
+        const svgMarkup = buildPolaroidWatermarkSvg(1080, 1920);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+      });
+    }
+
+    // Pure vector fallback draw if a browser blocks SVG data URI rasterization onto canvas
+    function drawPolaroidBackdropFallback(ctx, W, H) {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#F5E4F0');
+      g.addColorStop(0.55, '#E7D5F7');
+      g.addColorStop(1, '#F8E9DF');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      POLAROID_WATERMARK_SLOTS.forEach(({ kind, x, y, rot, scale, op }) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.scale(scale, scale);
+        ctx.globalAlpha = op;
+        ctx.fillStyle = '#6D3B96';
+        ctx.strokeStyle = '#6D3B96';
+        ctx.textAlign = 'center';
+        if (kind === 'arirang') {
+          drawArirangThreeCirclesCanvas(ctx, 0, 0, 1, '#6D3B96', '#EAD9F4');
+        } else if (kind === 'bts') {
+          ctx.beginPath(); ctx.moveTo(-22, -32); ctx.lineTo(-2.8, -21); ctx.lineTo(-2.8, 14); ctx.lineTo(-22, 25); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(2.8, -21); ctx.lineTo(22, -32); ctx.lineTo(22, 25); ctx.lineTo(2.8, 14); ctx.closePath(); ctx.fill();
+          ctx.font = '900 16px "Arial Black", sans-serif';
+          ctx.fillText('BTS', 0, 42);
+        } else if (kind === 'army') {
+          ctx.beginPath(); ctx.moveTo(-22, -21); ctx.lineTo(-2.8, -32); ctx.lineTo(-2.8, 25); ctx.lineTo(-22, 14); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(2.8, -32); ctx.lineTo(22, -21); ctx.lineTo(22, 14); ctx.lineTo(2.8, 25); ctx.closePath(); ctx.fill();
+          ctx.font = '900 14.5px "Arial Black", sans-serif';
+          ctx.fillText('ARMY', 0, 42);
+        } else if (kind === 'bomb') {
+          ctx.lineWidth = 3.6;
+          ctx.beginPath(); ctx.arc(0, -18, 18.5, 0, Math.PI * 2); ctx.stroke();
+          drawRoundedRect(ctx, -5.5, 6, 11, 31, 4); ctx.fill();
+        } else if (kind === 'swim') {
+          ctx.font = '900 15px monospace';
+          ctx.fillText('KEEP SWIMMING', 0, 10);
+        } else {
+          ctx.font = '900 15.5px sans-serif';
+          ctx.fillText('I PURPLE U', 0, 12);
         }
         ctx.restore();
-        const centeredBaseline = boxTop + Math.max(58, Math.round((boxH - estH) / 2) + 34);
-        cy = Math.min(y + 42, Math.max(boxTop + 58, centeredBaseline));
+      });
+    }
+
+    // Measure exact height of active lower text rows (auto-collapses reflection row when item 6 is empty!)
+    function measureQuoteBlockMetrics(ctx, entry, safeW, maxBottomY, topBaseline) {
+      const quoteText = entry ? entry.text : '';
+      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
+      const mvpVal = storyMvpInput ? storyMvpInput.value.trim() : '';
+      ctx.save();
+      let qLines = [];
+      let quoteH = 0;
+      if (quoteLayoutStyle === 0) {
+        ctx.font = 'italic 800 44px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        qLines = wrapCanvasLines(ctx, quoteText, safeW - 48, 2);
+        quoteH = Math.max(1, qLines.length) * 58;
+      } else if (quoteLayoutStyle === 1) {
+        ctx.font = 'italic 800 43px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        qLines = wrapCanvasLines(ctx, quoteText, safeW - 32, 2);
+        quoteH = Math.max(1, qLines.length) * 58;
+      } else {
+        quoteH = 84;
+      }
+      const hasTrack = !!(entry && entry.type === 'lyric' && entry.title);
+      const trackH = hasTrack ? 40 : 0;
+      const hasMvp = mvpVal.length > 0;
+      const mvpH = hasMvp ? 46 : 0;
+      let noteLines = [];
+      if (noteText.length > 0) {
+        ctx.font = '600 31px -apple-system, "Noto Sans TC", sans-serif';
+        const availLines = Math.max(1, Math.min(3, Math.floor((maxBottomY - topBaseline - quoteH - trackH - mvpH + 40) / 44)));
+        noteLines = wrapCanvasLines(ctx, noteText, safeW, availLines);
+      }
+      const noteH = noteLines.length > 0 ? (8 + noteLines.length * 44) : 0;
+      ctx.restore();
+      return {
+        quoteText,
+        qLines,
+        quoteH,
+        hasTrack,
+        trackH,
+        mvpVal,
+        hasMvp,
+        mvpH,
+        noteText,
+        noteLines,
+        noteH,
+        totalH: quoteH + trackH + mvpH + noteH
+      };
+    }
+
+    // Dynamic compact box height: trims unused vertical padding when note/MVP are empty so extra height goes straight to the photos
+    function computeCompactInfoBoxHeight(ctx, entry, safeW, isTextOnly) {
+      if (isTextOnly) return 1320;
+      const m = measureQuoteBlockMetrics(ctx, entry, safeW, 1740, 1410);
+      const padded = m.totalH + 86;
+      return Math.max(216, Math.min(384, padded));
+    }
+
+    // Enlarged, high-legibility typography for Quote, MVP & Reflection; zero blank rows when field 6 (note) is empty
+    function drawBtsQuoteAndReflection(ctx, opts) {
+      const { entry, x, y, maxW, maxBottomY = 1728, boxTop = null, boxH = null, inkColor, subColor, accentColor, pillBg } = opts;
+      const safeW = Math.max(120, maxW);
+      const m = measureQuoteBlockMetrics(ctx, entry, safeW, maxBottomY, y);
+      let cy = y;
+      if (boxTop !== null && boxH !== null) {
+        const innerTopPad = Math.max(48, Math.round((boxH - m.totalH) / 2) + 34);
+        cy = Math.min(boxTop + boxH - m.totalH + 24, boxTop + innerTopPad);
       }
       ctx.save();
       ctx.textBaseline = 'alphabetic';
 
-      const quoteText = entry ? entry.text : '';
       if (quoteLayoutStyle === 0) {
         ctx.fillStyle = accentColor;
-        ctx.font = 'italic 800 54px Georgia, "Times New Roman", serif';
+        ctx.font = 'italic 800 62px Georgia, "Times New Roman", serif';
         ctx.textAlign = 'left';
-        ctx.fillText('“', x, cy + 8);
+        ctx.fillText('“', x, cy + 10);
         ctx.fillStyle = inkColor;
-        ctx.font = 'italic 700 37px Georgia, "Times New Roman", "Noto Serif TC", serif';
-        const qLines = wrapCanvasLines(ctx, quoteText, safeW - 42, 2);
-        qLines.forEach(line => {
-          ctx.fillText(line, x + 38, cy);
-          cy += 48;
+        ctx.font = 'italic 800 44px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        m.qLines.forEach(line => {
+          ctx.fillText(line, x + 44, cy);
+          cy += 58;
         });
       } else if (quoteLayoutStyle === 1) {
-        ctx.fillStyle = inkColor;
-        ctx.font = 'italic 700 36px Georgia, "Times New Roman", "Noto Serif TC", serif';
-        const qLines = wrapCanvasLines(ctx, quoteText, safeW - 28, 2);
-        const barH = Math.max(44, qLines.length * 46 - 8);
+        const barH = Math.max(50, m.qLines.length * 56 - 8);
         ctx.fillStyle = accentColor;
-        ctx.fillRect(x, cy - 30, 6, barH);
+        ctx.fillRect(x, cy - 36, 7, barH);
         ctx.fillStyle = inkColor;
+        ctx.font = 'italic 800 43px Georgia, "Times New Roman", "Noto Serif TC", serif';
         ctx.textAlign = 'left';
-        qLines.forEach(line => {
-          ctx.fillText(line, x + 22, cy);
-          cy += 48;
+        m.qLines.forEach(line => {
+          ctx.fillText(line, x + 26, cy);
+          cy += 58;
         });
       } else {
-        drawRoundedRect(ctx, x, cy - 34, safeW, 74, 37);
+        drawRoundedRect(ctx, x, cy - 38, safeW, 82, 41);
         ctx.fillStyle = pillBg;
         ctx.fill();
         ctx.fillStyle = inkColor;
-        drawSafeSingleLine(ctx, quoteText, x + safeW / 2, cy + 12, safeW - 48, {
+        drawSafeSingleLine(ctx, m.quoteText, x + safeW / 2, cy + 15, safeW - 52, {
           align: 'center',
           fontFamily: 'Georgia, "Times New Roman", "Noto Serif TC", serif',
           fontStyle: 'italic',
-          fontWeight: '700',
-          fontSize: 32,
-          minFontSize: 20
+          fontWeight: '800',
+          fontSize: 38,
+          minFontSize: 22
         });
-        cy += 64;
+        cy += 84;
       }
 
-      // Secondary metadata row: explicitly labeled TRACK & RELEASE YEAR
-      if (entry && entry.type === 'lyric' && entry.title) {
-        cy += 4;
+      if (m.hasTrack) {
         const yearPart = entry.year ? `  ·  RELEASE ${entry.year}` : '';
         ctx.fillStyle = accentColor;
         drawSafeSingleLine(ctx, `TRACK: ${entry.title}${yearPart}`, x, cy, safeW, {
           align: 'left',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
-          fontWeight: '700',
-          fontSize: 22,
-          minFontSize: 16
-        });
-        cy += 34;
-      }
-
-      const mvpVal = storyMvpInput ? storyMvpInput.value.trim() : '';
-      if (mvpVal && cy < maxBottomY - 24) {
-        cy += 6;
-        ctx.fillStyle = accentColor;
-        drawSafeSingleLine(ctx, formatMvpLabel(mvpVal), x, cy, safeW, {
-          align: 'left',
           fontWeight: '800',
-          fontSize: 24,
+          fontSize: 25,
           minFontSize: 18
         });
-        cy += 34;
+        cy += 40;
       }
 
-      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
-      if (noteText && cy < maxBottomY - 20) {
+      if (m.hasMvp && cy < maxBottomY - 12) {
         cy += 4;
+        ctx.fillStyle = accentColor;
+        drawSafeSingleLine(ctx, formatMvpLabel(m.mvpVal), x, cy, safeW, {
+          align: 'left',
+          fontWeight: '900',
+          fontSize: 30,
+          minFontSize: 20
+        });
+        cy += 42;
+      }
+
+      // Only draw reflection when field 6 has text — completely collapses blank rows when empty
+      if (m.noteLines.length > 0 && cy < maxBottomY - 8) {
+        cy += 8;
         ctx.fillStyle = subColor;
-        ctx.font = '500 25px -apple-system, "Noto Sans TC", sans-serif';
+        ctx.font = '600 31px -apple-system, "Noto Sans TC", sans-serif';
         ctx.textAlign = 'left';
-        const remainingLines = Math.max(1, Math.min(3, Math.floor((maxBottomY - cy) / 34)));
-        wrapCanvasLines(ctx, noteText, safeW, remainingLines).forEach(line => {
-          ctx.fillText(line, x, cy);
-          cy += 35;
+        m.noteLines.forEach(line => {
+          if (cy <= maxBottomY) {
+            ctx.fillText(line, x, cy);
+            cy += 44;
+          }
         });
       }
       ctx.restore();
       return cy;
     }
 
-    function renderStoryCanvas() {
-      const ctx = storyCanvas.getContext('2d');
-      const W = storyCanvas.width;
-      const H = storyCanvas.height;
+    function drawStoryScene(ctx, W, H, opts = {}) {
+      const { includePolaroidBackdrop = false, polaroidSvgImg = null } = opts;
       const SAFE_X = 84;
       const INNER_W = W - SAFE_X * 2;
       const fullDayMeta = STORY_DAY_META[storyDaySelect.value] || STORY_DAY_META.ALL;
@@ -4769,6 +5029,8 @@
       const count = storyPhotoCount;
       const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
       const textOnlyMode = loadedStoryImgs.length === 0 && noteText.length > 0;
+
+      ctx.clearRect(0, 0, W, H);
 
       if (storyTheme === 'red_poster') {
         const g = ctx.createLinearGradient(0, 0, W, H);
@@ -4797,7 +5059,6 @@
           ctx.fillRect(gx, gy, 2, 2);
         }
 
-        // Localized pink-silver four-point stars & shimmer specks along corners/margins (clear of title & central card)
         const drawFourPointStar = (sx, sy, outerR, innerR, fill) => {
           ctx.save();
           ctx.translate(sx, sy);
@@ -4816,18 +5077,18 @@
           ctx.restore();
         };
         [
-          [116, 108, 17, 4.2, 'rgba(255, 214, 232, 0.72)'],
-          [158, 156, 9, 2.2, 'rgba(242, 236, 245, 0.62)'],
-          [948, 128, 15, 3.8, 'rgba(255, 210, 230, 0.68)'],
-          [906, 176, 8, 2.0, 'rgba(245, 240, 248, 0.56)'],
+          [116, 102, 17, 4.2, 'rgba(255, 214, 232, 0.72)'],
+          [158, 148, 9, 2.2, 'rgba(242, 236, 245, 0.62)'],
+          [948, 118, 15, 3.8, 'rgba(255, 210, 230, 0.68)'],
+          [906, 166, 8, 2.0, 'rgba(245, 240, 248, 0.56)'],
           [66, 620, 12, 3.0, 'rgba(255, 212, 231, 0.52)'],
           [1014, 940, 13, 3.2, 'rgba(244, 238, 248, 0.54)'],
           [64, 1510, 14, 3.4, 'rgba(255, 214, 232, 0.56)'],
           [1016, 1570, 11, 2.8, 'rgba(242, 236, 245, 0.52)']
         ].forEach(([sx, sy, oR, iR, col]) => drawFourPointStar(sx, sy, oR, iR, col));
         [
-          [92, 190, 2.5], [186, 92, 2.0], [218, 142, 1.8],
-          [868, 104, 2.2], [978, 198, 2.4], [992, 520, 2.0],
+          [92, 180, 2.5], [186, 86, 2.0], [218, 136, 1.8],
+          [868, 98, 2.2], [978, 188, 2.4], [992, 520, 2.0],
           [62, 1180, 2.2], [1018, 1230, 2.2], [68, 1660, 2.4], [1012, 1680, 2.0]
         ].forEach(([px, py, pr], idx) => {
           ctx.beginPath();
@@ -4836,7 +5097,6 @@
           ctx.fill();
         });
 
-        // Film sprocket holes kept strictly inside outer margin (x = 20..42 and W-42..W-20)
         ctx.strokeStyle = 'rgba(255, 190, 200, 0.35)';
         ctx.fillStyle = 'rgba(26, 7, 12, 0.52)';
         ctx.lineWidth = 1.5;
@@ -4850,28 +5110,28 @@
         }
 
         drawAvaWatermark(ctx, W, 'rgba(255, 235, 238, 0.58)');
-        drawThreeCircleEmblem(ctx, W / 2, 112, '#FF3B53', 1.18);
+        drawThreeCircleEmblem(ctx, W / 2, 92, '#FF3B53', 1.18);
         ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 206, INNER_W, {
+        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
           align: 'center',
           fontWeight: '900',
           fontSize: 46,
           minFontSize: 32
         });
         ctx.fillStyle = '#F9E8EB';
-        drawSafeSingleLine(ctx, englishPhrase, W / 2, 254, INNER_W, {
+        drawSafeSingleLine(ctx, englishPhrase, W / 2, 222, INNER_W, {
           align: 'center',
           fontWeight: '600',
           fontSize: 25,
           minFontSize: 18
         });
         ctx.fillStyle = '#FF3B53';
-        ctx.fillRect(SAFE_X, 282, INNER_W, 5);
+        ctx.fillRect(SAFE_X, 244, INNER_W, 5);
 
         const cardX = SAFE_X;
         const cardW = INNER_W;
         if (textOnlyMode) {
-          drawRoundedRect(ctx, cardX, 346, cardW, 1320, 22);
+          drawRoundedRect(ctx, cardX, 286, cardW, 1440, 22);
           ctx.fillStyle = 'rgba(28, 9, 14, 0.72)';
           ctx.fill();
           ctx.strokeStyle = 'rgba(255, 210, 218, 0.38)';
@@ -4880,17 +5140,24 @@
           drawBtsQuoteAndReflection(ctx, {
             entry,
             x: cardX + 42,
-            y: 520,
+            y: 470,
+            boxTop: 286,
+            boxH: 1440,
             maxW: cardW - 84,
-            maxBottomY: 1520,
+            maxBottomY: 1680,
             inkColor: '#FFFFFF',
             subColor: '#F7E4E8',
             accentColor: '#FF9AA7',
             pillBg: 'rgba(255, 59, 83, 0.28)'
           });
         } else {
-          // Balanced proportion: photo grid (y: 332..1262, h: 930) + high-contrast dark ticket info box (y: 1296..1696, h: 400)
-          const rects = computeRectsForGrid(count, layoutVariant, cardX, 332, cardW, 930, 18);
+          const boxH = computeCompactInfoBoxHeight(ctx, entry, cardW - 72, false);
+          const stubTop = H - 150;
+          const boxBottom = stubTop - 20;
+          const boxTop = boxBottom - boxH;
+          const photoTop = 266;
+          const photoH = Math.max(760, boxTop - 20 - photoTop);
+          const rects = computeRectsForGrid(count, layoutVariant, cardX, photoTop, cardW, photoH, 16);
           rects.forEach((rc, idx) => {
             ctx.fillStyle = '#1B090D';
             ctx.fillRect(rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10);
@@ -4900,7 +5167,7 @@
             ctx.strokeRect(rc.x, rc.y, rc.w, rc.h);
           });
 
-          drawRoundedRect(ctx, cardX, 1276, cardW, 448, 20);
+          drawRoundedRect(ctx, cardX, boxTop, cardW, boxH, 20);
           ctx.fillStyle = 'rgba(26, 8, 13, 0.74)';
           ctx.fill();
           ctx.strokeStyle = 'rgba(255, 200, 210, 0.36)';
@@ -4910,11 +5177,11 @@
           drawBtsQuoteAndReflection(ctx, {
             entry,
             x: cardX + 36,
-            y: 1372,
-            boxTop: 1276,
-            boxH: 448,
+            y: boxTop + 68,
+            boxTop,
+            boxH,
             maxW: cardW - 72,
-            maxBottomY: 1704,
+            maxBottomY: boxBottom - 20,
             inkColor: '#FFFFFF',
             subColor: '#F7E6E9',
             accentColor: '#FF9BA8',
@@ -4922,12 +5189,11 @@
           });
         }
 
-        // Enlarged date sticker (D-1 · DEC 18, 2026, no DATE: prefix) with generous colored-block height, padding & bottom gap
         ctx.save();
         const tapeX = dateJitterSide === 'left' ? SAFE_X + 188 : W - SAFE_X - 188;
-        ctx.translate(tapeX, 338);
+        ctx.translate(tapeX, 286);
         ctx.rotate(dateJitterAngle * 0.5);
-        drawRoundedRect(ctx, -178, -32, 356, 64, 8);
+        drawRoundedRect(ctx, -178, -30, 356, 60, 8);
         ctx.fillStyle = '#C81930';
         ctx.fill();
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
@@ -4943,7 +5209,6 @@
         });
         ctx.restore();
 
-        // Bottom commemorative ticket stub strip
         ctx.fillStyle = '#C41930';
         ctx.fillRect(0, H - 150, W, 150);
         ctx.save();
@@ -4973,34 +5238,33 @@
           minFontSize: 19
         });
       } else if (storyTheme === 'polaroid') {
-        // Deeper soft plum-lavender base so stickers, emblems, and borders never wash out
-        const g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, '#F5E4F0');
-        g.addColorStop(0.55, '#E7D5F7');
-        g.addColorStop(1, '#F8E9DF');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W, H);
+        // Live preview shows the real DOM SVG vector watermark underneath transparent canvas;
+        // PNG download/share composites the exact same 1080x1920 SVG markup right here for 100% parity
+        if (includePolaroidBackdrop) {
+          if (polaroidSvgImg) {
+            ctx.drawImage(polaroidSvgImg, 0, 0, W, H);
+          } else {
+            drawPolaroidBackdropFallback(ctx, W, H);
+          }
+        }
 
-        // Subtle corner watermark handled by drawAvaWatermark
-
-        // Subtle outer journal border for crisp framing
         drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 28);
         ctx.strokeStyle = 'rgba(116, 68, 146, 0.34)';
         ctx.lineWidth = 3;
         ctx.stroke();
 
         drawAvaWatermark(ctx, W, 'rgba(84, 42, 114, 0.52)');
-        drawThreeCircleEmblem(ctx, W / 2, 112, '#7C43A6', 1.12);
+        drawThreeCircleEmblem(ctx, W / 2, 92, '#7C43A6', 1.12);
 
         ctx.fillStyle = '#3B2050';
-        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 206, INNER_W, {
+        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
           align: 'center',
           fontWeight: '900',
           fontSize: 46,
           minFontSize: 32
         });
         ctx.fillStyle = '#573274';
-        drawSafeSingleLine(ctx, englishPhrase, W / 2, 254, INNER_W, {
+        drawSafeSingleLine(ctx, englishPhrase, W / 2, 222, INNER_W, {
           align: 'center',
           fontWeight: '700',
           fontSize: 25,
@@ -5008,7 +5272,7 @@
         });
 
         if (textOnlyMode) {
-          drawRoundedRect(ctx, SAFE_X, 346, INNER_W, 1340, 22);
+          drawRoundedRect(ctx, SAFE_X, 286, INNER_W, 1440, 22);
           ctx.fillStyle = '#FFFFFF';
           ctx.fill();
           ctx.strokeStyle = '#B88AD9';
@@ -5017,16 +5281,18 @@
           drawBtsQuoteAndReflection(ctx, {
             entry,
             x: SAFE_X + 42,
-            y: 520,
+            y: 470,
+            boxTop: 286,
+            boxH: 1440,
             maxW: INNER_W - 84,
-            maxBottomY: 1520,
+            maxBottomY: 1620,
             inkColor: '#2B1A3A',
             subColor: '#523C66',
             accentColor: '#7C43A6',
             pillBg: 'rgba(222, 196, 245, 0.78)'
           });
           ctx.save();
-          ctx.translate(dateJitterSide === 'left' ? SAFE_X + 165 : W - SAFE_X - 165, 1622);
+          ctx.translate(dateJitterSide === 'left' ? SAFE_X + 165 : W - SAFE_X - 165, 1666);
           ctx.rotate(dateJitterAngle * 0.6);
           drawRoundedRect(ctx, -142, -25, 284, 50, 25);
           ctx.fillStyle = '#F3E8FC';
@@ -5044,37 +5310,48 @@
           });
           ctx.restore();
         } else {
-          // Balanced polaroid composition inside safe horizontal bounds (never touches edges)
+          // Compact lower box + taller Polaroid stage (preserving every Polaroid's tilt angle, white border, washi tape sticker & date pill)
+          const boxH = computeCompactInfoBoxHeight(ctx, entry, INNER_W - 72, false);
+          const boxBottom = 1746;
+          const boxTop = boxBottom - boxH;
+          const stageTop = 250;
+          const stageBottom = boxTop - 22;
+          const baseSpan = 1254 - 310;
+          const stageScaleY = Math.min(1.24, Math.max(0.95, (stageBottom - stageTop) / baseSpan));
+          const mapPolaroidY = (origY) => stageTop + (origY - 310) * stageScaleY;
+
           const polaroidSets = {
             1: [
-              [{ cx: W / 2, cy: 785, w: 720, h: 780, rot: -0.035 }],
-              [{ cx: W / 2 + 12, cy: 785, w: 680, h: 790, rot: 0.04 }]
+              [{ cx: W / 2, cy: 785, w: 740, h: 830, rot: -0.035 }],
+              [{ cx: W / 2 + 12, cy: 785, w: 700, h: 840, rot: 0.04 }]
             ],
             2: [
-              [{ cx: 402, cy: 675, w: 540, h: 600, rot: -0.06 }, { cx: 690, cy: 945, w: 460, h: 495, rot: 0.065 }],
-              [{ cx: 350, cy: 795, w: 455, h: 590, rot: -0.045 }, { cx: 730, cy: 775, w: 455, h: 590, rot: 0.05 }],
-              [{ cx: 552, cy: 645, w: 600, h: 530, rot: 0.035 }, { cx: 438, cy: 1010, w: 420, h: 420, rot: -0.075 }]
+              [{ cx: 402, cy: 655, w: 556, h: 635, rot: -0.06 }, { cx: 690, cy: 955, w: 478, h: 525, rot: 0.065 }],
+              [{ cx: 350, cy: 785, w: 465, h: 645, rot: -0.045 }, { cx: 730, cy: 768, w: 465, h: 645, rot: 0.05 }],
+              [{ cx: 552, cy: 625, w: 616, h: 560, rot: 0.035 }, { cx: 438, cy: 1015, w: 438, h: 450, rot: -0.075 }]
             ],
             3: [
-              [{ cx: 440, cy: 640, w: 540, h: 530, rot: -0.045 }, { cx: 745, cy: 815, w: 380, h: 410, rot: 0.075 }, { cx: 365, cy: 1010, w: 420, h: 400, rot: 0.035 }],
-              [{ cx: 350, cy: 620, w: 430, h: 455, rot: -0.075 }, { cx: 725, cy: 665, w: 420, h: 445, rot: 0.065 }, { cx: 535, cy: 1005, w: 490, h: 440, rot: -0.03 }],
-              [{ cx: 640, cy: 640, w: 520, h: 500, rot: 0.05 }, { cx: 335, cy: 825, w: 390, h: 410, rot: -0.07 }, { cx: 680, cy: 1015, w: 410, h: 395, rot: -0.035 }]
+              [{ cx: 440, cy: 622, w: 554, h: 560, rot: -0.045 }, { cx: 745, cy: 810, w: 392, h: 435, rot: 0.075 }, { cx: 365, cy: 1015, w: 434, h: 425, rot: 0.035 }],
+              [{ cx: 350, cy: 604, w: 442, h: 485, rot: -0.075 }, { cx: 725, cy: 648, w: 432, h: 475, rot: 0.065 }, { cx: 535, cy: 1012, w: 506, h: 468, rot: -0.03 }],
+              [{ cx: 640, cy: 622, w: 536, h: 530, rot: 0.05 }, { cx: 335, cy: 822, w: 402, h: 435, rot: -0.07 }, { cx: 680, cy: 1022, w: 422, h: 420, rot: -0.035 }]
             ],
             4: [
-              [{ cx: 345, cy: 605, w: 410, h: 425, rot: -0.06 }, { cx: 735, cy: 625, w: 395, h: 405, rot: 0.06 }, { cx: 360, cy: 1000, w: 400, h: 410, rot: 0.05 }, { cx: 730, cy: 990, w: 410, h: 415, rot: -0.05 }],
-              [{ cx: 475, cy: 615, w: 550, h: 455, rot: -0.035 }, { cx: 300, cy: 1005, w: 310, h: 340, rot: -0.065 }, { cx: 550, cy: 1025, w: 310, h: 340, rot: 0.035 }, { cx: 795, cy: 985, w: 310, h: 340, rot: 0.07 }],
-              [{ cx: 680, cy: 615, w: 440, h: 435, rot: 0.06 }, { cx: 340, cy: 650, w: 385, h: 395, rot: -0.075 }, { cx: 715, cy: 1005, w: 385, h: 395, rot: -0.045 }, { cx: 360, cy: 1015, w: 420, h: 410, rot: 0.05 }]
+              [{ cx: 345, cy: 590, w: 422, h: 455, rot: -0.06 }, { cx: 735, cy: 610, w: 406, h: 432, rot: 0.06 }, { cx: 360, cy: 1008, w: 412, h: 438, rot: 0.05 }, { cx: 730, cy: 998, w: 422, h: 442, rot: -0.05 }],
+              [{ cx: 475, cy: 600, w: 564, h: 486, rot: -0.035 }, { cx: 300, cy: 1012, w: 318, h: 366, rot: -0.065 }, { cx: 550, cy: 1030, w: 318, h: 366, rot: 0.035 }, { cx: 795, cy: 992, w: 318, h: 366, rot: 0.07 }],
+              [{ cx: 680, cy: 600, w: 452, h: 465, rot: 0.06 }, { cx: 340, cy: 636, w: 396, h: 422, rot: -0.075 }, { cx: 715, cy: 1012, w: 396, h: 422, rot: -0.045 }, { cx: 360, cy: 1020, w: 432, h: 436, rot: 0.05 }]
             ]
           };
           const frames = (polaroidSets[count] || polaroidSets[2])[layoutVariant % (polaroidSets[count] || polaroidSets[2]).length];
           frames.forEach((f, idx) => {
+            const fy = mapPolaroidY(f.cy);
+            const fh = Math.round(f.h * Math.min(1.12, stageScaleY));
             ctx.save();
-            ctx.translate(f.cx, f.cy);
+            ctx.translate(f.cx, fy);
             ctx.rotate(f.rot);
             ctx.shadowColor = 'rgba(84, 42, 114, 0.22)';
             ctx.shadowBlur = 24;
             ctx.shadowOffsetY = 10;
-            drawRoundedRect(ctx, -f.w / 2, -f.h / 2, f.w, f.h, 8);
+            drawRoundedRect(ctx, -f.w / 2, -fh / 2, f.w, fh, 8);
             ctx.fillStyle = '#FFFFFF';
             ctx.fill();
             ctx.shadowBlur = 0;
@@ -5083,15 +5360,15 @@
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Washi tape sticker accent at top of polaroid
-            drawRoundedRect(ctx, -58, -f.h / 2 - 14, 116, 26, 4);
+            // Washi tape sticker accent at top of Polaroid (preserved)
+            drawRoundedRect(ctx, -58, -fh / 2 - 14, 116, 26, 4);
             ctx.fillStyle = 'rgba(156, 106, 222, 0.55)';
             ctx.fill();
 
-            drawSlotMedia(ctx, idx, -f.w / 2 + 20, -f.h / 2 + 20, f.w - 40, f.h - 92, 4, '#EADAF6', '#573274');
+            drawSlotMedia(ctx, idx, -f.w / 2 + 20, -fh / 2 + 20, f.w - 40, fh - 92, 4, '#EADAF6', '#573274');
             if (idx === frames.length - 1) {
               ctx.save();
-              ctx.translate(0, f.h / 2 - 36);
+              ctx.translate(0, fh / 2 - 36);
               drawRoundedRect(ctx, -138, -21, 276, 42, 21);
               ctx.fillStyle = '#F5ECFD';
               ctx.fill();
@@ -5111,7 +5388,7 @@
             ctx.restore();
           });
 
-          drawRoundedRect(ctx, SAFE_X, 1276, INNER_W, 448, 24);
+          drawRoundedRect(ctx, SAFE_X, boxTop, INNER_W, boxH, 24);
           ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
           ctx.fill();
           ctx.strokeStyle = '#B88AD9';
@@ -5121,11 +5398,11 @@
           drawBtsQuoteAndReflection(ctx, {
             entry,
             x: SAFE_X + 36,
-            y: 1372,
-            boxTop: 1276,
-            boxH: 448,
+            y: boxTop + 68,
+            boxTop,
+            boxH,
             maxW: INNER_W - 72,
-            maxBottomY: 1704,
+            maxBottomY: boxBottom - 20,
             inkColor: '#2B1A3A',
             subColor: '#523C66',
             accentColor: '#7C43A6',
@@ -5134,57 +5411,58 @@
         }
 
         ctx.fillStyle = '#4B236A';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, 1814, INNER_W, {
+        drawSafeSingleLine(ctx, namesOrder, W / 2, 1816, INNER_W, {
           align: 'center',
           fontWeight: '800',
           fontSize: 29,
           minFontSize: 20
         });
       } else {
-        // Swim Team theme: crisp lane lines, strong athletic contrast, strict safe margins
+        // Swim Team theme: snug vertical rhythm between top blue bar, photo grid, white content box & bottom blue footer
         ctx.fillStyle = '#EBF7FF';
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
         [150, 345, 540, 735, 930].forEach(lx => {
           ctx.fillRect(lx - 8, 0, 16, H);
           ctx.fillStyle = '#0369A1';
-          ctx.fillRect(lx - 18, 296, 36, 12);
-          ctx.fillRect(lx - 18, H - 158, 36, 12);
+          ctx.fillRect(lx - 18, 260, 36, 12);
+          ctx.fillRect(lx - 18, H - 156, 36, 12);
           ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
         });
 
         ctx.fillStyle = '#0369A1';
-        ctx.fillRect(0, 0, W, 282);
+        ctx.fillRect(0, 0, W, 246);
         ctx.fillStyle = '#38BDF8';
-        ctx.fillRect(0, 282, W, 14);
+        ctx.fillRect(0, 246, W, 12);
+
         drawAvaWatermark(ctx, W, 'rgba(255, 255, 255, 0.68)');
-        drawThreeCircleEmblem(ctx, W / 2, 110, '#FFFFFF', 1.16);
+        drawThreeCircleEmblem(ctx, W / 2, 92, '#FFFFFF', 1.16);
+
         ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 206, INNER_W, {
+        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
           align: 'center',
           fontWeight: '900',
           fontSize: 46,
           minFontSize: 32
         });
         ctx.fillStyle = '#E0F2FE';
-        drawSafeSingleLine(ctx, englishPhrase, W / 2, 254, INNER_W, {
+        drawSafeSingleLine(ctx, englishPhrase, W / 2, 222, INNER_W, {
           align: 'center',
           fontWeight: '700',
           fontSize: 25,
           minFontSize: 18
         });
 
-        // Scoreboard date bar cleanly aligned to SAFE_X
         const stripW = 356;
         const stripX = dateJitterSide === 'left' ? SAFE_X : W - SAFE_X - stripW;
-        drawRoundedRect(ctx, stripX, 316, stripW, 46, 10);
+        drawRoundedRect(ctx, stripX, 274, stripW, 44, 10);
         ctx.fillStyle = '#082F49';
         ctx.fill();
         ctx.strokeStyle = '#38BDF8';
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.fillStyle = '#E0F2FE';
-        drawSafeSingleLine(ctx, shortDateTape, stripX + stripW / 2, 347, stripW - 28, {
+        drawSafeSingleLine(ctx, shortDateTape, stripX + stripW / 2, 304, stripW - 28, {
           align: 'center',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
           fontWeight: '800',
@@ -5193,7 +5471,7 @@
         });
 
         if (textOnlyMode) {
-          drawRoundedRect(ctx, SAFE_X, 386, INNER_W, 1300, 18);
+          drawRoundedRect(ctx, SAFE_X, 336, INNER_W, 1418, 18);
           ctx.fillStyle = '#FFFFFF';
           ctx.fill();
           ctx.strokeStyle = '#0284C7';
@@ -5202,16 +5480,24 @@
           drawBtsQuoteAndReflection(ctx, {
             entry,
             x: SAFE_X + 38,
-            y: 560,
+            y: 520,
+            boxTop: 336,
+            boxH: 1418,
             maxW: INNER_W - 76,
-            maxBottomY: 1550,
+            maxBottomY: 1700,
             inkColor: '#082F49',
             subColor: '#1E5B7D',
             accentColor: '#0284C7',
             pillBg: 'rgba(186, 230, 253, 0.72)'
           });
         } else {
-          const rects = computeRectsForGrid(count, layoutVariant, SAFE_X, 382, INNER_W, 880, 22);
+          const boxH = computeCompactInfoBoxHeight(ctx, entry, INNER_W - 72, false);
+          const footerTop = H - 144;
+          const boxBottom = footerTop - 18;
+          const boxTop = boxBottom - boxH;
+          const photoTop = 334;
+          const photoH = Math.max(760, boxTop - 18 - photoTop);
+          const rects = computeRectsForGrid(count, layoutVariant, SAFE_X, photoTop, INNER_W, photoH, 20);
           rects.forEach((rc, idx) => {
             ctx.fillStyle = '#0284C7';
             drawRoundedRect(ctx, rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10, 20);
@@ -5231,7 +5517,7 @@
             });
           });
 
-          drawRoundedRect(ctx, SAFE_X, 1276, INNER_W, 448, 20);
+          drawRoundedRect(ctx, SAFE_X, boxTop, INNER_W, boxH, 20);
           ctx.fillStyle = '#FFFFFF';
           ctx.fill();
           ctx.strokeStyle = '#0284C7';
@@ -5241,11 +5527,11 @@
           drawBtsQuoteAndReflection(ctx, {
             entry,
             x: SAFE_X + 36,
-            y: 1372,
-            boxTop: 1276,
-            boxH: 448,
+            y: boxTop + 68,
+            boxTop,
+            boxH,
             maxW: INNER_W - 72,
-            maxBottomY: 1704,
+            maxBottomY: boxBottom - 20,
             inkColor: '#082F49',
             subColor: '#1E5B7D',
             accentColor: '#0284C7',
@@ -5266,11 +5552,32 @@
       }
     }
 
+    function renderStoryCanvas() {
+      syncPolaroidSvgHost(storyTheme === 'polaroid');
+      const ctx = storyCanvas.getContext('2d');
+      drawStoryScene(ctx, storyCanvas.width, storyCanvas.height, {
+        includePolaroidBackdrop: false
+      });
+    }
+
+    async function renderExportCanvasMatchingPreview() {
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = storyCanvas.width;
+      exportCanvas.height = storyCanvas.height;
+      const exportCtx = exportCanvas.getContext('2d');
+      const polaroidSvgImg = storyTheme === 'polaroid' ? await loadPolaroidSvgImage() : null;
+      drawStoryScene(exportCtx, exportCanvas.width, exportCanvas.height, {
+        includePolaroidBackdrop: storyTheme === 'polaroid',
+        polaroidSvgImg
+      });
+      return exportCanvas;
+    }
+
     document.querySelectorAll('.story-theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         storyTheme = btn.dataset.storyTheme;
         pickNextSpellWatermark();
-      pickNextMvpPrefix();
+        pickNextMvpPrefix();
         randomizeDateJitter();
         updateStoryControls();
         saveStoryDraft();
@@ -5299,6 +5606,7 @@
       randomizeDateJitter();
       updateBtsLinePreview();
       updateStoryControls();
+      saveStoryDraft();
       renderStoryCanvas();
       showToast('庭禕施法完成！已隨機抽搭');
     });
@@ -5354,16 +5662,15 @@
     });
 
     storyGenerateBtn.addEventListener('click', () => {
-      pickNextSpellWatermark();
-      pickNextMvpPrefix();
-      randomizeDateJitter();
+      saveStoryDraft();
       renderStoryCanvas();
       showToast('已更新 9:16 圖卡');
     });
 
-    storyDownloadBtn.addEventListener('click', () => {
+    storyDownloadBtn.addEventListener('click', async () => {
       renderStoryCanvas();
-      const dataUrl = storyCanvas.toDataURL('image/png');
+      const exportCanvas = await renderExportCanvasMatchingPreview();
+      const dataUrl = exportCanvas.toDataURL('image/png');
       const fallbackWrap = document.getElementById('story-fallback-wrap');
       const fallbackImg = document.getElementById('story-fallback-img');
       if (fallbackImg && fallbackWrap) {
@@ -5379,7 +5686,7 @@
         document.body.removeChild(link);
         showToast('已觸發下載（也可長按下方圖片儲存）');
       };
-      storyCanvas.toBlob(async (blob) => {
+      exportCanvas.toBlob(async (blob) => {
         if (blob && navigator.share && navigator.canShare) {
           const file = new File([blob], `ava-studio-${storyDaySelect.value.toLowerCase()}.png`, { type: 'image/png' });
           if (navigator.canShare({ files: [file] })) {
@@ -5397,21 +5704,6 @@
       const btsText = formatBtsLine(BTS_LINES[activeLineIdx] || BTS_LINES[0]);
       const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
       copyTextFallback(noteText ? `${btsText}\n${noteText}` : btsText, '已複製句子');
-    });
-
-    storyShareBtn.addEventListener('click', () => {
-      renderStoryCanvas();
-      storyCanvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const file = new File([blob], 'ava-studio.png', { type: 'image/png' });
-        try {
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: '9:16 AVA STUDIO', files: [file] });
-          } else {
-            await navigator.share({ title: '9:16 AVA STUDIO' });
-          }
-        } catch (e) {}
-      }, 'image/png');
     });
 
     // Initial render
