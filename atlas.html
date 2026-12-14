@@ -2,542 +2,1325 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ATLAS · Stamp Rally & Pocket Guide (2026.12.16–12.20 SG)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTS THE CITY 'ARIRANG' 全島企劃＆集章總圖鑑 · 2026 SG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arirang: {
+              bg: '#F7F6FA',
+              section: '#EAE4F7',
+              card: '#FFFFFF',
+              border: '#C6BDDD',
+              ink: '#1E1B2E',
+              muted: '#57536B',
+              purple: '#7C5DFA',
+              purpleHover: '#6948EA',
+              purpleDark: '#5335C9',
+              purpleLight: '#EFEAFF',
+              lavenderSoft: '#ECE6FF',
+              lavenderBorder: '#B9A7EE',
+              red: '#B87373',
+              redHover: '#A66161',
+              redDark: '#8E4B4E',
+              redLight: '#F8ECEC',
+              mist: '#ECE6FF',
+              lavender: '#F5F3FF'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #faf7fc;
-      --card: #ffffff;
-      --lavender: #c4b5fd;
-      --lavender-soft: #efeaff;
-      --lavender-deep: #6d599e;
-      --morandi-red: #b5535c;
-      --crimson: #8f2d3b;
-      --crimson-soft: #f9eaec;
-      --ink: #2f2633;
-      --muted: #66596d;
-      --border: #e5dceb;
+    html {
+      scroll-behavior: smooth;
+      background-color: #F7F6FA;
+      color: #1E1B2E;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 14px 14px 40px;
-      background: linear-gradient(170deg, #fbf8fd 0%, #f3ecfa 52%, #f9eff0 100%);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #F7F6FA;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
     }
-    .wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .hero-mist-gradient {
+      background: linear-gradient(180deg, #E7E0FC 0%, #F4F1FA 72%, #F7F6FA 100%);
     }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 2px 2px;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .disclosure-chevron {
+      display: inline-block;
+      transition: transform 0.18s ease;
     }
-    .nav-link {
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--lavender-soft);
-      color: var(--lavender-deep);
-      border: 1px solid #d9cdf7;
-      white-space: nowrap;
-    }
-    .nav-link.red {
-      background: var(--crimson-soft);
-      color: var(--crimson);
-      border-color: #e6c1c6;
-    }
-    .brand {
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      font-weight: 800;
-      color: var(--crimson);
-      text-align: center;
-    }
-    .tip-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--lavender-soft);
-      border: 1px solid #d9cdf7;
-      color: var(--lavender-deep);
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-size: 12px;
-      line-height: 1.4;
-    }
-    .tip-close {
-      background: transparent;
-      border: none;
-      color: var(--lavender-deep);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 2px 6px;
-      line-height: 1;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 6px 18px rgba(109, 89, 158, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      margin: 0;
-    }
-    .count-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--lavender-soft);
-      color: var(--lavender-deep);
-    }
-    .badge.red {
-      background: var(--crimson-soft);
-      color: var(--crimson);
-    }
-    .stamp-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .spot-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 11px;
-      background: #fcfbfe;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .spot-item.done {
-      background: #f5f0ff;
-      border-color: #c8b8f5;
-    }
-    .spot-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .spot-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      cursor: pointer;
-      flex: 1;
-      min-width: 0;
-    }
-    .spot-check input {
-      width: 18px;
-      height: 18px;
-      margin: 2px 0 0;
-      accent-color: var(--lavender-deep);
-      flex-shrink: 0;
-    }
-    .spot-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-    .spot-meta {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .spot-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #f3edf7;
-      color: var(--muted);
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .map-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-decoration: none;
-      background: var(--crimson-soft);
-      color: var(--crimson);
-      border: 1px solid #e6c1c6;
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-    .pill-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .pill-row::-webkit-scrollbar { display: none; }
-    .pill {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: #fbf9fd;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--lavender-soft);
-      border-color: var(--lavender-deep);
-      color: var(--lavender-deep);
-    }
-    details summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      user-select: none;
-    }
-    details summary::-webkit-details-marker { display: none; }
-    .chev {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    details[open] .chev {
+    details[open] > summary .disclosure-chevron {
       transform: rotate(180deg);
     }
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 2px 0;
+    .soft-lav-active {
+      background-color: #ECE6FF !important;
+      color: #4C2EC4 !important;
+      border: 1.5px solid #B5A1EC !important;
+      box-shadow: 0 1px 3px rgba(83, 53, 201, 0.09);
     }
-    .subhead {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--crimson);
-      letter-spacing: 0.04em;
+    .pill-btn-active {
+      background-color: #4C2EC4 !important;
+      color: #FFFFFF !important;
+      border-color: #4C2EC4 !important;
     }
+    .stamp-card-done {
+      background-color: #F3EFFC !important;
+      border-color: #D8CEF2 !important;
+      opacity: 0.78;
+    }
+    .stamp-card-done .stamp-title {
+      text-decoration: line-through;
+      color: #6B6580 !important;
+    }
+    .mrt-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      border-radius: 6px;
+      padding: 2px 6px 2px 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      background-color: #FFFFFF;
+      color: #1E1B2E;
+      border: 1px solid #C6BDDD;
+    }
+    .mrt-code {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 1px 4.5px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+    .mrt-ew, .mrt-cg { background-color: #009645; color: #FFFFFF; }
+    .mrt-ns { background-color: #D42E12; color: #FFFFFF; }
+    .mrt-cc, .mrt-ce { background-color: #FA9E0D; color: #1E1B2E; }
+    .mrt-ne { background-color: #9900AA; color: #FFFFFF; }
+    .mrt-dt { background-color: #005EC4; color: #FFFFFF; }
+    .mrt-te { background-color: #9D5B25; color: #FFFFFF; }
+    .mrt-mono { background-color: #0F766E; color: #FFFFFF; }
+    .mrt-walk { background-color: #475569; color: #FFFFFF; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <a class="nav-link" href="./index.html">← 回手冊</a>
-      <span class="brand">ATLAS</span>
-      <a class="nav-link red" href="./studio.html">限動 →</a>
-    </header>
+<body class="relative min-h-screen text-arirang-ink antialiased selection:bg-arirang-lavenderSoft selection:text-arirang-purpleDark">
 
-    <div class="tip-bar" id="tipBar">
-      <span>勾選狀態會自動保存在本機瀏覽器；每個點位都附精簡地圖標籤。</span>
-      <button type="button" class="tip-close" id="closeTipBtn" aria-label="關閉提示">×</button>
+  <!-- Toast Banner -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] rounded-2xl bg-arirang-ink px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg">
+    <span id="toast-message">已更新</span>
+  </div>
+
+  <!-- Top Subpage Navigation + Compact Header -->
+  <header class="relative z-20 hero-mist-gradient border-b border-arirang-border">
+    <div class="mx-auto max-w-2xl px-3.5 pt-3 pb-3.5 space-y-2.5">
+      <!-- Cross-page Navigation Bar -->
+      <nav aria-label="子頁面導覽" class="flex items-center justify-between gap-2">
+        <a href="./index.html" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-arirang-lavenderBorder bg-white/90 px-3 text-xs font-extrabold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition">
+          <span>←</span>
+          <span>回主手冊</span>
+        </a>
+        <span class="rounded-full border border-[#D92B3A] bg-white px-2.5 py-1 text-[10.5px] font-black tracking-wider text-[#D92B3A]">
+          ARIRANG ATLAS · 2026 SG
+        </span>
+        <a href="./studio.html" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-arirang-border bg-white/90 px-3 text-xs font-extrabold text-arirang-ink hover:bg-arirang-lavenderSoft transition">
+          <span>AVA STUDIO</span>
+          <span>→</span>
+        </a>
+      </nav>
+
+      <!-- Title Card -->
+      <div class="rounded-2xl border-[1.5px] border-[#F0CFD3] bg-[#FFFCFC] p-3.5 sm:p-4 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[10.5px] font-extrabold tracking-[0.14em] text-arirang-muted">BTS THE CITY 'ARIRANG' SINGAPORE</p>
+            <h1 class="mt-0.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">
+              全島企劃＆集章總圖鑑
+              <span class="block text-xs sm:text-sm font-extrabold text-[#C41E3A] mt-0.5">5 大燈光秀 · 15 紅燈地標 · 14 集章 · 五大分區彩蛋 · 路線導航</span>
+            </h1>
+          </div>
+          <div class="shrink-0 rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft px-3 py-1.5 text-right">
+            <div class="text-[10px] font-bold text-arirang-purpleDark">全島集章進度</div>
+            <div id="hero-stamp-counter" class="text-sm font-black text-arirang-ink tabular-nums">0 / 14</div>
+          </div>
+        </div>
+
+        <!-- Dismissible Tip Bar -->
+        <div id="atlas-tip-bar" class="mt-3 flex items-start justify-between gap-2 rounded-xl border border-arirang-lavenderBorder bg-arirang-lavender/85 px-3 py-2 text-[11.5px] font-semibold text-arirang-purpleDark leading-snug">
+          <div>
+            📱 <strong>Weverse Go 集章提醒：</strong>開啟手機 GPS 與藍牙定位，靠近感應點掃碼後務必點擊底部<strong>【領取】</strong>才算完成；勾選狀態與主手冊自動共用同步。
+          </div>
+          <button type="button" id="close-tip-bar-btn" aria-label="關閉提示列" class="shrink-0 rounded-lg px-2 py-0.5 text-xs font-black text-arirang-muted hover:bg-white hover:text-arirang-ink">✕</button>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">數位集章與兌換點</h2>
-        <div class="count-row">
-          <span class="badge" id="stampCount">集章 0 / 5</span>
-          <span class="badge red" id="lootCount">兌換 0 / 2</span>
+  <!-- Sticky Section Jump Navigation -->
+  <nav aria-label="圖鑑區塊導覽" class="sticky top-0 z-40 border-b-2 border-arirang-border bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="mx-auto max-w-2xl px-2 py-1.5">
+      <div class="grid grid-cols-4 gap-1.5">
+        <a href="#onroute-stamps" class="min-h-[42px] flex flex-col items-center justify-center rounded-xl border border-[#D9A7AE] bg-[#FDF4F5] px-1 text-[11px] font-extrabold text-[#7A1C28] hover:opacity-90 transition leading-tight">
+          <span>⭐ 順路必收</span>
+          <span class="text-[9.5px] font-bold opacity-85">集章＋禮物</span>
+        </a>
+        <a href="#full-island-atlas" class="min-h-[42px] flex flex-col items-center justify-center rounded-xl soft-lav-active px-1 text-[11px] font-extrabold leading-tight">
+          <span>🗺️ 全島圖鑑</span>
+          <span class="text-[9.5px] font-bold opacity-85">章/禮/秀/燈</span>
+        </a>
+        <a href="#stamp-missions-section" class="min-h-[42px] flex flex-col items-center justify-center rounded-xl border border-arirang-lavenderBorder bg-white px-1 text-[11px] font-extrabold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition leading-tight">
+          <span>🎯 14集章</span>
+          <span class="text-[9.5px] font-bold opacity-85">打卡進度</span>
+        </a>
+        <a href="#maps-generator" class="min-h-[42px] flex flex-col items-center justify-center rounded-xl border border-arirang-border bg-arirang-bg px-1 text-[11px] font-extrabold text-arirang-ink hover:bg-arirang-lavenderSoft transition leading-tight">
+          <span>🧭 路線導航</span>
+          <span class="text-[9.5px] font-bold opacity-85">快選起訖</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="relative z-10 mx-auto max-w-2xl px-3.5 pt-4 space-y-5">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: ⭐ 順路必收：核心集章＋實體禮物核對             -->
+    <!-- ========================================================= -->
+    <section id="onroute-stamps" class="scroll-mt-[68px] rounded-2xl border-2 border-[#D49AA2] bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB4B9] pb-2.5">
+        <div>
+          <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10px] font-bold text-white">12/16 → 12/19 動線順序 · 核心核對</span>
+          <h2 class="mt-1 text-base sm:text-lg font-black text-[#6B1722]">⭐ 順路必收：核心集章＋實體禮物核對</h2>
+        </div>
+        <span id="onroute-progress-badge" class="rounded-full bg-[#F7E4E6] border border-[#D9A7AE] px-3 py-1 text-xs font-black text-[#6B1722] tabular-nums">0 / 9 完成</span>
+      </div>
+      <p class="text-xs text-arirang-muted leading-relaxed">
+        依 12/16 → 12/19 既定動線排列，一次整合原本 5 大順路集章點與沿途重點實體禮物／聯名兌換；勾選狀態自動同步儲存於共用空間（集齊 5 大核心集章同樣會觸發達標慶祝彈窗）。
+      </p>
+      <div id="onroute-list" class="space-y-2"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: 全島 ARIRANG 企劃總圖鑑（簡化篩選器＋新排序）  -->
+    <!-- ========================================================= -->
+    <section id="full-island-atlas" class="scroll-mt-[68px] space-y-4">
+      <!-- Filter Control Panel -->
+      <div class="rounded-2xl border-2 border-arirang-lavenderBorder bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">全島企劃互動篩選器</span>
+            <h2 class="mt-1 text-base sm:text-lg font-black text-arirang-ink">🗺️ BTS THE CITY 'ARIRANG' 全島總圖鑑</h2>
+          </div>
+          <button type="button" id="reset-filters-btn" class="min-h-[36px] rounded-xl border border-arirang-border bg-arirang-bg px-2.5 text-xs font-bold text-arirang-muted hover:text-arirang-ink transition">
+            ↺ 重設篩選
+          </button>
+        </div>
+
+        <!-- Filter Row 1: Date Pills -->
+        <div class="space-y-1">
+          <div class="text-[10.5px] font-extrabold text-arirang-muted">依行程日期篩選：</div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-date-filter="all" class="date-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink pill-btn-active transition">全部日期</button>
+            <button type="button" data-date-filter="12/16" class="date-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">12/16 抵達</button>
+            <button type="button" data-date-filter="12/17" class="date-filter-btn shrink-0 min-h-[36px] rounded-full border border-[#D9A7AE] bg-[#FDF4F5] px-3 text-xs font-bold text-[#7A1C28] transition">🎤 12/17 演唱會</button>
+            <button type="button" data-date-filter="12/18" class="date-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">12/18 聖淘沙</button>
+            <button type="button" data-date-filter="12/19" class="date-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">12/19 雙館/烏節</button>
+            <button type="button" data-date-filter="12/20" class="date-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">12/20 返程</button>
+          </div>
+        </div>
+
+        <!-- Filter Row 2: Zone Pills -->
+        <div class="space-y-1">
+          <div class="text-[10.5px] font-extrabold text-arirang-muted">依新加坡分區篩選：</div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-zone-filter="all" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink pill-btn-active transition">全島五區</button>
+            <button type="button" data-zone-filter="樟宜" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">樟宜 Jewel</button>
+            <button type="button" data-zone-filter="加冷" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">加冷體育場</button>
+            <button type="button" data-zone-filter="聖淘沙" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">港灣／聖淘沙</button>
+            <button type="button" data-zone-filter="市政區" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">市政區雙館</button>
+            <button type="button" data-zone-filter="烏節武吉士" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">烏節／武吉士／New Bahru</button>
+            <button type="button" data-zone-filter="濱海灣" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">濱海灣／河畔</button>
+          </div>
+        </div>
+
+        <div id="filter-status-bar" class="rounded-xl bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-purpleDark flex items-center justify-between gap-2">
+          <span id="filter-summary-text">目前顯示：全島全部企劃</span>
+          <span id="filter-count-text" class="tabular-nums">共 48 項</span>
+        </div>
+
+        <!-- Contextual Date Route Recommendation Box -->
+        <div id="date-recommend-box" class="hidden rounded-xl border-2 border-[#D9A7AE] bg-[#FFF9FA] p-3 space-y-2">
+          <div class="text-xs font-black text-[#7A1C28]">💡 當日推薦動線與分區建議</div>
+          <p id="date-recommend-text" class="text-[11.5px] text-arirang-ink leading-relaxed"></p>
+          <div id="date-recommend-actions" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <div class="subhead">集章點位</div>
-      <div class="stamp-grid" id="stampList"></div>
-
-      <div class="divider"></div>
-      <div class="subhead">兌換點</div>
-      <div class="stamp-grid" id="lootList"></div>
-    </section>
-
-    <section class="card">
-      <details open>
-        <summary>
-          <span>順路美食 &amp; 口袋名單</span>
-          <span class="chev">▾</span>
-        </summary>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
-          <div class="pill-row" id="regionPills">
-            <button type="button" class="pill active" data-region="all">全部</button>
-            <button type="button" class="pill" data-region="sentosa">聖淘沙 / VivoCity</button>
-            <button type="button" class="pill" data-region="civic">市政區 / 克拉碼頭 / 烏節路</button>
-            <button type="button" class="pill" data-region="bay">濱海灣 / 星耀樟宜</button>
+      <!-- 第 1 位：🎯 14 項全島集章任務（STAMP RALLY） -->
+      <details id="stamp-missions-section" data-atlas-accordion="stamps" class="scroll-mt-[68px] rounded-2xl border-2 border-arirang-lavenderBorder bg-white p-3.5 sm:p-4 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-arirang-purpleDark px-2.5 py-0.5 text-[10.5px] font-bold text-white">STAMP RALLY</span>
+            <h3 class="text-base font-black text-arirang-ink">🎯 14 項全島集章任務（可勾選）</h3>
           </div>
-          <div class="stamp-grid" id="pocketList"></div>
+          <div class="flex items-center gap-2">
+            <span id="stamps-count-badge" class="rounded-full bg-arirang-lavenderSoft px-2.5 py-0.5 text-xs font-bold text-arirang-purpleDark tabular-nums">0 / 14</span>
+            <span class="disclosure-chevron text-xs font-bold text-arirang-purpleDark">▾</span>
+          </div>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-arirang-border space-y-2.5">
+          <!-- Progress Bar -->
+          <div class="rounded-xl bg-arirang-lavender/75 border border-arirang-lavenderBorder p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold text-arirang-purpleDark">
+              <span>全島集章達成率</span>
+              <span id="stamp-progress-label" class="tabular-nums">0 / 14（0%）</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-white border border-arirang-lavenderBorder">
+              <div id="stamp-progress-bar" class="h-full bg-arirang-purple transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div id="stamps-list" class="space-y-2"></div>
         </div>
       </details>
+
+      <!-- 第 2 位：🎁 實體禮物＆聯名兌換總整理（MERCH & PERKS） -->
+      <details id="physical-gifts-section" data-atlas-accordion="gifts" class="scroll-mt-[68px] rounded-2xl border-2 border-[#D49AA2] bg-white p-3.5 sm:p-4 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10.5px] font-bold text-white">MERCH &amp; PERKS</span>
+            <h3 class="text-base font-black text-arirang-ink">🎁 實體禮物＆聯名兌換總整理</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="gifts-count-badge" class="rounded-full bg-[#F7E4E6] border border-[#D9A7AE] px-2.5 py-0.5 text-xs font-bold text-[#6B1722]">9</span>
+            <span class="disclosure-chevron text-xs font-bold text-arirang-purpleDark">▾</span>
+          </div>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-arirang-border space-y-2.5">
+          <div class="rounded-xl bg-[#FFF9FA] border border-[#E6C7CC] p-2.5 text-[11.5px] text-arirang-muted leading-relaxed space-y-1">
+            <div>⚡ <strong>12/16–12/20 實戰提醒：</strong>12/17、12/19、12/20 為演唱會日，Kallang 與 New Bahru 人潮集中，建議錯開散場尖峰；12/16 聖淘沙 Fan Village、Raffles 快閃攤與 Artichoke 檔期開跑，熱門贈品優先鎖定。</div>
+            <div>🕌 <strong>飲食提醒：</strong>CHAGEE、Toast Box、Starbucks、Raffles、ATIPICO、Artichoke 等均<strong>不設清真認證（Halal）</strong>；KFC 與 Jollibee 有清真認證。</div>
+          </div>
+          <div id="gifts-list" class="space-y-2.5"></div>
+        </div>
+      </details>
+
+      <!-- 第 3 位：✨ 5 大夜間燈光與聲光秀（NIGHT SHOWS） -->
+      <details data-atlas-accordion="shows" class="rounded-2xl border-2 border-arirang-border bg-white p-3.5 sm:p-4 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10.5px] font-bold text-white">NIGHT SHOWS</span>
+            <h3 class="text-base font-black text-arirang-ink">✨ 5 大夜間燈光與聲光秀</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="shows-count-badge" class="rounded-full bg-arirang-lavenderSoft px-2.5 py-0.5 text-xs font-bold text-arirang-purpleDark">5</span>
+            <span class="disclosure-chevron text-xs font-bold text-arirang-purpleDark">▾</span>
+          </div>
+        </summary>
+        <div id="shows-list" class="mt-3 pt-3 border-t border-arirang-border space-y-2.5"></div>
+      </details>
+
+      <!-- 第 4 位：🔴 15 大 ARIRANG 紅燈地標（RED LIGHT-UP） -->
+      <details data-atlas-accordion="landmarks" class="rounded-2xl border-2 border-arirang-border bg-white p-3.5 sm:p-4 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-[#D92B3A] px-2.5 py-0.5 text-[10.5px] font-bold text-white">RED LIGHT-UP</span>
+            <h3 class="text-base font-black text-arirang-ink">🔴 15 大 ARIRANG 紅燈地標</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="landmarks-count-badge" class="rounded-full bg-arirang-redLight px-2.5 py-0.5 text-xs font-bold text-arirang-redDark">15</span>
+            <span class="disclosure-chevron text-xs font-bold text-arirang-purpleDark">▾</span>
+          </div>
+        </summary>
+        <div id="landmarks-list" class="mt-3 pt-3 border-t border-arirang-border grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </details>
+
+      <!-- 第 5 位：🎁 五大分區限定彩蛋與體驗（5 ZONES） -->
+      <details data-atlas-accordion="zones" class="rounded-2xl border-2 border-arirang-border bg-white p-3.5 sm:p-4 shadow-sm group">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-[10.5px] font-bold text-white">5 ZONES</span>
+            <h3 class="text-base font-black text-arirang-ink">🎁 五大分區限定彩蛋與體驗</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="zones-count-badge" class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-900">5</span>
+            <span class="disclosure-chevron text-xs font-bold text-arirang-purpleDark">▾</span>
+          </div>
+        </summary>
+        <div id="zones-list" class="mt-3 pt-3 border-t border-arirang-border space-y-2.5"></div>
+      </details>
     </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: 精簡路線導航連結產生器                          -->
+    <!-- ========================================================= -->
+    <section id="maps-generator" class="scroll-mt-[68px] rounded-2xl border-2 border-arirang-border bg-white p-3.5 sm:p-4 shadow-sm space-y-3.5">
+      <div class="border-b border-arirang-border pb-2.5">
+        <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">INSTANT DIRECTIONS</span>
+        <h2 class="mt-1 text-base sm:text-lg font-black text-arirang-ink">🧭 路線導航連結產生器</h2>
+        <p class="mt-0.5 text-xs text-arirang-muted">點選常用景點或自行輸入起訖點，切換交通方式後直接開啟 Google Maps 路線導航。</p>
+      </div>
+
+      <!-- Quick Preset Spot Buttons -->
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-extrabold text-arirang-muted">⚡ 常用企劃景點快選（點選填入目的地）：</div>
+        <div id="preset-spots-wrap" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="space-y-2.5 rounded-xl bg-arirang-bg p-3 border border-arirang-border/70">
+        <div>
+          <label for="map-origin-input" class="block text-[11px] font-extrabold text-arirang-ink mb-1">起點（選填，留空則由 Google Maps 自動抓取目前定位）</label>
+          <div class="flex gap-1.5">
+            <input id="map-origin-input" type="text" placeholder="例如：Travelodge Harbourfront Singapore" class="w-full min-h-[40px] rounded-xl border border-arirang-border bg-white px-3 text-xs font-medium text-arirang-ink focus:border-arirang-purple focus:outline-none" />
+            <button type="button" id="set-hotel-origin-btn" class="shrink-0 min-h-[40px] rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft px-2.5 text-[11px] font-bold text-arirang-purpleDark hover:opacity-90">飯店起點</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="map-dest-input" class="block text-[11px] font-extrabold text-arirang-ink mb-1">目的地（必填）</label>
+          <input id="map-dest-input" type="text" value="Jewel Changi Airport Singapore" placeholder="輸入新加坡景點或英文地址" class="w-full min-h-[40px] rounded-xl border border-arirang-border bg-white px-3 text-xs font-medium text-arirang-ink focus:border-arirang-purple focus:outline-none" />
+        </div>
+
+        <div>
+          <div class="text-[11px] font-extrabold text-arirang-ink mb-1">交通方式（Travel Mode）</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-travel-mode="transit" class="travel-mode-btn min-h-[40px] rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft text-xs font-extrabold text-arirang-purpleDark soft-lav-active transition">🚇 大眾運輸</button>
+            <button type="button" data-travel-mode="walking" class="travel-mode-btn min-h-[40px] rounded-xl border border-arirang-border bg-white text-xs font-bold text-arirang-ink transition">🚶 步行</button>
+            <button type="button" data-travel-mode="driving" class="travel-mode-btn min-h-[40px] rounded-xl border border-arirang-border bg-white text-xs font-bold text-arirang-ink transition">🚕 駕車/Grab</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Launch Button -->
+      <div>
+        <a id="open-dir-map-link" href="https://www.google.com/maps/dir/?api=1&destination=Jewel+Changi+Airport+Singapore&travelmode=transit" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl bg-[#A81C32] px-3 text-xs font-extrabold text-white hover:opacity-90 transition">
+          <span>🧭 開啟 Google Maps 路線導航</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Celebration Modal (5/5 Core On-Route Stamps Completed) -->
+  <div id="celebrate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-arirang-ink/55 backdrop-blur-xs px-4">
+    <div class="w-full max-w-sm rounded-3xl border-2 border-[#D49AA2] bg-white p-5 text-center shadow-2xl space-y-3.5">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FDF4F5] border border-[#E6C7CC] text-3xl">
+        💜
+      </div>
+      <div class="space-y-1">
+        <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10.5px] font-black tracking-wider text-white">5 / 5 MISSION CLEAR</span>
+        <h3 class="text-lg font-black text-arirang-ink pt-1">順路 5 大核心集章全制霸！</h3>
+        <p class="text-xs text-arirang-muted leading-relaxed">
+          太強了！12/16–12/19 動線上的 5 個重點集章站已經全部解鎖完成 ✨<br/>
+          記得確認 Weverse Go 裡的<strong>【領取】</strong>都有按到，CHAGEE 實體兌換禮也別忘了收好！
+        </p>
+      </div>
+      <div class="rounded-2xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-2 text-[11.5px] font-bold text-arirang-purpleDark">
+        🎉 接下來就盡情享受 ARIRANG 紅海與新加坡夜色吧！
+      </div>
+      <button type="button" id="close-celebrate-btn" class="w-full min-h-[44px] rounded-xl bg-arirang-purple text-xs font-extrabold text-white hover:bg-arirang-purpleHover transition">
+        收下祝福，繼續探索 ↗
+      </button>
+    </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "ava_sg_atlas_v1";
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="back-to-top-btn" aria-label="回到頁面頂端" class="fixed right-4 bottom-5 z-40 hidden min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-full border-2 border-arirang-lavenderBorder bg-white/95 px-3.5 text-xs font-black text-arirang-purpleDark shadow-lg backdrop-blur-md hover:bg-arirang-lavenderSoft transition">
+    <span>↑</span>
+    <span>TOP</span>
+  </button>
 
-    const STAMPS = [
+  <footer class="relative z-10 mx-auto max-w-2xl px-4 pt-8 pb-4 text-center">
+    <p class="text-[11px] font-semibold tracking-[0.14em] text-arirang-muted/85">Made by Ava &nbsp;·&nbsp; 2026 SG Atlas</p>
+  </footer>
+
+  <script type="module">
+    const SHARED_STORAGE_KEY = 'bts_sg_2026_arirang_v11_shared';
+    const ATLAS_UI_KEY = 'bts_sg_2026_atlas_ui_v1';
+
+    // Core 5 stamp IDs (preserves the 5/5 celebration modal trigger)
+    const CORE_FIVE_STAMP_IDS = ['st_09', 'st_37', 'st_20', 'st_13', 'st_19'];
+
+    // Data: 9 On-Route Core Stamps + Physical Gifts / Collabs (ordered 12/16 -> 12/19)
+    const ONROUTE_CHECKLIST = [
       {
-        id: "st-jewel",
-        name: "Jewel Changi Airport",
-        area: "星耀樟宜",
-        window: "12/16 – 12/20",
-        transit: "MRT Changi Airport",
-        map: "https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore"
+        checkId: 'st_09',
+        code: '#09',
+        title: '樟宜 Jewel 4F 北側迎賓體驗（ActionCity Café 與 DJI 之間）',
+        day: '12/16',
+        zone: '樟宜',
+        type: '核心集章 · 數位章（Weverse Go）',
+        query: 'Jewel Changi Airport Singapore'
       },
       {
-        id: "st-orchard",
-        name: "Orchard Central · POP-UP",
-        area: "烏節路",
-        window: "12/16 – 12/20",
-        transit: "MRT Somerset",
-        map: "https://www.google.com/maps/search/?api=1&query=Orchard+Central+Singapore"
+        checkId: 'onroute_gift_1216',
+        code: '限定卡＋餐飲',
+        title: '樟宜 SimplyGo 交通卡 ＆ Starbucks / Toast Box 聯名餐',
+        day: '12/16',
+        zone: '樟宜',
+        type: '實體禮物／聯名兌換',
+        query: 'Jewel Changi Airport Singapore'
       },
       {
-        id: "st-museum",
-        name: "National Museum of Singapore",
-        area: "市政區",
-        window: "12/16 – 12/20",
-        transit: "MRT Bras Basah",
-        map: "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Singapore"
+        checkId: 'st_37',
+        code: '#37',
+        title: '新加坡國家體育場 Feel Alive Zone（河濱步道／會場外圍）',
+        day: '12/17',
+        zone: '加冷',
+        type: '核心集章 · 數位章（12:00–20:00）',
+        query: 'National Stadium Singapore'
       },
       {
-        id: "st-gallery",
-        name: "National Gallery Singapore",
-        area: "市政區",
-        window: "12/16 – 12/20",
-        transit: "MRT City Hall",
-        map: "https://www.google.com/maps/search/?api=1&query=National+Gallery+Singapore"
+        checkId: 'onroute_gift_1217',
+        code: '貼紙＋KFC',
+        title: '加冷 The Kallang 預約貼紙組 ＆ KFC 聯名套餐',
+        day: '12/17',
+        zone: '加冷',
+        type: '實體禮物／聯名兌換',
+        query: 'Kallang Wave Mall Singapore'
       },
       {
-        id: "st-palawan",
-        name: "Sentosa Palawan Beach",
-        area: "聖淘沙",
-        window: "12/16 – 12/20",
-        transit: "Sentosa Express Beach",
-        map: "https://www.google.com/maps/search/?api=1&query=Palawan+Beach+Sentosa+Singapore"
+        checkId: 'st_20',
+        code: '#20 / #45',
+        title: '聖淘沙名勝世界會議中心 POP-UP ＆ Fan Village',
+        day: '12/18',
+        zone: '聖淘沙',
+        type: '核心集章 · 數位章＋周邊體驗',
+        query: 'Resorts World Convention Centre Singapore'
+      },
+      {
+        checkId: 'onroute_gift_1218',
+        code: '滿額＋CHAGEE',
+        title: '聖淘沙 Fan Village 滿額禮 ＆ CHAGEE 聯名套組',
+        day: '12/18',
+        zone: '聖淘沙',
+        type: '實體禮物／聯名兌換',
+        query: 'Resorts World Convention Centre Singapore'
+      },
+      {
+        checkId: 'st_13',
+        code: '#13 / #28',
+        title: 'New Bahru（Kim Yam Rd 文創聚落）',
+        day: '12/19',
+        zone: '烏節武吉士',
+        type: '核心集章 · 數位章 #13 ＋ DIY 實體章 #28',
+        query: 'New Bahru Singapore'
+      },
+      {
+        checkId: 'onroute_gift_1219_nb',
+        code: '杯墊＋披薩',
+        title: 'New Bahru ATIPICO 獨家杯墊 ＆ Artichoke 聯名披薩貼紙',
+        day: '12/19',
+        zone: '烏節武吉士',
+        type: '實體禮物／聯名兌換',
+        query: 'New Bahru Singapore'
+      },
+      {
+        checkId: 'st_19',
+        code: '#19 ＋ 滿額禮',
+        title: '國家博物館 Dance Mirror ＆ 烏節路 Far East Malls 滿額禮／CHAGEE',
+        day: '12/19',
+        zone: '市政區',
+        type: '核心集章 #19 ＋ 烏節路滿額兌換',
+        query: 'National Museum of Singapore'
       }
     ];
 
-    const LOOTS = [
+    // Contextual Date Route Recommendations
+    const DATE_RECOMMENDATIONS = {
+      '12/16': {
+        text: '抵達首日先在樟宜 Jewel 拿 #09 迎賓章、買 SimplyGo 交通卡與 Starbucks/Toast Box 聯名餐；若入住港灣飯店後還有體力，可順探聖淘沙 Fan Village 首日開跑檔期。',
+        zones: [
+          { zone: '樟宜', label: '套用「樟宜 Jewel」' },
+          { zone: '聖淘沙', label: '套用「港灣／聖淘沙」' }
+        ]
+      },
+      '12/17': {
+        text: '演唱會主場日聚焦加冷區！開唱前先到 Feel Alive Zone 收 #37 數位章與 The Kallang 預約貼紙，並錯開散場尖峰吃 KFC 聯名餐；若提早出門也可順拍濱海灣紅燈地標。',
+        zones: [
+          { zone: '加冷', label: '套用「加冷體育場」' },
+          { zone: '濱海灣', label: '套用「濱海灣／河畔」' }
+        ]
+      },
+      '12/18': {
+        text: '全天主攻港灣／聖淘沙（POP-UP #20、Fan Village #45 滿額禮與 CHAGEE 套組）；傍晚回市區後可銜接市政區國家博物館外牆紅光秀與 Random Play Dance。',
+        zones: [
+          { zone: '聖淘沙', label: '套用「港灣／聖淘沙」' },
+          { zone: '市政區', label: '套用「市政區雙館」' }
+        ]
+      },
+      '12/19': {
+        text: '白天跑 New Bahru（#13 / #28 印章＋ATIPICO/Artichoke 聯名）與烏節路（CHAGEE、Far East Malls 滿額禮），傍晚轉進市政區雙館看展與夜間紅光秀。',
+        zones: [
+          { zone: '烏節武吉士', label: '套用「烏節／武吉士／New Bahru」' },
+          { zone: '市政區', label: '套用「市政區雙館」' }
+        ]
+      },
+      '12/20': {
+        text: '返程日建議在樟宜機場與 Jewel 做最後補漏（#02 抵達／出境大廳打卡柱、#09 迎賓點、T2 CHAGEE 實體集章卡與 SimplyGo 卡確認）。',
+        zones: [
+          { zone: '樟宜', label: '套用「樟宜 Jewel」' }
+        ]
+      }
+    };
+
+    // Data: 5 Night Shows
+    const NIGHT_SHOWS = [
       {
-        id: "lt-orchard",
-        name: "Orchard Central 兌換櫃檯",
-        area: "烏節路",
-        window: "12/16 – 12/20",
-        transit: "MRT Somerset",
-        map: "https://www.google.com/maps/search/?api=1&query=Orchard+Central+Singapore"
+        id: 'show_1',
+        title: '1. 星耀樟宜 Jewel 雨漩渦聲光音樂秀',
+        venue: 'Jewel Changi Airport（Shiseido Forest Valley）',
+        time: '每日 20:00、21:00（週末加開 22:00）',
+        days: ['12/16', '12/20'],
+        zone: '樟宜',
+        onRoute: true,
+        note: '12/16 抵達首晚建議看 20:00 場，室內全遮蔽不受雨天影響。',
+        query: 'Jewel Changi Airport Singapore'
       },
       {
-        id: "lt-stadium",
-        name: "Singapore National Stadium 周邊點",
-        area: "加冷",
-        window: "12/17 演唱會順路",
-        transit: "MRT Stadium",
-        map: "https://www.google.com/maps/search/?api=1&query=Singapore+National+Stadium"
+        id: 'show_2',
+        title: '2. 新加坡國家體育場屋頂 ARIRANG 主題燈光',
+        venue: 'National Stadium（Singapore Sports Hub）',
+        time: '19:30–23:30（演唱會日散場後補拍最佳）',
+        days: ['12/17'],
+        zone: '加冷',
+        onRoute: true,
+        note: '12/17 19:00 開唱人在場內，散場往 Kallang Wave Mall 方向抬頭即可拍到全景。',
+        query: 'National Stadium Singapore'
+      },
+      {
+        id: 'show_3',
+        title: '3. 巴拉灣海灘無人機燈光秀 ＆ Rave 派對',
+        venue: 'Palawan Beach, Sentosa',
+        time: '晚間場次（需持票入場，不可退票）',
+        days: ['12/18', '12/19'],
+        zone: '聖淘沙',
+        onRoute: true,
+        note: '搭聖淘沙單軌至 Beach 站步行可達；若遇雨依主辦現場公告調整。',
+        query: 'Palawan Beach Sentosa'
+      },
+      {
+        id: 'show_4',
+        title: '4. 新加坡國家博物館外牆紅光秀 ＆ 建築光雕',
+        venue: 'National Museum of Singapore（Front Lawn）',
+        time: '19:30–00:00（12/18 19:30–21:30 含 Random Play Dance）',
+        days: ['12/18', '12/19'],
+        zone: '市政區',
+        onRoute: true,
+        note: '免費戶外觀賞；12/19 傍晚與 POP-UP 梯次無縫銜接。',
+        query: 'National Museum of Singapore'
+      },
+      {
+        id: 'show_5',
+        title: '5. 市政區歷史建築群（國家美術館／維多利亞劇院）夜間光影',
+        venue: 'National Gallery Singapore ＆ Civic District',
+        time: '19:30–00:00',
+        days: ['12/18', '12/19'],
+        zone: '市政區',
+        onRoute: true,
+        note: '沿 St Andrew’s Rd 至政府大廈草場（Padang）步行串拍。',
+        query: 'National Gallery Singapore'
       }
     ];
 
-    const POCKETS = [
+    // Data: 14 Island-wide Stamp Missions
+    const STAMP_MISSIONS = [
+      { id: 'st_09', code: '#09', title: '樟宜 Jewel 4F 北側觀景台迎賓體驗', place: 'Jewel Changi Airport 4F（ActionCity Café 與 DJI 間）', zone: '樟宜', days: ['12/16', '12/20'], kind: '數位章', onRoute: true, query: 'Jewel Changi Airport Singapore' },
+      { id: 'st_02', code: '#02', title: '樟宜機場 T2／T3 抵達大廳主題打卡柱', place: 'Changi Airport Terminal 2 / 3 Public Area', zone: '樟宜', days: ['12/16', '12/20'], kind: '數位章', onRoute: true, query: 'Singapore Changi Airport Terminal 2' },
+      { id: 'st_37', code: '#37', title: '國家體育場 Feel Alive Zone 演唱會主場章', place: 'Singapore Sports Hub / Stadium Riverside', zone: '加冷', days: ['12/17'], kind: '數位章', onRoute: true, query: 'National Stadium Singapore' },
+      { id: 'st_38', code: '#38', title: 'Kallang Wave Mall 應援應答互動點', place: 'Kallang Wave Mall 1F Atrium', zone: '加冷', days: ['12/17'], kind: '數位章', onRoute: true, query: 'Kallang Wave Mall Singapore' },
+      { id: 'st_20', code: '#20', title: '名勝世界會議中心 POP-UP 展區章', place: 'Resorts World Convention Centre, Sentosa', zone: '聖淘沙', days: ['12/18'], kind: '數位章', onRoute: true, query: 'Resorts World Convention Centre Singapore' },
+      { id: 'st_45', code: '#45', title: '聖淘沙 Fan Village ＆ 感官體驗區', place: 'Sentosa Sensoryscape / Beach Station', zone: '聖淘沙', days: ['12/18'], kind: '數位章', onRoute: true, query: 'Sentosa Sensoryscape Singapore' },
+      { id: 'st_46', code: '#46', title: 'VivoCity 怡豐城港灣轉乘節點', place: 'VivoCity L1 / L3 Sentosa Express Lobby', zone: '聖淘沙', days: ['12/18'], kind: '數位章', onRoute: true, query: 'VivoCity Singapore' },
+      { id: 'st_19', code: '#19', title: '國家博物館 Dance Mirror 鏡面互動區', place: 'National Museum of Singapore（Stamford Gallery L1）', zone: '市政區', days: ['12/18', '12/19'], kind: '數位章', onRoute: true, query: 'National Museum of Singapore' },
+      { id: 'st_21', code: '#21', title: '國家美術館 Pop after Pop: ARIRANG Art Trail', place: 'National Gallery Singapore（19:00 前展廳）', zone: '市政區', days: ['12/19'], kind: '數位章', onRoute: true, query: 'National Gallery Singapore' },
+      { id: 'st_13', code: '#13', title: 'New Bahru 文創聚落數位感應點', place: 'New Bahru（46 & 58 Kim Yam Rd）', zone: '烏節武吉士', days: ['12/19'], kind: '數位章', onRoute: true, query: 'New Bahru Singapore' },
+      { id: 'st_28', code: '#28', title: 'New Bahru 實體 DIY 紀念套色印章', place: 'New Bahru 活動快閃服務台', zone: '烏節武吉士', days: ['12/19'], kind: '實體章', onRoute: true, query: 'New Bahru Singapore' },
+      { id: 'st_31', code: '#31', title: 'Orchard Gateway ＆ CHAGEE 實體集章卡任務', place: 'Orchard Gateway / Orchard Central', zone: '烏節武吉士', days: ['12/19'], kind: '實體＋數位', onRoute: true, query: 'Orchard Gateway Singapore' },
+      { id: 'st_33', code: '#33', title: '武吉士 Bugis Junction 室內連通廣場站', place: 'Bugis Junction / Bugis+', zone: '烏節武吉士', days: ['12/19'], kind: '數位章', onRoute: true, query: 'Bugis Junction Singapore' },
+      { id: 'st_40', code: '#40', title: '濱海灣金沙海濱長廊／螺旋橋觀景章', place: 'Marina Bay Waterfront Promenade / Helix Bridge', zone: '濱海灣', days: ['12/18', '12/19'], kind: '數位章', onRoute: false, query: 'Helix Bridge Singapore' }
+    ];
+
+    // Data: 15 Red Light-Up Landmarks
+    const RED_LANDMARKS = [
+      { id: 'rl_01', num: '01', name: '星耀樟宜 Jewel 雨漩渦與玻璃穹頂', zone: '樟宜', days: ['12/16', '12/20'], time: '19:30–00:00', onRoute: true, query: 'Jewel Changi Airport Singapore' },
+      { id: 'rl_02', num: '02', name: '新加坡國家體育場（National Stadium）', zone: '加冷', days: ['12/17'], time: '19:30–23:30', onRoute: true, query: 'National Stadium Singapore' },
+      { id: 'rl_03', num: '03', name: '新加坡國家博物館（National Museum）', zone: '市政區', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: true, query: 'National Museum of Singapore' },
+      { id: 'rl_04', num: '04', name: '新加坡國家美術館（National Gallery）', zone: '市政區', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: true, query: 'National Gallery Singapore' },
+      { id: 'rl_05', num: '05', name: '維多利亞劇院及音樂會堂（Victoria Theatre）', zone: '市政區', days: ['12/19'], time: '19:30–00:00', onRoute: true, query: 'Victoria Theatre and Concert Hall Singapore' },
+      { id: 'rl_06', num: '06', name: '舊國會大廈藝術之家（The Arts House）', zone: '市政區', days: ['12/19'], time: '19:30–00:00', onRoute: true, query: 'The Arts House Singapore' },
+      { id: 'rl_07', num: '07', name: '亞洲文明博物館（Asian Civilisations Museum）', zone: '市政區', days: ['12/19'], time: '19:30–00:00', onRoute: false, query: 'Asian Civilisations Museum Singapore' },
+      { id: 'rl_08', num: '08', name: '聖淘沙感官景觀（Sentosa Sensoryscape）', zone: '聖淘沙', days: ['12/18'], time: '19:30–23:30', onRoute: true, query: 'Sentosa Sensoryscape Singapore' },
+      { id: 'rl_09', num: '09', name: '巴拉灣海灘塔樓與吊橋（Palawan Beach）', zone: '聖淘沙', days: ['12/18'], time: '19:30–23:00', onRoute: true, query: 'Palawan Beach Sentosa' },
+      { id: 'rl_10', num: '10', name: 'Orchard Gateway 跨街玻璃天橋', zone: '烏節武吉士', days: ['12/19'], time: '19:00–23:30', onRoute: true, query: 'Orchard Gateway Singapore' },
+      { id: 'rl_11', num: '11', name: '雙螺旋橋（The Helix Bridge）', zone: '濱海灣', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: false, query: 'Helix Bridge Singapore' },
+      { id: 'rl_12', num: '12', name: '新加坡摩天觀景輪（Singapore Flyer）', zone: '濱海灣', days: ['12/17', '12/19'], time: '19:30–00:00', onRoute: false, query: 'Singapore Flyer' },
+      { id: 'rl_13', num: '13', name: '濱海灣金沙藝術科學博物館（ArtScience Museum）', zone: '濱海灣', days: ['12/19'], time: '19:30–00:00', onRoute: false, query: 'ArtScience Museum Singapore' },
+      { id: 'rl_14', num: '14', name: '濱海藝術中心（Esplanade – Theatres on the Bay）', zone: '濱海灣', days: ['12/19'], time: '19:30–00:00', onRoute: false, query: 'Esplanade Theatres on the Bay Singapore' },
+      { id: 'rl_15', num: '15', name: '克拉碼頭 Read Bridge ＆ 河畔倉庫群', zone: '濱海灣', days: ['12/19'], time: '19:30–00:00', onRoute: false, query: 'Read Bridge Clarke Quay Singapore' }
+    ];
+
+    // Data: Physical Gifts, Merch & Collabs
+    const PHYSICAL_GIFTS = [
       {
-        region: "sentosa",
-        name: "VivoCity 順路補給",
-        note: "住宿 Travelodge Harbourfront 對面，往返聖淘沙與環球影城必經。",
-        transit: "MRT HarbourFront",
-        map: "https://www.google.com/maps/search/?api=1&query=VivoCity+Singapore"
+        id: 'pg_kallang_sticker',
+        title: 'The Kallang Feel Alive Zone 限定貼紙組',
+        zone: '加冷',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '免消費 · 需 App 註冊與預約時段',
+        priceOrRule: '限量發放（活動至 12/22）',
+        location: 'Stadium Riverside Walk',
+        notes: '需先下載「The Kallang App」免費註冊成為 The Kallang Kaki 會員並預約時段前往領取。12/17、12/19、12/20 演唱會日建議錯開散場尖峰。',
+        query: 'National Stadium Singapore'
       },
       {
-        region: "sentosa",
-        name: "Universal Studios Singapore",
-        note: "12/18 10:00–21:00，入園後不可重複進出；留意天候暫停公告。",
-        transit: "Sentosa Express Waterfront",
-        map: "https://www.google.com/maps/search/?api=1&query=Universal+Studios+Singapore"
+        id: 'pg_kfc',
+        title: 'KFC 聯名套餐（Purple Meal / Buddy Meal / 12/16 Purple Hour）',
+        zone: '加冷',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '點餐取得 · 12/16 派對需提前購票',
+        priceOrRule: 'Purple Meal S$11.95（送 V 盲袋隨機小卡 1 張）／Buddy Meal S$18.95（2 張明信片＋1 獨家收藏品）／12/16 Kallang Purple Hour 派對 S$29.90（限 18+ 需提前購票）',
+        location: 'KFC 全島門市（12/16 派對限 KFC Kallang）',
+        notes: '套餐與贈品售完即止；KFC 有清真認證（Halal）。演唱會日建議避開散場人潮尖峰。',
+        query: 'Kallang Wave Mall Singapore'
       },
       {
-        region: "civic",
-        name: "松發肉骨茶（克拉碼頭）",
-        note: "不辣胡椒湯底友善同行口味，逛完市政區可順路吃。",
-        transit: "MRT Clarke Quay",
-        map: "https://www.google.com/maps/search/?api=1&query=Song+Fa+Bak+Kut+Teh+New+Bridge+Road+Singapore"
+        id: 'pg_simplygo',
+        title: 'SimplyGo BTS THE CITY 限定交通卡',
+        zone: '樟宜',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '直接購買 · 卡面限量發行',
+        priceOrRule: 'S$10（含 S$5 儲值金），數量有限',
+        location: '樟宜 T2/T3 SimplyGo 售票機＋13 指定站 SMRT 乘客服務中心（含 Harbourfront、Kallang、Stadium、City Hall、Orchard、Somerset、Marina Bay 等）',
+        notes: '可直接購買，不需預約；看到有貨建議及早入手。',
+        query: 'HarbourFront MRT Station Singapore'
       },
       {
-        region: "civic",
-        name: "JUMBO Seafood（克拉碼頭）",
-        note: "多人分食方便，建議依當日排隊狀況決定是否入座。",
-        transit: "MRT Clarke Quay",
-        map: "https://www.google.com/maps/search/?api=1&query=JUMBO+Seafood+Riverside+Point+Singapore"
+        id: 'pg_rws_fanvillage',
+        title: '聖淘沙名勝世界 Fan Village 滿額禮／主題禮盒',
+        zone: '聖淘沙',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '消費滿額／套票兌換 · 需持有效門票或套票',
+        priceOrRule: '12/16–12/22（11:00–22:00）：Visa 刷卡滿 S$35 換限量周邊；指定攤位消費達標或指定套票換獨家主題禮盒（換完為止）',
+        location: 'Resorts World Convention Centre（聖淘沙名勝世界）',
+        notes: '12/16 開跑首日熱門贈品建議優先鎖定；POP-UP 採先到先得，留意 Weverse 預約與入場安排。',
+        query: 'Resorts World Convention Centre Singapore'
       },
       {
-        region: "civic",
-        name: "New Bahru 選物與散步",
-        note: "12/16–12/20 區間內可與烏節路或克拉碼頭串聯。",
-        transit: "MRT Fort Canning",
-        map: "https://www.google.com/maps/search/?api=1&query=New+Bahru+Singapore"
+        id: 'pg_chagee',
+        title: 'CHAGEE 霸王茶姬聯名套組',
+        zone: '烏節武吉士',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '點指定大杯鮮奶茶套組取得',
+        priceOrRule: '杯套組 S$11.80 起／絲巾組 S$19.90 起／迷你扇子掛件組 S$20.90 起；每人每日限購 5 套，售完即止，周邊不單賣',
+        location: '全島門市（24H 門市 09:00 開賣；RWS WEAVE、樟宜 T2、Pagoda House 價格可能略有不同；特別體驗區含樟宜 T2、Orchardgateway、Gardens by the Bay）',
+        notes: '線上自取需出餐後 2 小時內取走；Gardens by the Bay 特別體驗區 17:30 後需持入園門票；無清真認證（Halal）。',
+        query: 'Orchard Gateway Singapore'
       },
       {
-        region: "bay",
-        name: "Gardens by the Bay",
-        note: "傍晚散步銜接夜間燈光，避開正午曝曬。",
-        transit: "MRT Bayfront",
-        map: "https://www.google.com/maps/search/?api=1&query=Gardens+by+the+Bay+Singapore"
+        id: 'pg_fareast',
+        title: 'Far East Malls 滿額禮＋Orchard Central 免費明信片',
+        zone: '烏節武吉士',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: 'shopFarEast App 上傳發票領券兌換／免消費蓋章領卡',
+        priceOrRule: '單筆滿 S$60 送限定絲巾（Twilly）1 條；當日最多 2 張發票累計滿 S$180 送限定絲巾 1 條＋限定手拿包 1 個（換完為止）；Orchard Central 1F 免消費領明信片＋蓋章',
+        location: '消費：Orchard Central、Clarke Quay Central、One Holland Village、Square 2、West Coast Plaza；兌換（11:00–21:00）：Orchard Central 1F Uniqlo 前或 Clarke Quay Central 櫃檯',
+        notes: '需於 shopFarEast App 上傳發票領券後再至指定櫃檯兌換。',
+        query: 'Orchard Central Singapore'
       },
       {
-        region: "bay",
-        name: "Jewel Changi 雨漩渦",
-        note: "抵達或返程預留時間拍照與集章。",
-        transit: "MRT Changi Airport",
-        map: "https://www.google.com/maps/search/?api=1&query=Jewel+Changi+Airport+Singapore"
+        id: 'pg_newbahru_food',
+        title: 'New Bahru（ATIPICO ROOM #15 & Artichoke）聯名贈品',
+        zone: '烏節武吉士',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '點餐取得 · Artichoke 建議提前訂位',
+        priceOrRule: 'ATIPICO 每點 1 杯飲料送獨家杯墊 1 枚（12/16–12/31 第二波款式，送完止）；Artichoke 12/16–12/23 限量 BTS THE CITY Pizza Plate（S$28++，僅堂食）送貼紙 1 張',
+        location: 'New Bahru 金炎路（ATIPICO 週二～日 09:00–18:00；Artichoke 週二 17:30–22:00、週三～日 11:00–22:00）',
+        notes: '12/19 演唱會日 New Bahru 人潮集中，Artichoke 強烈建議官網提前訂位；兩家皆無清真認證（Halal）。',
+        query: 'New Bahru Singapore'
+      },
+      {
+        id: 'pg_raffles',
+        title: 'Raffles Singapore（Long Bar）聯名特調贈品',
+        zone: '市政區',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: false,
+        method: '點餐取得 · 12/16–12/23 檔期',
+        priceOrRule: '點 ARIRANG Sling 或無酒精 ARIRANG Sling Zero（各 S$44++，至 12/23）送限量行李貼紙 1 套＋BTS 杯墊 1 個（限量贈完止）',
+        location: 'Raffles Singapore Long Bar（僅現場到訪；Courtyard 12/16–12/23 設快閃攤與歌單）',
+        notes: '12/16 起快閃攤同步啟動，熱門贈品建議優先鎖定；無清真認證（Halal）。',
+        query: 'Raffles Hotel Singapore'
+      },
+      {
+        id: 'pg_sbux_toastbox',
+        title: 'Starbucks 星巴克 & Toast Box 吐司工坊聯名套餐',
+        zone: '樟宜',
+        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        onRoute: true,
+        method: '點聯名套餐取得（售完即止）',
+        priceOrRule: 'Starbucks 套組（S$19.90）含草莓咖啡星冰樂＋可重複使用吸管隨行杯、杯袋、吊飾；Toast Box 套餐（S$8.80）含紅色咖椰吐司套餐＋BTS THE CITY 貼紙 1 組',
+        location: '全島門市（Starbucks 限店內點單含手機點單，Jewel 設有特別主題店）',
+        notes: '兩者皆為限量售完即止，且皆無清真認證（Halal）。',
+        query: 'Jewel Changi Airport Singapore'
       }
     ];
 
-    function loadChecked() {
+    // Data: 5 Zone Easter Eggs
+    const ZONE_EGGS = [
+      {
+        id: 'zone_1',
+        zone: '樟宜',
+        badge: 'ZONE 01 · 樟宜機場／Jewel',
+        mrt: '<span class="mrt-badge">🚇 <span class="mrt-code mrt-cg">CG2</span> Changi Airport</span>',
+        days: ['12/16', '12/20'],
+        onRoute: true,
+        items: [
+          'T2/T3 指定 SimplyGo 售票機與 SMRT 櫃檯限量販售 ARIRANG 主題 EZ-Link 聯名卡（12/8–12/31）。',
+          'T2 出境大廳 CHAGEE 門市可領取實體集章卡；Jewel 4F 寶可夢中心順買新加坡限定周邊。'
+        ],
+        query: 'Jewel Changi Airport Singapore'
+      },
+      {
+        id: 'zone_2',
+        zone: '加冷',
+        badge: 'ZONE 02 · 加冷／國家體育場',
+        mrt: '<span class="mrt-badge">🚇 <span class="mrt-code mrt-cc">CC6</span> Stadium</span>',
+        days: ['12/17'],
+        onRoute: true,
+        items: [
+          'Feel Alive Zone 戶外應援旗海與主題拍照背板（12:00–20:00 開放）。',
+          'Kallang Wave Mall 商場廣播輪播 BTS 歌單，餐飲店家出示演唱會票根享指定優惠。'
+        ],
+        query: 'National Stadium Singapore'
+      },
+      {
+        id: 'zone_3',
+        zone: '聖淘沙',
+        badge: 'ZONE 03 · 港灣／聖淘沙',
+        mrt: '<span class="mrt-badge">🚇 <span class="mrt-code mrt-ne">NE1</span><span class="mrt-code mrt-cc">CC29</span> HarbourFront → <span class="mrt-code mrt-mono">單軌</span></span>',
+        days: ['12/18'],
+        onRoute: true,
+        items: [
+          '聖淘沙捷運（Sentosa Express）限定主題車廂彩繪與站體音樂廣播。',
+          '名勝世界會議中心 POP-UP 展場＋Fan Village 戶外主題裝置與沙灘派對互動手環。'
+        ],
+        query: 'Resorts World Sentosa Singapore'
+      },
+      {
+        id: 'zone_4',
+        zone: '市政區',
+        badge: 'ZONE 04 · 市政區雙館（國美館＋國博館）',
+        mrt: '<span class="mrt-badge">🚇 <span class="mrt-code mrt-ew">EW13</span><span class="mrt-code mrt-ns">NS25</span> City Hall</span>',
+        days: ['12/18', '12/19'],
+        onRoute: true,
+        items: [
+          '國家博物館 Stamford Gallery L1「Dance Mirror」互動鏡面螢幕＋留言卡牆（10:00–19:00 免費免預約）。',
+          '國家美術館《Pop after Pop: ARIRANG Art Trail》自助導覽路線（19:00 閉館）與夜間 Gallery Rave。'
+        ],
+        query: 'National Gallery Singapore'
+      },
+      {
+        id: 'zone_5',
+        zone: '烏節武吉士',
+        badge: 'ZONE 05 · 烏節路／武吉士／New Bahru',
+        mrt: '<span class="mrt-badge">🚇 <span class="mrt-code mrt-ns">NS23</span> Somerset / <span class="mrt-code mrt-dt">DT20</span> Fort Canning</span>',
+        days: ['12/19'],
+        onRoute: true,
+        items: [
+          'New Bahru 專屬實體 DIY 印章台與在地選物店限定貼紙／杯套彩蛋。',
+          'Orchard Gateway 節慶留言牆與指定 CHAGEE 門市限量主題杯套、集章兌換禮。'
+        ],
+        query: 'New Bahru Singapore'
+      }
+    ];
+
+    // Quick Preset Destinations for Directions Builder
+    const PRESET_SPOTS = [
+      { label: 'Jewel 樟宜', dest: 'Jewel Changi Airport Singapore' },
+      { label: '國家體育場', dest: 'National Stadium Singapore' },
+      { label: '聖淘沙名勝世界', dest: 'Resorts World Convention Centre Singapore' },
+      { label: '環球影城 USS', dest: 'Universal Studios Singapore' },
+      { label: '巴拉灣海灘', dest: 'Palawan Beach Sentosa' },
+      { label: '國家美術館', dest: 'National Gallery Singapore' },
+      { label: '國家博物館', dest: 'National Museum of Singapore' },
+      { label: 'New Bahru', dest: 'New Bahru Singapore' },
+      { label: 'Orchard Gateway', dest: 'Orchard Gateway Singapore' },
+      { label: '武吉士 Bugis', dest: 'Bugis Junction Singapore' }
+    ];
+
+    // State
+    let sharedState = { stampChecks: {}, concertChecks: {}, etrsChecks: {}, wishes: [] };
+    let uiState = { tipDismissed: false, dateFilter: 'all', zoneFilter: 'all', travelMode: 'transit' };
+
+    function loadShared() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch {
-        return {};
+        const parsed = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || '{}');
+        if (parsed && typeof parsed === 'object') {
+          sharedState = {
+            stampChecks: (parsed.stampChecks && typeof parsed.stampChecks === 'object') ? parsed.stampChecks : {},
+            concertChecks: (parsed.concertChecks && typeof parsed.concertChecks === 'object') ? parsed.concertChecks : {},
+            etrsChecks: (parsed.etrsChecks && typeof parsed.etrsChecks === 'object') ? parsed.etrsChecks : {},
+            wishes: Array.isArray(parsed.wishes) ? parsed.wishes : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveShared() {
+      try {
+        const latest = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || '{}');
+        const merged = Object.assign({}, latest, sharedState, { stampChecks: sharedState.stampChecks });
+        localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(merged));
+      } catch (e) {}
+    }
+
+    function loadUi() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ATLAS_UI_KEY) || '{}');
+        if (parsed && typeof parsed === 'object') {
+          uiState = {
+            tipDismissed: !!parsed.tipDismissed,
+            dateFilter: parsed.dateFilter || 'all',
+            zoneFilter: parsed.zoneFilter || 'all',
+            travelMode: parsed.travelMode || 'transit'
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveUi() {
+      try {
+        localStorage.setItem(ATLAS_UI_KEY, JSON.stringify(uiState));
+      } catch (e) {}
+    }
+
+    loadShared();
+    loadUi();
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === SHARED_STORAGE_KEY) {
+        loadShared();
+        renderAllLists();
+      }
+    });
+
+    // Helpers
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2000);
+    }
+
+    function buildMapDirUrl(origin, dest, mode) {
+      const d = encodeURIComponent((dest || 'Jewel Changi Airport Singapore').trim());
+      const o = (origin || '').trim();
+      const m = encodeURIComponent(mode || 'transit');
+      return o
+        ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${d}&travelmode=${m}`
+        : `https://www.google.com/maps/dir/?api=1&destination=${d}&travelmode=${m}`;
+    }
+
+    // Dismissible Tip Bar
+    const tipBar = document.getElementById('atlas-tip-bar');
+    if (uiState.tipDismissed && tipBar) tipBar.classList.add('hidden');
+    document.getElementById('close-tip-bar-btn')?.addEventListener('click', () => {
+      uiState.tipDismissed = true;
+      saveUi();
+      tipBar?.classList.add('hidden');
+    });
+
+    // Celebration Modal
+    const celebrateModal = document.getElementById('celebrate-modal');
+    function openCelebrateModal() {
+      if (!celebrateModal) return;
+      celebrateModal.classList.remove('hidden');
+      celebrateModal.classList.add('flex');
+    }
+    function closeCelebrateModal() {
+      if (!celebrateModal) return;
+      celebrateModal.classList.add('hidden');
+      celebrateModal.classList.remove('flex');
+    }
+    document.getElementById('close-celebrate-btn')?.addEventListener('click', closeCelebrateModal);
+    celebrateModal?.addEventListener('click', (e) => {
+      if (e.target === celebrateModal) closeCelebrateModal();
+    });
+
+    // Filter Match Logic
+    function matchesFilters(item) {
+      if (uiState.dateFilter !== 'all' && !(item.days || []).includes(uiState.dateFilter)) return false;
+      if (uiState.zoneFilter !== 'all' && item.zone !== uiState.zoneFilter) return false;
+      return true;
+    }
+
+    function toggleCheck(checkId) {
+      const prevCoreDone = CORE_FIVE_STAMP_IDS.filter(id => !!sharedState.stampChecks[id]).length;
+      sharedState.stampChecks[checkId] = !sharedState.stampChecks[checkId];
+      saveShared();
+      renderAllLists();
+      const newCoreDone = CORE_FIVE_STAMP_IDS.filter(id => !!sharedState.stampChecks[id]).length;
+      if (prevCoreDone < CORE_FIVE_STAMP_IDS.length && newCoreDone === CORE_FIVE_STAMP_IDS.length) {
+        openCelebrateModal();
+      } else {
+        showToast(sharedState.stampChecks[checkId] ? '✅ 已記錄完成狀態' : '已取消勾選');
       }
     }
 
-    function saveChecked(map) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-      } catch {
-        // Ignore storage quota errors
-      }
-    }
-
-    const checked = loadChecked();
-    let activeRegion = "all";
-
-    function createCheckItem(item) {
-      const wrap = document.createElement("div");
-      wrap.className = "spot-item" + (checked[item.id] ? " done" : "");
-      wrap.innerHTML = `
-        <div class="spot-top">
-          <label class="spot-check">
-            <input type="checkbox" ${checked[item.id] ? "checked" : ""} />
-            <div>
-              <div class="spot-name">${item.name}</div>
-              <div class="spot-meta">${item.area} · ${item.window}</div>
+    // Render On-Route Core Stamps + Physical Gifts Checklist
+    function renderOnRouteChecklist() {
+      const doneCount = ONROUTE_CHECKLIST.filter(x => !!sharedState.stampChecks[x.checkId]).length;
+      document.getElementById('onroute-progress-badge').textContent = `${doneCount} / ${ONROUTE_CHECKLIST.length} 完成`;
+      document.getElementById('onroute-list').innerHTML = ONROUTE_CHECKLIST.map(item => {
+        const done = !!sharedState.stampChecks[item.checkId];
+        return `
+          <div class="rounded-xl border ${done ? 'stamp-card-done' : 'border-[#E6C7CC] bg-[#FFF9FA]'} p-3 transition">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-toggle-stamp="${item.checkId}" ${done ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-[#A81C32] shrink-0" />
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="rounded bg-[#A81C32] px-1.5 py-0.5 text-[10px] font-black text-white">${escapeHtml(item.code)}</span>
+                    <span class="rounded bg-white border border-[#D9A7AE] px-1.5 py-0.5 text-[10px] font-bold text-[#7A1C28]">${escapeHtml(item.day)}</span>
+                    <span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">${escapeHtml(item.type)}</span>
+                  </div>
+                  <div class="stamp-title text-xs sm:text-[13px] font-black text-arirang-ink leading-snug">${escapeHtml(item.title)}</div>
+                </div>
+              </label>
+              <button type="button" data-fill-dest="${escapeHtml(item.query)}" class="shrink-0 min-h-[34px] rounded-lg border border-arirang-lavenderBorder bg-white px-2.5 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition">🧭 導航</button>
             </div>
-          </label>
-        </div>
-        <div class="spot-actions">
-          <span class="tag">${item.transit}</span>
-          <a class="map-tag" href="${item.map}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>
-        </div>
-      `;
-      const cb = wrap.querySelector("input");
-      cb.addEventListener("change", () => {
-        checked[item.id] = cb.checked;
-        saveChecked(checked);
-        renderChecklists();
-      });
-      return wrap;
-    }
-
-    function renderChecklists() {
-      const stampList = document.getElementById("stampList");
-      const lootList = document.getElementById("lootList");
-      stampList.innerHTML = "";
-      lootList.innerHTML = "";
-
-      let sDone = 0;
-      STAMPS.forEach((item) => {
-        if (checked[item.id]) sDone++;
-        stampList.appendChild(createCheckItem(item));
-      });
-
-      let lDone = 0;
-      LOOTS.forEach((item) => {
-        if (checked[item.id]) lDone++;
-        lootList.appendChild(createCheckItem(item));
-      });
-
-      document.getElementById("stampCount").textContent = `集章 ${sDone} / ${STAMPS.length}`;
-      document.getElementById("lootCount").textContent = `兌換 ${lDone} / ${LOOTS.length}`;
-    }
-
-    function renderPockets() {
-      const list = document.getElementById("pocketList");
-      list.innerHTML = "";
-      const rows = activeRegion === "all"
-        ? POCKETS
-        : POCKETS.filter((p) => p.region === activeRegion);
-
-      rows.forEach((p) => {
-        const el = document.createElement("div");
-        el.className = "spot-item";
-        el.innerHTML = `
-          <div class="spot-name">${p.name}</div>
-          <div class="spot-meta">${p.note}</div>
-          <div class="spot-actions">
-            <span class="tag">${p.transit}</span>
-            <a class="map-tag" href="${p.map}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>
           </div>
         `;
-        list.appendChild(el);
+      }).join('');
+    }
+
+    // Render Contextual Date Recommendation Box
+    function renderDateRecommendation() {
+      const box = document.getElementById('date-recommend-box');
+      const textEl = document.getElementById('date-recommend-text');
+      const actionsEl = document.getElementById('date-recommend-actions');
+      if (!box || !textEl || !actionsEl) return;
+
+      const rec = DATE_RECOMMENDATIONS[uiState.dateFilter];
+      if (!rec) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      textEl.textContent = rec.text;
+      actionsEl.innerHTML = rec.zones.map(z => {
+        const isCurrent = uiState.zoneFilter === z.zone;
+        return `<button type="button" data-quick-zone="${escapeHtml(z.zone)}" class="min-h-[34px] rounded-full border px-3 text-[11px] font-extrabold transition ${isCurrent ? 'border-[#4C2EC4] bg-[#4C2EC4] text-white' : 'border-[#D9A7AE] bg-white text-[#7A1C28] hover:bg-[#FDF4F5]'}">${isCurrent ? '✓ ' : '📍 '}${escapeHtml(z.label)}</button>`;
+      }).join('');
+
+      actionsEl.querySelectorAll('[data-quick-zone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uiState.zoneFilter = btn.dataset.quickZone;
+          saveUi();
+          syncFilterButtonsUI();
+          renderAllLists({ autoExpand: true });
+          showToast(`已套用分區：${btn.dataset.quickZone}`);
+        });
+      });
+
+      box.classList.remove('hidden');
+    }
+
+    // Render All Atlas Sections
+    function renderAllLists(options = {}) {
+      renderOnRouteChecklist();
+      renderDateRecommendation();
+
+      // Overall Stamp Counter
+      const totalStampsDone = STAMP_MISSIONS.filter(s => !!sharedState.stampChecks[s.id]).length;
+      const pct = Math.round((totalStampsDone / STAMP_MISSIONS.length) * 100);
+      document.getElementById('hero-stamp-counter').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
+      document.getElementById('stamps-count-badge').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
+      document.getElementById('stamp-progress-label').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}（${pct}%）`;
+      document.getElementById('stamp-progress-bar').style.width = `${pct}%`;
+
+      // Filtered Lists (in new order: stamps, gifts, shows, landmarks, zones)
+      const fStamps = STAMP_MISSIONS.filter(matchesFilters);
+      const fGifts = PHYSICAL_GIFTS.filter(matchesFilters);
+      const fShows = NIGHT_SHOWS.filter(matchesFilters);
+      const fLandmarks = RED_LANDMARKS.filter(matchesFilters);
+      const fZones = ZONE_EGGS.filter(matchesFilters);
+      const totalFiltered = fStamps.length + fGifts.length + fShows.length + fLandmarks.length + fZones.length;
+
+      document.getElementById('gifts-count-badge').textContent = String(fGifts.length);
+      document.getElementById('shows-count-badge').textContent = String(fShows.length);
+      document.getElementById('landmarks-count-badge').textContent = String(fLandmarks.length);
+      document.getElementById('zones-count-badge').textContent = String(fZones.length);
+
+      const activeLabels = [];
+      if (uiState.dateFilter !== 'all') activeLabels.push(uiState.dateFilter);
+      if (uiState.zoneFilter !== 'all') activeLabels.push(uiState.zoneFilter);
+      document.getElementById('filter-summary-text').textContent = activeLabels.length ? `篩選：${activeLabels.join(' · ')}` : '目前顯示：全島全部企劃';
+      document.getElementById('filter-count-text').textContent = `符合 ${totalFiltered} 項`;
+
+      // 1. 14 Stamps
+      document.getElementById('stamps-list').innerHTML = fStamps.length ? fStamps.map(st => {
+        const done = !!sharedState.stampChecks[st.id];
+        return `
+          <div class="rounded-xl border ${done ? 'stamp-card-done' : 'border-arirang-border bg-arirang-bg/75'} p-2.5 sm:p-3 transition">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-toggle-stamp="${st.id}" ${done ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-arirang-purple shrink-0" />
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="rounded bg-arirang-purpleDark px-1.5 py-0.5 text-[10px] font-black text-white">${escapeHtml(st.code)}</span>
+                    <span class="rounded bg-white border border-arirang-lavenderBorder px-1.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">${escapeHtml(st.kind)}</span>
+                    ${st.onRoute ? '<span class="rounded bg-[#F8ECEC] border border-[#D9A7AE] px-1.5 py-0.5 text-[10px] font-bold text-[#8E4B4E]">⭐ 順路</span>' : ''}
+                    ${st.days.map(d => `<span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-bold text-arirang-ink">${d}</span>`).join('')}
+                  </div>
+                  <div class="stamp-title text-xs font-black text-arirang-ink leading-snug">${escapeHtml(st.title)}</div>
+                  <div class="text-[11px] text-arirang-muted">📍 ${escapeHtml(st.place)}</div>
+                </div>
+              </label>
+              <button type="button" data-fill-dest="${escapeHtml(st.query)}" class="shrink-0 min-h-[34px] rounded-lg border border-arirang-border bg-white px-2.5 text-[11px] font-bold text-arirang-ink hover:bg-arirang-lavenderSoft">🧭</button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">此篩選條件下無集章任務</div>';
+
+      // 2. Physical Gifts
+      document.getElementById('gifts-list').innerHTML = fGifts.length ? fGifts.map(g => `
+        <div class="rounded-xl border border-[#E6C7CC] bg-[#FFF9FA] p-3 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                ${g.onRoute ? '<span class="rounded bg-[#A81C32] px-1.5 py-0.5 text-[10px] font-bold text-white">⭐ 順路</span>' : ''}
+                <span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">${escapeHtml(g.method)}</span>
+                <span class="rounded bg-white border border-arirang-border px-1.5 py-0.5 text-[10px] font-bold text-arirang-muted">${escapeHtml(g.zone)}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-black text-arirang-ink">${escapeHtml(g.title)}</h4>
+            </div>
+            <button type="button" data-fill-dest="${escapeHtml(g.query)}" class="shrink-0 min-h-[34px] rounded-lg border border-arirang-lavenderBorder bg-white px-2.5 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft">🧭 導航</button>
+          </div>
+          <div class="text-[11.5px] font-bold text-[#7A1C28]">🎁 ${escapeHtml(g.priceOrRule)}</div>
+          <div class="text-[11px] font-semibold text-arirang-purpleDark">📍 ${escapeHtml(g.location)}</div>
+          <p class="text-[11.5px] text-arirang-muted leading-relaxed">${escapeHtml(g.notes)}</p>
+        </div>
+      `).join('') : '<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">此篩選條件下無實體禮物項目</div>';
+
+      // 3. Shows
+      document.getElementById('shows-list').innerHTML = fShows.length ? fShows.map(s => `
+        <div class="rounded-xl border border-arirang-border/80 bg-arirang-bg/85 p-3 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                ${s.onRoute ? '<span class="rounded bg-[#A81C32] px-1.5 py-0.5 text-[10px] font-bold text-white">⭐ 順路</span>' : ''}
+                ${s.days.map(d => `<span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">${d}</span>`).join('')}
+                <span class="rounded bg-white border border-arirang-border px-1.5 py-0.5 text-[10px] font-bold text-arirang-muted">${escapeHtml(s.zone)}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-black text-arirang-ink">${escapeHtml(s.title)}</h4>
+            </div>
+            <button type="button" data-fill-dest="${escapeHtml(s.query)}" class="shrink-0 min-h-[34px] rounded-lg border border-arirang-lavenderBorder bg-white px-2.5 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft">🧭 導航</button>
+          </div>
+          <div class="text-[11.5px] font-semibold text-arirang-purpleDark">🕒 ${escapeHtml(s.time)} · 📍 ${escapeHtml(s.venue)}</div>
+          <p class="text-[11.5px] text-arirang-muted leading-relaxed">${escapeHtml(s.note)}</p>
+        </div>
+      `).join('') : '<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">此篩選條件下無夜間燈光秀項目</div>';
+
+      // 4. 15 Red Landmarks
+      document.getElementById('landmarks-list').innerHTML = fLandmarks.length ? fLandmarks.map(lm => `
+        <div class="rounded-xl border border-[#EBC7CB] bg-[#FFF9FA] p-2.5 flex items-start justify-between gap-2">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="rounded bg-[#D92B3A] px-1.5 py-0.5 text-[10px] font-black text-white">#${lm.num}</span>
+              <span class="rounded bg-white border border-[#EBC7CB] px-1.5 py-0.5 text-[10px] font-bold text-[#8E4B4E]">${escapeHtml(lm.zone)}</span>
+              ${lm.onRoute ? '<span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">順路</span>' : ''}
+            </div>
+            <div class="text-xs font-black text-arirang-ink leading-snug">${escapeHtml(lm.name)}</div>
+            <div class="text-[10.5px] text-arirang-muted">🕒 ${escapeHtml(lm.time)} · ${lm.days.join(' / ')}</div>
+          </div>
+          <button type="button" data-fill-dest="${escapeHtml(lm.query)}" class="shrink-0 min-h-[34px] rounded-lg border border-[#EBC7CB] bg-white px-2 text-[11px] font-bold text-[#A81C32] hover:bg-[#FDF4F5]">🧭</button>
+        </div>
+      `).join('') : '<div class="col-span-full rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">此篩選條件下無紅燈地標</div>';
+
+      // 5. 5 Zone Eggs
+      document.getElementById('zones-list').innerHTML = fZones.length ? fZones.map(z => `
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/45 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-full bg-emerald-800 px-2.5 py-0.5 text-[10.5px] font-bold text-white">${escapeHtml(z.badge)}</span>
+                ${z.days.map(d => `<span class="rounded bg-white border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-950">${d}</span>`).join('')}
+              </div>
+              <div>${z.mrt}</div>
+            </div>
+            <button type="button" data-fill-dest="${escapeHtml(z.query)}" class="shrink-0 min-h-[34px] rounded-lg border border-emerald-300 bg-white px-2.5 text-[11px] font-bold text-emerald-900 hover:bg-emerald-50">🧭 帶入導航</button>
+          </div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-arirang-ink leading-relaxed">
+            ${z.items.map(line => `<li>${escapeHtml(line)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('') : '<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">此篩選條件下無分區彩蛋</div>';
+
+      // Auto-open first two <details> sections with count > 0 when switching date or zone filters
+      if (options.autoExpand) {
+        const orderedSections = [
+          { key: 'stamps', count: fStamps.length },
+          { key: 'gifts', count: fGifts.length },
+          { key: 'shows', count: fShows.length },
+          { key: 'landmarks', count: fLandmarks.length },
+          { key: 'zones', count: fZones.length }
+        ];
+        let openedCount = 0;
+        orderedSections.forEach(sec => {
+          const el = document.querySelector(`details[data-atlas-accordion="${sec.key}"]`);
+          if (!el) return;
+          if (sec.count > 0 && openedCount < 2) {
+            el.open = true;
+            openedCount += 1;
+          } else {
+            el.open = false;
+          }
+        });
+      }
+
+      // Re-bind checkbox & quick-fill handlers
+      document.querySelectorAll('[data-toggle-stamp]').forEach(el => {
+        el.addEventListener('change', () => toggleCheck(el.dataset.toggleStamp));
+      });
+      document.querySelectorAll('[data-fill-dest]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const destInput = document.getElementById('map-dest-input');
+          if (destInput) {
+            destInput.value = btn.dataset.fillDest;
+            updateMapBuilder();
+            document.getElementById('maps-generator')?.scrollIntoView({ behavior: 'smooth' });
+            showToast('已帶入路線導航目的地');
+          }
+        });
       });
     }
 
-    document.querySelectorAll("#regionPills .pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#regionPills .pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeRegion = btn.dataset.region;
-        renderPockets();
+    // Filter Buttons Setup
+    function syncFilterButtonsUI() {
+      document.querySelectorAll('.date-filter-btn').forEach(btn => {
+        btn.classList.toggle('pill-btn-active', btn.dataset.dateFilter === uiState.dateFilter);
       });
+      document.querySelectorAll('.zone-filter-btn').forEach(btn => {
+        btn.classList.toggle('pill-btn-active', btn.dataset.zoneFilter === uiState.zoneFilter);
+      });
+    }
+
+    document.querySelectorAll('.date-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      uiState.dateFilter = btn.dataset.dateFilter;
+      saveUi();
+      syncFilterButtonsUI();
+      renderAllLists({ autoExpand: true });
+    }));
+
+    document.querySelectorAll('.zone-filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      uiState.zoneFilter = btn.dataset.zoneFilter;
+      saveUi();
+      syncFilterButtonsUI();
+      renderAllLists({ autoExpand: true });
+    }));
+
+    document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+      uiState.dateFilter = 'all';
+      uiState.zoneFilter = 'all';
+      saveUi();
+      syncFilterButtonsUI();
+      renderAllLists({ autoExpand: false });
+      showToast('已重設全部篩選條件');
     });
 
-    document.getElementById("closeTipBtn").addEventListener("click", () => {
-      document.getElementById("tipBar").style.display = "none";
+    // Directions Builder Logic
+    const originInput = document.getElementById('map-origin-input');
+    const destInput = document.getElementById('map-dest-input');
+    const presetWrap = document.getElementById('preset-spots-wrap');
+
+    presetWrap.innerHTML = PRESET_SPOTS.map(p =>
+      `<button type="button" data-preset-dest="${escapeHtml(p.dest)}" class="min-h-[34px] rounded-full border border-arirang-lavenderBorder bg-arirang-lavender/80 px-2.5 text-[11px] font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition">${escapeHtml(p.label)}</button>`
+    ).join('');
+
+    presetWrap.querySelectorAll('[data-preset-dest]').forEach(btn => btn.addEventListener('click', () => {
+      destInput.value = btn.dataset.presetDest;
+      updateMapBuilder();
+    }));
+
+    document.getElementById('set-hotel-origin-btn')?.addEventListener('click', () => {
+      originInput.value = 'Travelodge Harbourfront Singapore';
+      updateMapBuilder();
+      showToast('已設為飯店起點');
     });
 
-    renderChecklists();
-    renderPockets();
+    document.querySelectorAll('.travel-mode-btn').forEach(btn => btn.addEventListener('click', () => {
+      uiState.travelMode = btn.dataset.travelMode;
+      saveUi();
+      document.querySelectorAll('.travel-mode-btn').forEach(b => {
+        const active = b.dataset.travelMode === uiState.travelMode;
+        b.className = active
+          ? 'travel-mode-btn min-h-[40px] rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft text-xs font-extrabold text-arirang-purpleDark soft-lav-active transition'
+          : 'travel-mode-btn min-h-[40px] rounded-xl border border-arirang-border bg-white text-xs font-bold text-arirang-ink transition';
+      });
+      updateMapBuilder();
+    }));
+
+    function updateMapBuilder() {
+      const origin = originInput.value.trim();
+      const dest = destInput.value.trim() || 'Jewel Changi Airport Singapore';
+      const dirUrl = buildMapDirUrl(origin, dest, uiState.travelMode);
+      document.getElementById('open-dir-map-link').href = dirUrl;
+    }
+
+    originInput?.addEventListener('input', updateMapBuilder);
+    destInput?.addEventListener('input', updateMapBuilder);
+
+    // Auto-open target <details> when jumping via sticky nav
+    document.querySelector('a[href="#stamp-missions-section"]')?.addEventListener('click', () => {
+      const sec = document.getElementById('stamp-missions-section');
+      if (sec && sec.tagName === 'DETAILS') sec.open = true;
+    });
+
+    // Back-to-Top Floating Button
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    window.addEventListener('scroll', () => {
+      if (!backToTopBtn) return;
+      if (window.scrollY > 360) {
+        backToTopBtn.classList.remove('hidden');
+        backToTopBtn.classList.add('inline-flex');
+      } else {
+        backToTopBtn.classList.add('hidden');
+        backToTopBtn.classList.remove('inline-flex');
+      }
+    }, { passive: true });
+    backToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initial Render
+    syncFilterButtonsUI();
+    renderAllLists({ autoExpand: false });
+    updateMapBuilder();
   </script>
 </body>
 </html>

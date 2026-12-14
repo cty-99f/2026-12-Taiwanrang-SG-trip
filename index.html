@@ -178,14 +178,17 @@
     .v2-mini-badge {
       display: inline-flex;
       align-items: center;
+      max-width: 100%;
       background: #D92B3A;
       color: #FFFFFF;
       border: 1.5px solid #D92B3A;
       font-size: 11px;
       font-weight: 700;
+      line-height: 1.25;
       padding: 4px 10px;
       border-radius: 999px;
       letter-spacing: 0.01em;
+      word-break: break-word;
     }
     button.v2-mini-badge { cursor: pointer; }
     button.v2-mini-badge:hover { background: #C22331; }
@@ -325,6 +328,7 @@
       .v2-hero-ticket-card { padding: 12px; }
       .v2-hero-top-grid { grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; }
       .v2-polaroid-card { max-width: 96px; padding: 4px; }
+      .v2-mini-badge { font-size: 10px; padding: 3.5px 8px; }
       .v2-hero-action-btn { font-size: 11px; }
       .subpage-entry-link { font-size: 11px; }
     }
@@ -365,6 +369,16 @@
       background-color: #FFFBEB;
       border-color: #FDE68A;
       color: #92400E;
+    }
+    .slot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.3;
     }
     .mrt-badge {
       display: inline-flex;
@@ -484,7 +498,6 @@
             <div class="relative">
               <div class="v2-mini-badges">
                 <span class="v2-mini-badge">張 / 瀚 / 舒 / 婷</span>
-                <span class="v2-mini-badge">12/17 CAT 1 PB13 R9</span>
                 <button
                   type="button"
                   id="hotel-menu-toggle-btn"
@@ -789,8 +802,8 @@
               <span class="meta-pill">🕒 17:30 安檢 · 19:00 開唱</span>
               <span class="meta-pill meta-pill-paid">💰 已購票 CAT 1</span>
             </div>
-            <h3 id="itin-seat-line" class="text-sm font-black">席位：張・瀚・舒 PB13 區 9 排</h3>
-            <p class="text-[#82434C]">屋頂燈光若 19:30 亮起<strong>需等散場後再看</strong>；散場固定於 <strong>Kallang Wave Mall 1F 入口</strong>會合吃宵夜，搭<strong>環線 Stadium (CC6) 直達 HarbourFront (CC29)</strong>；逾 <strong>23:48 停損門檻</strong>直接拆兩台 4 人座 Grab。</p>
+            <h3 class="text-sm font-black">席位：張・瀚・舒 PB13 區 9 排</h3>
+            <p class="text-[#82434C]">屋頂燈光若 19:30 亮起<strong>需等散場後再看</strong>；散場固定於 <strong>Kallang Wave Mall 1F 入口</strong>四人會合吃宵夜，搭<strong>環線 Stadium (CC6) 直達 HarbourFront (CC29)</strong>；逾 <strong>23:48 停損門檻</strong>直接拆兩台 4 人座 Grab。</p>
           </div>
         </div>
       </article>
@@ -801,16 +814,16 @@
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 3 · 12/18（五）</span>
-              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">10:00–21:00</span>
+              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">10:00–23:00+ · 分流與夜場串聯</span>
             </div>
-            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">海島全日｜新加坡環球影城 USS（聯動 12/16–22）</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">海島全日｜會議中心 POP-UP ⇄ 環球影城 USS ⇄ 夜間分流亮點</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
-              👗 穿搭：阿里郎球衣
+              👗 穿搭：BTS 吊嘎＋薄罩衫／防曬
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <a href="USS-Park-Map-CH-v3.pdf" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center rounded-xl bg-white border border-arirang-lavenderBorder px-2.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition whitespace-nowrap">
-              🗺️ USS 地圖（PDF）
+            <a href="https://drive.google.com/file/d/1vlefDiRuoWVdR4aXHKOdYx0MydRI57ma/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center rounded-xl bg-white border border-arirang-lavenderBorder px-2.5 text-xs font-bold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition whitespace-nowrap">
+              🗺️ USS 園區地圖（PDF）
             </a>
             <a href="https://www.google.com/maps/dir/?api=1&origin=Travelodge+Harbourfront+Singapore&destination=Resorts+World+Convention+Centre+Singapore&waypoints=Universal+Studios+Singapore|Palawan+Beach+Sentosa" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition whitespace-nowrap">
               本日多點路線
@@ -819,23 +832,85 @@
         </div>
 
         <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
-          <div class="rounded-xl border border-arirang-border/70 bg-arirang-bg/80 p-3 space-y-1">
+          <!-- 時段 1：早上分流二選一 -->
+          <div class="rounded-xl border border-arirang-lavenderBorder bg-arirang-lavender/65 p-3 space-y-2">
             <div class="meta-strip">
+              <span class="slot-tag bg-arirang-purpleDark text-white">① 早上分流二選一</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-mono">單軌</span> VivoCity 3F → Resorts World</span>
-              <span class="meta-pill">🕒 10:30–12:30 會議中心 / 12:30–19:30 USS</span>
+              <span class="meta-pill">🕒 10:00–12:30</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="rounded-lg bg-white border border-arirang-border/80 p-2.5 space-y-1">
+                <div class="font-black text-arirang-ink">選項 A｜直衝環球影城（USS）</div>
+                <p class="text-arirang-muted">10:00 開園搶先衝小小兵樂園與變形金剛，避開午後排隊人潮。</p>
+              </div>
+              <div class="rounded-lg bg-white border border-arirang-border/80 p-2.5 space-y-1">
+                <div class="font-black text-arirang-purpleDark">選項 B｜先排名勝世界會議中心 POP-UP</div>
+                <p class="text-arirang-muted">先逛會議中心 POP-UP／Fan Village（順收數位集章 #20／#45），中午再入園會合。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 時段 2：下午主場 USS -->
+          <div class="rounded-xl border border-arirang-border/80 bg-arirang-bg/85 p-3 space-y-1.5">
+            <div class="meta-strip">
+              <span class="slot-tag bg-arirang-ink text-white">② 下午主場</span>
+              <span class="mrt-badge">🚇 <span class="mrt-code mrt-mono">單軌</span> Resorts World 站步行 3 分</span>
+              <span class="meta-pill">🕒 12:30–19:30</span>
               <span class="meta-pill meta-pill-paid">💰 USS 需購票</span>
             </div>
-            <h3 class="text-sm font-black">名勝世界會議中心（Pop-up / Fan Village）→ 環球影城 USS</h3>
-            <p class="text-arirang-muted">可早起 10:00 先衝 USS 小小兵樂園與變形金剛／木乃伊／太空堡壘，或先逛會議中心 Fan Village（集章 #20/#45）中午再入園；19:30 搭主題單軌往 Beach 站接 20:30 巴拉灣海灘無人機派對。</p>
+            <h3 class="text-sm font-black text-arirang-ink">新加坡環球影城（USS）園區體驗</h3>
+            <p class="text-arirang-muted">主攻小小兵樂園、變形金剛、木乃伊復仇記與太空堡壘雙軌雲霄飛車；出發前可先開啟上方「USS 園區地圖（PDF）」存手機離線備查。</p>
           </div>
-          <div class="rounded-xl border border-arirang-border/70 bg-arirang-bg/80 p-3 space-y-1">
+
+          <!-- 時段 3：晚上分流與夜間亮點 -->
+          <div class="rounded-xl border border-arirang-red/45 bg-arirang-redLight/65 p-3 space-y-2.5">
             <div class="meta-strip">
-              <span class="mrt-badge">🚇 <span class="mrt-code mrt-walk">步行</span> 跨海步道 10–15 分回 VivoCity</span>
-              <span class="meta-pill">🕒 傍晚散場避排隊</span>
-              <span class="meta-pill meta-pill-free">💰 步行免費</span>
+              <span class="slot-tag bg-arirang-redDark text-white">③ 晚上分流 ＆ 夜間亮點</span>
+              <span class="mrt-badge">🚇 <span class="mrt-code mrt-mono">單軌</span> 聖淘沙 / <span class="mrt-code mrt-ew">EW13</span><span class="mrt-code mrt-ns">NS25</span> City Hall</span>
+              <span class="meta-pill">🕒 18:00–00:00</span>
             </div>
-            <p class="text-arirang-muted">傍晚單軌排長隊改走<strong>跨海步道 10–15 分鐘回 VivoCity</strong>；逾 <strong>23:48 停損門檻</strong>於 VivoCity 上車區拆兩台 4 人座 Grab。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="rounded-lg bg-white border border-arirang-red/30 p-2.5 space-y-1">
+                <div class="font-black text-arirang-ink">選項 A｜看煙火</div>
+                <p class="text-arirang-muted">留守聖淘沙水岸／海灘周邊觀賞夜間煙火秀，結束後散步搭車。</p>
+              </div>
+              <div class="rounded-lg bg-white border border-arirang-red/30 p-2.5 space-y-1">
+                <div class="font-black text-arirang-redDark">選項 B｜去無人機派對</div>
+                <p class="text-arirang-muted">19:30 搭主題單軌往 Beach 站，接巴拉灣海灘無人機派對場次。</p>
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-arirang-red/25 space-y-2">
+              <div class="text-[11px] font-black text-arirang-redDark">市政區夜間加碼｜可分流或離島後串聯</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="rounded-lg bg-white border border-arirang-lavenderBorder p-2.5 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1">
+                    <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-900">免費免預約</span>
+                    <span class="text-[10.5px] font-bold text-arirang-purpleDark">國家博物館</span>
+                  </div>
+                  <div class="font-black text-arirang-ink">Random Play Dance with KPOP Dance-Off</div>
+                  <p class="text-[11px] text-arirang-muted">12/18 <strong>19:30–21:30</strong> · Front Lawn Level 1；同場 <strong>19:30–00:00</strong> 建築光雕。</p>
+                </div>
+                <div class="rounded-lg bg-white border border-arirang-red/35 p-2.5 flex flex-col justify-between gap-2">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">$78 / $113</span>
+                      <span class="text-[10.5px] font-bold text-arirang-redDark">18–19 Dec</span>
+                    </div>
+                    <div class="font-black text-arirang-ink">國家美術館 Gallery Rave</div>
+                    <p class="text-[11px] text-arirang-muted"><strong>18:00</strong> 報到 · <strong>19:00–20:00</strong> 夜間看展 · <strong>20:00–23:00</strong> Rave。</p>
+                  </div>
+                  <a href="https://www.nationalgallery.sg/sg/en/festivals/BTS-THE-CITY-ARIRANG/BTS-THE-CITY-ARIRANG-Gallery-Rave.html" target="_blank" rel="noopener noreferrer" class="min-h-[34px] inline-flex items-center justify-center rounded-lg bg-[#A81C32] px-2.5 text-[11px] font-bold text-white hover:opacity-90 transition">
+                    活動與購票 ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-arirang-muted pt-0.5">傍晚單軌若排長隊改走<strong>跨海步道 10–15 分鐘回 VivoCity</strong>；逾 <strong>23:48 停損門檻</strong>於 VivoCity 上車區拆兩台 4 人座 Grab。</p>
           </div>
+
           <details class="rounded-xl bg-arirang-redLight/65 border border-arirang-red/35 p-3 group">
             <summary class="cursor-pointer font-bold text-arirang-redDark list-none flex items-center justify-between gap-2">
               <span>⚠️ 設施關閉與 2026 入園注意事項</span>
@@ -850,17 +925,17 @@
         </div>
       </article>
 
-      <!-- DAY 4 (含 v2 補充：武吉士 → New Bahru → Orchard Gateway 順路串聯) -->
+      <!-- DAY 4 -->
       <article id="day-4" class="itin-day-card hidden rounded-2xl border-2 border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="rounded-full bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-2.5 py-0.5 text-[11px] font-bold text-arirang-purpleDark">DAY 4 · 12/19（六）</span>
-              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">市區串聯＋雙館分流</span>
+              <span class="rounded-full bg-arirang-bg px-2.5 py-0.5 text-[11px] font-bold text-arirang-muted">彈性串聯＋POP-UP 分流＋夜場</span>
             </div>
-            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">武吉士 → New Bahru → Orchard Gateway ⇄ 市政區雙館</h2>
+            <h2 class="mt-1.5 text-lg sm:text-xl font-black text-arirang-ink leading-snug">武吉士 → New Bahru → Orchard Gateway ⇄ 市政區雙館夜場</h2>
             <div class="mt-1.5 inline-block rounded-lg bg-arirang-lavender px-2.5 py-1 text-xs font-semibold text-arirang-purpleDark">
-              👗 穿搭：建議排入「吊嘎」＋薄罩衫/防曬
+              👗 穿搭：阿里郎球衣
             </div>
           </div>
           <a href="https://www.google.com/maps/dir/?api=1&origin=Bugis+Junction+Singapore&destination=National+Gallery+Singapore&waypoints=New+Bahru+Singapore|Orchard+Gateway+Singapore|National+Museum+of+Singapore" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[40px] inline-flex items-center rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
@@ -869,33 +944,76 @@
         </div>
 
         <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
+          <!-- 白天彈性＋集章串聯 -->
           <div class="rounded-xl bg-arirang-lavender/70 border border-arirang-lavenderBorder p-3.5 space-y-2">
             <div class="meta-strip">
+              <span class="slot-tag bg-arirang-purpleDark text-white">白天彈性 · 睡飽點／集章串聯</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-ew">EW12</span><span class="mrt-code mrt-dt">DT14</span> Bugis → <span class="mrt-code mrt-dt">DT20</span> Fort Canning → <span class="mrt-code mrt-ns">NS23</span> Somerset</span>
-              <span class="meta-pill">🕒 10:30–15:45 順路串聯</span>
-              <span class="meta-pill meta-pill-free">💰 集章免費 / 餐飲自理</span>
+              <span class="meta-pill">🕒 10:00–19:00</span>
             </div>
-            <h3 class="text-sm font-black text-arirang-purpleDark">白天順路串聯：武吉士 → New Bahru → Orchard Gateway</h3>
+            <p class="text-[11.5px] text-arirang-purpleDark font-semibold">想睡飽的人可直接跳過第 1 站，中午於 New Bahru 或下午直接於 City Hall 雙館會合。</p>
             <ol class="list-decimal pl-4 space-y-1.5 text-arirang-ink">
-              <li><strong>10:30–11:30 武吉士（Bugis Junction / Bugis+）</strong>：順路集章第 1 站＋早午餐（遇午後陣雨亦為全室內連通商場）。</li>
-              <li><strong>12:00–13:30 New Bahru（Kim Yam Rd）</strong>：從 Bugis 搭藍線至 Fort Canning 或直接搭 Grab 前往；集章第 2 站（數位章 #13＋實體 DIY 章 #28）與午餐咖啡。</li>
-              <li><strong>14:00–15:45 Orchard Gateway / Orchard Central</strong>：搭紅線至 Somerset 站步行前往；集章第 3 站（CHAGEE 實體集章卡＆節慶留言區），15:45 往南搭至 City Hall 站接市政區雙館。</li>
+              <li><strong>10:30–11:30 武吉士（Bugis Junction / Bugis+）</strong>：順路集章第 1 站＋早午餐（全室內連通商場）。</li>
+              <li><strong>12:00–13:30 New Bahru（Kim Yam Rd）</strong>：搭藍線至 Fort Canning 或 Grab 前往；集章第 2 站（數位章 #13＋實體 DIY 章 #28）與午餐咖啡。</li>
+              <li><strong>14:00–15:45 Orchard Gateway / Orchard Central</strong>：搭紅線至 Somerset 站步行前往；集章第 3 站（CHAGEE 實體集章卡＆節慶留言區），15:45 往南搭至 City Hall 站。</li>
             </ol>
+            <div class="rounded-lg bg-white border border-arirang-lavenderBorder px-3 py-2 flex flex-wrap items-center justify-between gap-1.5">
+              <div>
+                <div class="font-black text-arirang-purpleDark">🪞 國家博物館 Dance Mirror（集章串聯點）</div>
+                <div class="text-[11px] text-arirang-muted">10:00–19:00 · Stamford Gallery Level 1 · 集章點＋留言卡</div>
+              </div>
+              <span class="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900 shrink-0">免費免預約</span>
+            </div>
           </div>
 
-          <div class="rounded-xl bg-arirang-bg p-3.5 space-y-1.5">
+          <!-- POP-UP 不同預約時段梯次分流 -->
+          <div class="rounded-xl border border-arirang-border bg-arirang-bg p-3.5 space-y-2">
             <div class="meta-strip">
+              <span class="slot-tag bg-arirang-ink text-white">POP-UP 梯次分流</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-ew">EW13</span><span class="mrt-code mrt-ns">NS25</span> City Hall Exit B</span>
-              <span class="meta-pill">🕒 16:30 / 20:00 分批預約</span>
-              <span class="meta-pill meta-pill-free">💰 POP-UP 免費預約</span>
+              <span class="meta-pill meta-pill-free">💰 免費預約 · 限時 30 分</span>
             </div>
-            <h3 class="text-sm font-black text-arirang-ink">國家美術館 POP-UP ⇄ 國家博物館（兩館步行 8–12 分鐘）</h3>
-            <p class="text-arirang-muted"><strong>16:30 場次（目前已約：張）</strong>逛完（限時 30 分）接國家博物館（Dance Mirror 數位章 #19、19:30 外牆紅光秀）；<strong>20:00 場次（目前已約：瀚）</strong>先逛博物館與看 19:30 燈光秀再進美術館 POP-UP。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="rounded-lg bg-white border border-arirang-lavenderBorder p-2.5 space-y-1">
+                <div class="font-black text-arirang-purpleDark">16:30 梯次｜張（16:30–17:00）</div>
+                <p class="text-arirang-muted">16:15 先到國家美術館排隊驗動態 QR；逛完步行 8–12 分鐘往國家博物館（Dance Mirror 數位章 #19）與其他人會合。</p>
+              </div>
+              <div class="rounded-lg bg-white border border-arirang-lavenderBorder p-2.5 space-y-1">
+                <div class="font-black text-arirang-ink">20:00 梯次｜瀚（20:00–20:30）</div>
+                <p class="text-arirang-muted">傍晚先與舒、婷逛國家博物館、吃晚餐並看 19:30 外牆紅光秀；19:45 散步回國家美術館進 20:00 POP-UP。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 晚上新增兩項活動 -->
+          <div class="rounded-xl border border-arirang-red/45 bg-arirang-redLight/65 p-3.5 space-y-2.5">
+            <div class="meta-strip">
+              <span class="slot-tag bg-arirang-redDark text-white">夜間活動 · 雙亮點</span>
+              <span class="mrt-badge">🚇 <span class="mrt-code mrt-ew">EW13</span><span class="mrt-code mrt-ns">NS25</span> City Hall / <span class="mrt-code mrt-cc">CC2</span> Bras Basah</span>
+              <span class="meta-pill">🕒 18:00–23:00+</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-lg bg-white border border-arirang-red/30 p-3 space-y-1">
+                <div class="font-black text-arirang-redDark">🔴 晚上紅光秀＆建築光雕</div>
+                <p class="text-arirang-muted"><strong>19:30 起</strong>於國家博物館外牆與市政區建築群登場（光雕至 00:00）；建議提前 10 分鐘卡位戶外廣場，遇陣雨先待室內廊道等雨停再補拍。</p>
+              </div>
+              <div class="rounded-lg bg-white border border-arirang-red/30 p-3 flex flex-col justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="font-black text-arirang-ink">🎧 國家美術館 Gallery Rave</div>
+                  <p class="text-[11px] text-arirang-muted"><strong>18:00</strong> 報到 · <strong>19:00–20:00</strong> 夜間看展 · <strong>20:00–23:00</strong> Rave</p>
+                  <p class="text-[11px] text-arirang-muted">票價：<strong>$78</strong> Rave Only ／ <strong>$113</strong> Rave &amp; Water Bottle</p>
+                  <p class="text-[11px] text-arirang-muted">含 <em>Pop after Pop: Art around Us</em> 夜間看展、Photobooths 與 Gallery Insider 會員。</p>
+                </div>
+                <a href="https://www.nationalgallery.sg/sg/en/festivals/BTS-THE-CITY-ARIRANG/BTS-THE-CITY-ARIRANG-Gallery-Rave.html" target="_blank" rel="noopener noreferrer" class="min-h-[38px] inline-flex items-center justify-center rounded-lg bg-[#A81C32] px-3 text-[11.5px] font-bold text-white hover:opacity-90 transition">
+                  官方活動與購票 ↗
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </article>
 
-      <!-- DAY 5 (含 v2 補充：12/20 退稅檢核重點) -->
+      <!-- DAY 5 -->
       <article id="day-5" class="itin-day-card hidden rounded-2xl border-2 border-arirang-border bg-white p-4 sm:p-5 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 border-b border-arirang-border pb-3">
           <div>
@@ -984,7 +1102,7 @@
 
       <div class="rounded-2xl border-2 border-[#7A1C28] bg-white p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2 border-b border-[#DFB4B9] pb-2.5">
-          <h3 class="text-base font-black text-[#6B1722]">💺 12/17 四人席位 ＆ 散場會合點</h3>
+          <h3 class="text-base font-black text-[#6B1722]">💺 12/17 進場與散場會合動線</h3>
           <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10px] font-bold text-white">19:00 開唱</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -998,26 +1116,6 @@
             <div class="mt-1 text-base font-black">Kallang Wave Mall 1F 入口</div>
             <div class="mt-1 text-[11px]">會合吃宵夜後搭環線 CC6 直達 HarbourFront</div>
           </div>
-        </div>
-
-        <div class="rounded-xl bg-[#FFF9FA] border border-[#DFB4B9] p-3.5 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="text-xs font-black text-[#6B1722]">🎟️ 婷 · 分流單飛組動線</span>
-            <span id="ting-seat-headline" class="rounded-full bg-[#F7E4E6] border border-[#D9A7AE] px-2.5 py-0.5 text-[11px] font-bold text-[#6B1722]">尚未填區號</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="ting-tier-select" class="min-h-[42px] rounded-xl border border-[#DFB4B9] bg-white px-2 text-xs font-bold text-[#6B1722]">
-              <option value="FLOOR">1F 平面區 (PA–PD)</option>
-              <option value="LOWER_1XX">1xx 下層看台</option>
-              <option value="MID_4XX">4xx 中層看台</option>
-              <option value="UPPER_6XX">6xx 高層看台</option>
-            </select>
-            <input id="ting-sec-input" type="text" placeholder="如 PB13 / 112" class="min-h-[42px] rounded-xl border border-[#DFB4B9] bg-white px-2.5 text-xs font-bold text-[#6B1722] uppercase" />
-          </div>
-          <button type="button" id="save-ting-btn" class="w-full min-h-[42px] rounded-xl bg-[#A81C32] text-xs font-bold text-white hover:opacity-90 transition">
-            儲存並更新婷的進場動線
-          </button>
-          <div id="ting-route-output" class="rounded-xl bg-white border border-[#DFB4B9] p-3 space-y-1 text-xs"></div>
         </div>
       </div>
 
@@ -1157,6 +1255,7 @@
       { text: '🛍️ POP-UP 預約', url: 'https://bts-popup-booking.venue.zone/en/27/singapore-2026/booking/date' },
       { text: '📱 Weverse Go（iOS）', url: 'https://apps.apple.com/us/app/weverse-go/id6830565311?l=zh-Hant-TW' },
       { text: '🎆 12/19 無人機派對購票（不可退）', url: 'https://www.klook.com/zh-TW/activity/248532-bts-the-city-arirang-rave-drone-party-at-sentosa/' },
+      { text: '🎧 18–19 Dec 國美館 Gallery Rave 購票', url: 'https://www.nationalgallery.sg/sg/en/festivals/BTS-THE-CITY-ARIRANG/BTS-THE-CITY-ARIRANG-Gallery-Rave.html' },
       { text: '🖼️ Art Trail 自助導覽（19:00 閉館）', url: 'https://www.nationalgallery.sg/sg/en/festivals/BTS-THE-CITY-ARIRANG/Self-Guided-Pop-after-Pop-ARIRANG-Art-Trail.html' }
     ];
 
@@ -1182,7 +1281,6 @@
       stampChecks: {},
       concertChecks: {},
       etrsChecks: {},
-      tingSeat: { tier: 'FLOOR', section: '' },
       wishes: [{ id: 'w_init_1', text: '逛 Jewel 4F 寶可夢中心＆買國家磁鐵', dayLabel: '樟宜 Jewel', done: false }]
     };
     let personalLocal = { biasPhoto: '' };
@@ -1193,7 +1291,6 @@
         if (parsed.stampChecks && typeof parsed.stampChecks === 'object') state.stampChecks = parsed.stampChecks;
         if (parsed.concertChecks && typeof parsed.concertChecks === 'object') state.concertChecks = parsed.concertChecks;
         if (parsed.etrsChecks && typeof parsed.etrsChecks === 'object') state.etrsChecks = parsed.etrsChecks;
-        if (parsed.tingSeat && typeof parsed.tingSeat === 'object') state.tingSeat = { tier: parsed.tingSeat.tier || 'FLOOR', section: parsed.tingSeat.section || '' };
         if (Array.isArray(parsed.wishes)) state.wishes = parsed.wishes;
       } catch (e) {}
     }
@@ -1226,8 +1323,6 @@
         renderWishes();
         renderConcertBag();
         renderEtrsChecklist();
-        syncTingInputs();
-        renderTingSeatGuide();
       }
     });
 
@@ -1393,30 +1488,6 @@
       }));
     }
 
-    // Ting seat guide
-    const TIER_MAP = { FLOOR: '1F 平面區 (PA–PD)', LOWER_1XX: '1xx 下層看台', MID_4XX: '4xx 中層看台', UPPER_6XX: '6xx 高層看台' };
-    const tingTierEl = document.getElementById('ting-tier-select');
-    const tingSecEl = document.getElementById('ting-sec-input');
-    function syncTingInputs() {
-      tingTierEl.value = TIER_MAP[state.tingSeat.tier] ? state.tingSeat.tier : 'FLOOR';
-      tingSecEl.value = state.tingSeat.section || '';
-    }
-    function renderTingSeatGuide() {
-      const label = TIER_MAP[state.tingSeat.tier] || TIER_MAP.FLOOR;
-      const sec = (state.tingSeat.section || '').trim().toUpperCase();
-      document.getElementById('ting-seat-headline').textContent = sec ? `${label} · ${sec} 區` : '尚未填區號';
-      document.getElementById('itin-seat-line').textContent = sec ? `席位：張・瀚・舒 PB13 區 9 排 ｜ 婷 ${label} · ${sec} 區` : '席位：張・瀚・舒 PB13 區 9 排';
-      document.getElementById('ting-route-output').innerHTML = state.tingSeat.tier === 'FLOOR'
-        ? '從 Stadium MRT (CC6) Exit B 出站後，走 1F 平面層 Floor 專屬安檢通道，可與張・瀚・舒 17:30 一起進場。'
-        : `從 Stadium MRT (CC6) Exit B 出站後，沿戶外斜坡上 Level 1 Plaza 找 ${sec || label} 對應閘口安檢，散場統一至 Kallang Wave Mall 1F 入口會合。`;
-    }
-    document.getElementById('save-ting-btn')?.addEventListener('click', () => {
-      state.tingSeat = { tier: tingTierEl.value, section: tingSecEl.value.trim().toUpperCase() };
-      saveSharedCache();
-      renderTingSeatGuide();
-      showToast('已更新婷的進場動線');
-    });
-
     // Wish Pool + Cloud Sync
     const wishInput = document.getElementById('wish-input');
     const wishDaySelect = document.getElementById('wish-day-select');
@@ -1424,7 +1495,7 @@
       const t = (text || '').toLowerCase();
       if (/樟宜|jewel|機場|寶可夢|退稅|etrs/.test(t)) return '樟宜 Jewel';
       if (/體育場|聖淘沙|環球|uss|海灘|vivocity|港灣/.test(t)) return '港灣／聖淘沙';
-      if (/美術館|博物館|市政區/.test(t)) return '市政區雙館';
+      if (/美術館|博物館|市政區|rave|dance mirror|光雕/.test(t)) return '市政區雙館';
       if (/烏節|orchard|紐巴魯|new bahru|武吉士|bugis|chagee/.test(t)) return '烏節路／紐巴魯';
       return '不限';
     }
@@ -1528,8 +1599,6 @@
     renderWishes();
     renderConcertBag();
     renderEtrsChecklist();
-    syncTingInputs();
-    renderTingSeatGuide();
     if (navigator.onLine) syncFromSheet();
   </script>
 </body>

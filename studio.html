@@ -2,43 +2,63 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AVA STUDIO · 9:16 Story Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTS THE CITY 'ARIRANG'逮丸郎出發SG · 2026.12.16-20</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arirang: {
+              bg: '#F7F6FA',
+              section: '#EAE4F7',
+              card: '#FFFFFF',
+              border: '#C6BDDD',
+              ink: '#1E1B2E',
+              muted: '#57536B',
+              purple: '#7C5DFA',
+              purpleHover: '#6948EA',
+              purpleDark: '#5335C9',
+              purpleLight: '#EFEAFF',
+              lavenderSoft: '#ECE6FF',
+              lavenderBorder: '#B9A7EE',
+              red: '#B87373',
+              redHover: '#A66161',
+              redDark: '#8E4B4E',
+              redLight: '#F8ECEC',
+              mist: '#ECE6FF',
+              lavender: '#F5F3FF'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #faf7fc;
-      --card: #ffffff;
-      --lavender: #c4b5fd;
-      --lavender-soft: #efeaff;
-      --lavender-deep: #6d599e;
-      --morandi-red: #b5535c;
-      --crimson: #8f2d3b;
-      --ink: #2f2633;
-      --muted: #6f6375;
-      --border: #e5dceb;
+    html {
+      scroll-behavior: smooth;
+      background-color: #F7F6FA;
+      color: #1E1B2E;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 16px 14px 36px;
-      background: linear-gradient(165deg, #fbf8fd 0%, #f4edf9 55%, #f9eff0 100%);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #F7F6FA;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+      padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
     }
-    .wrap {
-      max-width: 460px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .soft-lav-active {
+      background-color: #ECE6FF !important;
+      color: #4C2EC4 !important;
+      border: 1.5px solid #B5A1EC !important;
+      box-shadow: 0 1px 3px rgba(83, 53, 201, 0.09);
     }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 2px;
+    .story-count-btn {
+      min-height: 44px;
     }
     .nav-link {
       text-decoration: none;
@@ -46,261 +66,513 @@
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 999px;
-      background: var(--lavender-soft);
-      color: var(--lavender-deep);
+      background: #efeaff;
+      color: #6d599e;
       border: 1px solid #d9cdf7;
       white-space: nowrap;
     }
     .nav-link.red {
       background: #f9eaec;
-      color: var(--crimson);
+      color: #8f2d3b;
       border-color: #e6c1c6;
     }
     .brand {
       font-size: 13px;
       letter-spacing: 0.2em;
       font-weight: 800;
-      color: var(--crimson);
+      color: #8f2d3b;
       text-align: center;
-    }
-    .preview-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 10px;
-      box-shadow: 0 10px 28px rgba(109, 89, 158, 0.1);
-      display: flex;
-      justify-content: center;
-    }
-    canvas {
-      width: 100%;
-      max-width: 315px;
-      aspect-ratio: 9 / 16;
-      border-radius: 14px;
-      display: block;
-      background: #f5effa;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 6px 18px rgba(143, 45, 59, 0.05);
-    }
-    .label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      flex: 1 1 auto;
-      min-height: 40px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fbf9fd;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .pill.active {
-      background: var(--lavender-soft);
-      border-color: var(--lavender-deep);
-      color: var(--lavender-deep);
-    }
-    .pill.red.active {
-      background: #f9eaec;
-      border-color: var(--crimson);
-      color: var(--crimson);
-    }
-    select, textarea, input[type="file"] {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      font-size: 14px;
-      color: var(--ink);
-      background: #fcfbfe;
-      font-family: inherit;
-    }
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-    .magic-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .btn {
-      min-height: 44px;
-      border: none;
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-lavender {
-      background: var(--lavender-soft);
-      color: var(--lavender-deep);
-      border: 1px solid #d7cbf7;
-    }
-    .btn-morandi {
-      background: #f8e8ea;
-      color: var(--crimson);
-      border: 1px solid #e7c2c7;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--morandi-red), var(--crimson));
-      color: #fff;
-    }
-    .btn-secondary {
-      background: #efeaff;
-      color: var(--lavender-deep);
-    }
-    .status {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      min-height: 16px;
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <a class="nav-link" href="./index.html">← 回手冊</a>
-      <span class="brand">AVA STUDIO</span>
-      <a class="nav-link red" href="./atlas.html">集章 →</a>
-    </header>
+<body class="relative min-h-screen pb-28 text-arirang-ink antialiased selection:bg-arirang-lavenderSoft selection:text-arirang-purpleDark">
 
-    <div class="preview-box">
-      <canvas id="storyCanvas" width="1080" height="1920"></canvas>
-    </div>
-
-    <div class="panel">
-      <div>
-        <span class="label">主題風格</span>
-        <div class="row" id="themeButtons">
-          <button type="button" class="pill red active" data-theme="crimson">ARIRANG 緋紅海報</button>
-          <button type="button" class="pill" data-theme="lavender">柔霧薰衣草</button>
-          <button type="button" class="pill" data-theme="polaroid">斜角拍立得</button>
-        </div>
-      </div>
-
-      <div>
-        <span class="label">日期頁籤</span>
-        <select id="daySelect"></select>
-      </div>
-
-      <div>
-        <span class="label">上傳照片</span>
-        <input type="file" id="photoInput" accept="image/*" />
-      </div>
-
-      <div>
-        <span class="label">今日一句 / 心得</span>
-        <textarea id="captionInput" placeholder="寫下今天的片段或心情…"></textarea>
-      </div>
-
-      <div class="magic-row">
-        <button type="button" class="btn btn-lavender" id="spellBtn">讓庭禕變魔法</button>
-        <button type="button" class="btn btn-morandi" id="btsBtn">防彈有話要說</button>
-      </div>
-
-      <div class="magic-row">
-        <button type="button" class="btn btn-primary" id="downloadBtn">下載 PNG</button>
-        <button type="button" class="btn btn-secondary" id="shareBtn">分享限動</button>
-      </div>
-      <div class="status" id="statusText"></div>
-    </div>
+  <!-- Toast Banner -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] rounded-2xl bg-arirang-ink px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg transition-all duration-200">
+    <span id="toast-message">已更新</span>
   </div>
 
-  <script>
-    const DAYS = [
-      { id: "d1", date: "DEC 16, 2026", desc: "Jewel Changi · Harbourfront Check-in" },
-      { id: "d2", date: "DEC 17, 2026", desc: "National Stadium · CAT 1 PB13 Row 9" },
-      { id: "d3", date: "DEC 18, 2026", desc: "Universal Studios Singapore · 10:00–21:00" },
-      { id: "d4", date: "DEC 19, 2026", desc: "Orchard & Civic District · Stamp Rally" },
-      { id: "d5", date: "DEC 20, 2026", desc: "Sentosa Palawan Beach · Flight Home" }
-    ];
+  <header class="mx-auto max-w-2xl px-4 pt-4 flex items-center justify-between gap-2">
+    <a class="nav-link" href="./index.html">← 回手冊</a>
+    <span class="brand">AVA STUDIO</span>
+    <a class="nav-link red" href="./atlas.html">集章 →</a>
+  </header>
 
-    const NAME_ORDERS = {
-      crimson: ["張", "瀚", "舒", "婷"],
-      lavender: ["瀚", "舒", "婷", "張"],
-      polaroid: ["舒", "婷", "張", "瀚"]
-    };
+  <main class="relative z-10 mx-auto max-w-2xl px-4 pt-4">
+    <!-- ========================================================= -->
+    <!-- TAB 6: ✨ 9:16 AVA STUDIO                                 -->
+    <!-- ========================================================= -->
+    <section id="tab-story" class="tab-panel space-y-4">
+      <div class="rounded-2xl border-2 border-arirang-border bg-white p-3.5 sm:p-4 shadow-sm space-y-2.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-arirang-ink">9:16 AVA STUDIO</h2>
+          <p class="mt-0.5 text-xs font-semibold text-arirang-muted">心得限動 📸 純本機合成，弱網可用</p>
+        </div>
 
-    const SPELLS = [
-      "LUMOS MAXIMA · PURPLE LIGHT",
-      "WINGARDIUM LEVIOSA · SOFT GLOW",
-      "EXPECTO PATRONUM · SINGAPORE 2026",
-      "ALOHOMORA · STAMP UNLOCKED",
-      "FELIX FELICIS · FRONT ROW LUCK"
-    ];
+        <div class="space-y-2">
+          <div>
+            <label for="story-day-select" class="block text-xs font-bold text-arirang-ink mb-1">1. 日期範圍</label>
+            <select id="story-day-select" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none">
+              <option value="ALL">DEC 16–20, 2026 · Five days chasing purple lights</option>
+              <option value="D1">D1 · DEC 16, 2026 · Touchdown at Jewel and Marina Bay glow</option>
+              <option value="D2">D2 · DEC 17, 2026 · ARIRANG night at National Stadium</option>
+              <option value="D3">D3 · DEC 18, 2026 · Island thrills from Minion Land to dusk</option>
+              <option value="D4">D4 · DEC 19, 2026 · Civic galleries and Sentosa sea breeze</option>
+              <option value="D5">D5 · DEC 20, 2026 · Final Jewel stroll before flying home</option>
+            </select>
+          </div>
 
-    const BTS_QUOTES = [
-      "You know it all, you're my best friend. — 봄날",
-      "Shining through the city with a little funk and soul. — Dynamite",
-      "I Purple You — 보라해",
-      "Lachimolala! Tonight belongs to the stadium lights.",
-      "Past the winter chill, spring day waits right ahead."
-    ];
+          <div>
+            <span class="block text-xs font-bold text-arirang-ink mb-1">2. 風格切換</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-story-theme="red_poster" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition soft-lav-active leading-tight">紅底海報風</button>
+              <button type="button" data-story-theme="polaroid" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight">粉紫拍立得風</button>
+              <button type="button" data-story-theme="swim_team" class="story-theme-btn min-h-[44px] rounded-xl px-1.5 py-1.5 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight">藍白游泳隊風</button>
+            </div>
+          </div>
 
-    const state = {
-      theme: "crimson",
-      dayIndex: 0,
-      spell: SPELLS[0],
-      quote: BTS_QUOTES[0],
-      caption: "",
-      photo: null
-    };
+          <div>
+            <span class="block text-xs font-bold text-arirang-ink mb-1">3. 照片數量</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-photo-count="1" class="story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border">1 張</button>
+              <button type="button" data-photo-count="2" class="story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active">2 張</button>
+              <button type="button" data-photo-count="3" class="story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border">3 張</button>
+              <button type="button" data-photo-count="4" class="story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border">4 張</button>
+            </div>
+          </div>
 
-    const canvas = document.getElementById("storyCanvas");
-    const ctx = canvas.getContext("2d");
-    const daySelect = document.getElementById("daySelect");
-    const captionInput = document.getElementById("captionInput");
-    const statusText = document.getElementById("statusText");
+          <div>
+            <span class="block text-xs font-bold text-arirang-ink mb-1">4. 照片排列方式</span>
+            <div id="story-layout-group" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
 
-    DAYS.forEach((d, idx) => {
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = `${d.date} — ${d.desc}`;
-      daySelect.appendChild(opt);
-    });
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="story-photo-input" class="inline-flex flex-1 min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-arirang-lavenderBorder bg-arirang-lavenderSoft px-3 py-1.5 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
+              <span id="story-photo-label">📷 上傳本機照片（最多 4 張）</span>
+            </label>
+            <input id="story-photo-input" type="file" accept="image/*" multiple class="hidden" />
+            <button type="button" id="story-clear-photo-btn" class="hidden min-h-[44px] rounded-xl bg-arirang-redLight px-3.5 py-1.5 text-xs font-bold text-arirang-redDark hover:opacity-90 transition">清除照片</button>
+          </div>
 
-    function drawSparkle(x, y, r, color) {
+          <div class="space-y-1">
+            <span class="block text-xs font-bold text-arirang-ink">5. 防彈隨機金句／歌詞／名言</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="bts-say-btn" class="flex-1 min-h-[42px] rounded-xl soft-lav-active px-3 py-1.5 text-xs font-bold hover:opacity-90 transition">
+                💜 防彈有話要說
+              </button>
+            </div>
+            <div id="bts-say-preview" class="rounded-xl bg-arirang-bg border border-arirang-border px-3 py-1.5 text-sm font-bold text-arirang-ink leading-relaxed"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="story-note-input" class="text-xs font-bold text-arirang-ink">6. 自由輸入心得（最多160字）</label>
+              <span id="story-note-count" class="text-[11px] font-semibold text-arirang-muted tabular-nums">0 / 160</span>
+            </div>
+            <textarea id="story-note-input" rows="2" maxlength="160" placeholder="寫下今天在新加坡最想記住的瞬間…留空則自動隱藏" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-1.5 text-sm text-arirang-ink leading-relaxed focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none resize-y"></textarea>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="story-mvp-input" class="text-xs font-bold text-arirang-ink">7. 本日 MVP（選填）</label>
+              <span id="story-mvp-count" class="text-[11px] font-semibold text-arirang-muted tabular-nums">0 / 60</span>
+            </div>
+            <input id="story-mvp-input" type="text" maxlength="60" placeholder="留空則不顯示" class="w-full rounded-xl border border-arirang-border bg-arirang-bg px-3 py-1.5 text-sm font-bold text-arirang-ink leading-snug focus:border-arirang-lavenderBorder focus:bg-white focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" id="story-random-btn" class="min-h-[44px] rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-3 py-2 text-xs font-bold text-arirang-purpleDark hover:opacity-90 transition">
+              ✨ 讓庭禕變魔法
+            </button>
+            <button type="button" id="story-generate-btn" class="min-h-[44px] rounded-xl soft-lav-active px-3 py-2 text-xs font-bold hover:opacity-90 transition">
+              🎨 立即更新 9:16 圖卡
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-arirang-border space-y-2.5">
+          <div id="story-preview-stage" class="relative mx-auto w-full max-w-[270px] overflow-hidden rounded-2xl border-2 border-arirang-border bg-arirang-bg shadow-md aspect-[9/16]">
+            <div id="story-polaroid-svg-host" class="pointer-events-none absolute inset-0 z-0 hidden" aria-hidden="true"></div>
+            <canvas id="story-canvas" width="1080" height="1920" class="relative z-10 block h-full w-full"></canvas>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="story-download-btn" class="min-h-[44px] rounded-xl bg-arirang-ink px-3 py-2 text-xs font-bold text-white hover:opacity-90 transition">
+              📤 分享／下載圖卡
+            </button>
+            <button type="button" id="story-copy-btn" class="min-h-[44px] rounded-xl border border-arirang-border bg-arirang-bg px-3 py-2 text-xs font-bold text-arirang-ink hover:border-arirang-lavenderBorder transition">
+              📋 複製句子
+            </button>
+          </div>
+          <div id="story-fallback-wrap" class="hidden rounded-xl border border-arirang-border bg-arirang-bg p-2.5 text-center space-y-1.5">
+            <p class="text-[11px] font-bold text-arirang-ink">若瀏覽器未自動存檔，請長按下方圖片「加入照片／儲存影像」</p>
+            <img id="story-fallback-img" alt="9:16 分享圖卡預覽" loading="lazy" class="mx-auto aspect-[9/16] w-[210px] rounded-xl border border-arirang-border object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 mx-auto max-w-2xl px-4 pt-8 pb-4 text-center">
+    <p class="text-[11px] font-semibold tracking-[0.14em] text-arirang-muted/85">Made by Ava &nbsp;·&nbsp; 2026 SG</p>
+  </footer>
+
+  <script type="module">
+    function drawArirangThreeCirclesCanvas(ctx, cx, cy, scale = 1, fill = '#FF2E47', cutout = '#16070A') {
       ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = color;
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      const offsets = [-36, 0, 36];
+      const r = 13.5;
+
+      // 1. Left circle: ring with center hole
       ctx.beginPath();
-      ctx.moveTo(0, -r);
-      ctx.quadraticCurveTo(0, 0, r, 0);
-      ctx.quadraticCurveTo(0, 0, 0, r);
-      ctx.quadraticCurveTo(0, 0, -r, 0);
-      ctx.quadraticCurveTo(0, 0, 0, -r);
-      ctx.closePath();
+      ctx.arc(offsets[0], 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
       ctx.fill();
+      ctx.beginPath();
+      ctx.arc(offsets[0], 0, 4.6, 0, Math.PI * 2);
+      ctx.fillStyle = cutout;
+      ctx.fill();
+
+      // 2. Middle circle: two horizontal white cuts
+      ctx.beginPath();
+      ctx.arc(offsets[1], 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.fillStyle = cutout;
+      ctx.fillRect(offsets[1] - r - 1, -6.2, (r + 1) * 2, 2.8);
+      ctx.fillRect(offsets[1] - r - 1, 3.4, (r + 1) * 2, 2.8);
+
+      // 3. Right circle: two horizontal cuts + vertical cut in middle band
+      ctx.beginPath();
+      ctx.arc(offsets[2], 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.fillStyle = cutout;
+      ctx.fillRect(offsets[2] - r - 1, -6.2, (r + 1) * 2, 2.8);
+      ctx.fillRect(offsets[2] - r - 1, 3.4, (r + 1) * 2, 2.8);
+      ctx.fillRect(offsets[2] - 2.2, -3.6, 4.4, 7.2);
+
       ctx.restore();
     }
 
-    function drawRoundedRect(x, y, w, h, r) {
+    // Structured BTS lines: classic quotes/memes, healing lyrics, and hype chant lyrics
+    const BTS_LINES = [
+      { type: 'saying', lang: 'ko', text: '라지몰라라' },
+      { type: 'saying', lang: 'en', text: 'I PURPLE U' },
+      { type: 'saying', lang: 'en', text: 'Jimin, you got no jams.' },
+      { type: 'saying', lang: 'en', text: 'Worldwide Handsome, you know?' },
+      { type: 'quote', lang: 'en', text: 'Love yourself, speak yourself.' },
+      { type: 'quote', lang: 'en', text: 'Teamwork makes the dream work.' },
+      { type: 'saying', lang: 'ko', text: '보라해' },
+      { type: 'saying', lang: 'ko', text: '아포방포' },
+      { type: 'lyric', lang: 'ko', title: '봄날', year: '2017', text: '추운 겨울 끝을 지나 다시 봄날이 올 때까지' },
+      { type: 'lyric', lang: 'ko', title: '소우주', year: '2019', text: '어두운 밤 외로워 마 별처럼 다 빛나니까' },
+      { type: 'lyric', lang: 'ko', title: 'Magic Shop', year: '2018', text: '내가 나인 게 싫은 날 영영 사라지고 싶은 날 문을 하나 만들자 너의 맘 속에다' },
+      { type: 'lyric', lang: 'en', title: "Zero O'Clock", year: '2020', text: 'And you gonna be happy' },
+      { type: 'lyric', lang: 'ko', title: 'MIC Drop', year: '2017', text: '미안해 엄마 잘 나가서 너무 미안해' },
+      { type: 'lyric', lang: 'ko', title: '불타오르네 (FIRE)', year: '2016', text: '싹 다 불태워라 Bow wow wow' },
+      { type: 'lyric', lang: 'en', title: 'IDOL', year: '2018', text: "You can't stop me lovin' myself" },
+      { type: 'lyric', lang: 'en', title: 'Dynamite', year: '2020', text: 'Shining through the city with a little funk and soul' }
+    ];
+
+    const AVA_SPELL_WATERMARKS = [
+      'Ava 說 咪斯咖慕斯卡 米奇是我，你爹！',
+      '張 念了 霹靂卡霹靂拉拉',
+      'Ava 念了 隱藏著黑暗力量的鑰匙啊，封印解除！',
+      '德偉 大喊 阿里郎快顯靈',
+      '張 說 Do-Re-Mi-So',
+      'Ava：咪路、咪路、咪路 de ポン！',
+      'Ava張：整整石化',
+      'Yee 喊了 去去武器走',
+      'Ava 念了 溫嘎低歐 勒逼歐薩',
+      'Ting Yi cast Lumos Maxima!',
+      'Ava cast Expecto Patronum!',
+      'Ava Chang cast Wingardium Leviosa!'
+    ];
+
+    function formatBtsLine(entry) {
+      if (!entry) return '';
+      if (typeof entry === 'string') return entry;
+      if (entry.type === 'lyric' && entry.title) {
+        const meta = entry.year ? `${entry.title} · ${entry.year}` : entry.title;
+        return `${meta}\n${entry.text}`;
+      }
+      return entry.text;
+    }
+
+    const STORY_DAY_META = {
+      ALL: 'DEC 16–20, 2026 · Five days chasing purple lights',
+      D1: 'D1 · DEC 16, 2026 · Touchdown at Changi & Jewel glow',
+      D2: 'D2 · DEC 17, 2026 · ARIRANG night at National Stadium',
+      D3: 'D3 · DEC 18, 2026 · Island thrills from Minion Land to dusk',
+      D4: 'D4 · DEC 19, 2026 · Civic galleries and Sentosa sea breeze',
+      D5: 'D5 · DEC 20, 2026 · Final Jewel stroll before flying home'
+    };
+
+    const THEME_NAME_ORDER = {
+      red_poster: 'PASS NO. 2026-12  |  CREW: 張 · 瀚 · 舒 · 婷',
+      polaroid: 'MEMORIES · 張 ♡ 瀚 ♡ 舒 ♡ 婷',
+      swim_team: 'SWIMMER CLUB  |  LANE 1-4: 張 · 瀚 · 舒 · 婷'
+    };
+
+    const STORY_LAYOUT_OPTIONS = {
+      1: [
+        { id: 0, label: '滿版主圖' },
+        { id: 1, label: '留白海報框' }
+      ],
+      2: [
+        { id: 0, label: '上下雙格' },
+        { id: 1, label: '左右雙拼' },
+        { id: 2, label: '一大一小錯落' }
+      ],
+      3: [
+        { id: 0, label: '上大下二' },
+        { id: 1, label: '左大右二' },
+        { id: 2, label: '三格拼貼' }
+      ],
+      4: [
+        { id: 0, label: '2×2 均分格' },
+        { id: 1, label: '主圖＋三小圖' },
+        { id: 2, label: '錯落相簿風' }
+      ]
+    };
+
+    function compressImageFile(file, maxWidth = 360, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxWidth / (img.width || maxWidth));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2000);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => legacyCopy(text, successMsg));
+      } else {
+        legacyCopy(text, successMsg);
+      }
+    }
+
+    function legacyCopy(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('請長按複製');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showAutoTip() {}
+
+    // =========================================================
+    // 9:16 AVA STUDIO Canvas Engine
+    // =========================================================
+    const storyDaySelect = document.getElementById('story-day-select');
+    const storyLayoutGroup = document.getElementById('story-layout-group');
+    const storyPhotoInput = document.getElementById('story-photo-input');
+    const storyPhotoLabel = document.getElementById('story-photo-label');
+    const storyClearPhotoBtn = document.getElementById('story-clear-photo-btn');
+    const btsSayBtn = document.getElementById('bts-say-btn');
+    const btsSayPreview = document.getElementById('bts-say-preview');
+    const storyNoteInput = document.getElementById('story-note-input');
+    const storyMvpInput = document.getElementById('story-mvp-input');
+    const storyGenerateBtn = document.getElementById('story-generate-btn');
+    const storyRandomBtn = document.getElementById('story-random-btn');
+    const storyDownloadBtn = document.getElementById('story-download-btn');
+    const storyCopyBtn = document.getElementById('story-copy-btn');
+    const storyCanvas = document.getElementById('story-canvas');
+
+    let loadedStoryImgs = [];
+    let storyTheme = 'red_poster'; // 'red_poster' | 'polaroid' | 'swim_team'
+    let storyPhotoCount = 2;       // 1 | 2 | 3 | 4
+    let layoutVariant = 0;
+    let activeLineIdx = 0;
+    let quoteLayoutStyle = 0;      // 0: big-quote magazine | 1: left vertical bar | 2: centered pill box
+    let activeSpellIdx = 0;
+
+    const MVP_PREFIXES = [
+      'MVP',
+      "TODAY'S MVP",
+      '今日功臣',
+      '今日最罩',
+      '今日第一名',
+      'BEST OF TODAY',
+      'LANE 1 MVP',
+      '拉機摸拉拉',
+      '最ㄎㄞˋ的',
+      '20歲 負責場割'
+    ];
+    let activeMvpPrefixIdx = 0;
+    function pickNextMvpPrefix() {
+      if (MVP_PREFIXES.length <= 1) return;
+      let next = Math.floor(Math.random() * MVP_PREFIXES.length);
+      if (next === activeMvpPrefixIdx) {
+        next = (next + 1) % MVP_PREFIXES.length;
+      }
+      activeMvpPrefixIdx = next;
+    }
+    function formatMvpLabel(text) {
+      const prefix = MVP_PREFIXES[activeMvpPrefixIdx] || 'MVP';
+      return `${prefix} · ${text}`;
+    }
+
+    function pickNextSpellWatermark() {
+      if (AVA_SPELL_WATERMARKS.length <= 1) return;
+      let next = Math.floor(Math.random() * AVA_SPELL_WATERMARKS.length);
+      if (next === activeSpellIdx) {
+        next = (next + 1) % AVA_SPELL_WATERMARKS.length;
+      }
+      activeSpellIdx = next;
+    }
+    let dateJitterAngle = 0.06;    // radians within [-8deg, +8deg]
+    let dateJitterSide = 'right';  // 'left' | 'right'
+
+    const storyNoteCountEl = document.getElementById('story-note-count');
+    const storyMvpCountEl = document.getElementById('story-mvp-count');
+    function updateStoryCharCounts() {
+      if (storyNoteCountEl && storyNoteInput) {
+        storyNoteCountEl.textContent = `${Array.from(storyNoteInput.value).length} / 160`;
+      }
+      if (storyMvpCountEl && storyMvpInput) {
+        storyMvpCountEl.textContent = `${Array.from(storyMvpInput.value).length} / 60`;
+      }
+    }
+
+    // Restore persisted reflection/MVP draft & style on reload (offline/low-battery resilience)
+    try {
+      const savedDraft = JSON.parse(localStorage.getItem('ava_studio_draft_v2') || '{}');
+      if (typeof savedDraft.note === 'string' && storyNoteInput) storyNoteInput.value = savedDraft.note;
+      if (typeof savedDraft.mvp === 'string' && storyMvpInput) storyMvpInput.value = savedDraft.mvp;
+      if (savedDraft.day && STORY_DAY_META[savedDraft.day]) storyDaySelect.value = savedDraft.day;
+      if (['red_poster', 'polaroid', 'swim_team'].includes(savedDraft.theme)) storyTheme = savedDraft.theme;
+      if ([1, 2, 3, 4].includes(Number(savedDraft.photoCount))) storyPhotoCount = Number(savedDraft.photoCount);
+      if (Number.isInteger(savedDraft.layoutVariant)) layoutVariant = savedDraft.layoutVariant;
+      if (Number.isInteger(savedDraft.lineIdx) && savedDraft.lineIdx >= 0 && savedDraft.lineIdx < BTS_LINES.length) {
+        activeLineIdx = savedDraft.lineIdx;
+      }
+    } catch (e) {}
+    updateStoryCharCounts();
+
+    function saveStoryDraft() {
+      updateStoryCharCounts();
+      try {
+        localStorage.setItem('ava_studio_draft_v2', JSON.stringify({
+          note: storyNoteInput ? storyNoteInput.value : '',
+          mvp: storyMvpInput ? storyMvpInput.value : '',
+          day: storyDaySelect.value,
+          theme: storyTheme,
+          photoCount: storyPhotoCount,
+          layoutVariant,
+          lineIdx: activeLineIdx
+        }));
+      } catch (e) {}
+    }
+
+    const DATE_BADGE_PRESETS = [
+      { deg: -6.5, side: 'left' },
+      { deg: -3.2, side: 'right' },
+      { deg: 4.0, side: 'left' },
+      { deg: 6.8, side: 'right' },
+      { deg: -5.0, side: 'right' },
+      { deg: 2.5, side: 'left' }
+    ];
+    let lastDatePresetIdx = -1;
+
+    function randomizeDateJitter() {
+      let nextIdx = Math.floor(Math.random() * DATE_BADGE_PRESETS.length);
+      if (DATE_BADGE_PRESETS.length > 1 && nextIdx === lastDatePresetIdx) {
+        nextIdx = (nextIdx + 1) % DATE_BADGE_PRESETS.length;
+      }
+      lastDatePresetIdx = nextIdx;
+      const preset = DATE_BADGE_PRESETS[nextIdx];
+      dateJitterAngle = (preset.deg * Math.PI) / 180;
+      dateJitterSide = preset.side;
+    }
+
+    function updateBtsLinePreview() {
+      btsSayPreview.textContent = formatBtsLine(BTS_LINES[activeLineIdx] || BTS_LINES[0]).replace('\n', ' — ');
+    }
+
+    btsSayBtn.addEventListener('click', () => {
+      let next = Math.floor(Math.random() * BTS_LINES.length);
+      if (BTS_LINES.length > 1 && next === activeLineIdx) next = (next + 1) % BTS_LINES.length;
+      activeLineIdx = next;
+      quoteLayoutStyle = (quoteLayoutStyle + 1) % 3;
+      pickNextSpellWatermark();
+      pickNextMvpPrefix();
+      randomizeDateJitter();
+      updateBtsLinePreview();
+      saveStoryDraft();
+      renderStoryCanvas();
+    showAutoTip(4);
+    });
+
+    function renderStoryLayoutButtons() {
+      const opts = STORY_LAYOUT_OPTIONS[storyPhotoCount] || STORY_LAYOUT_OPTIONS[2];
+      if (!opts.some(o => o.id === layoutVariant)) layoutVariant = 0;
+      storyLayoutGroup.innerHTML = opts.map(o => {
+        const active = o.id === layoutVariant;
+        return `<button type="button" data-layout-id="${o.id}" class="min-h-[40px] rounded-xl px-1.5 text-[11px] font-bold transition ${active ? 'soft-lav-active' : 'bg-arirang-bg text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder'}">${o.label}</button>`;
+      }).join('');
+      storyLayoutGroup.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          layoutVariant = Number(btn.dataset.layoutId);
+          renderStoryLayoutButtons();
+          renderStoryCanvas();
+        });
+      });
+    }
+
+    function updateStoryControls() {
+      document.querySelectorAll('.story-theme-btn').forEach(b => {
+        const active = b.dataset.storyTheme === storyTheme;
+        b.className = active
+          ? 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition soft-lav-active leading-tight'
+          : 'story-theme-btn min-h-[44px] rounded-xl px-1.5 py-2 text-[11px] font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border leading-tight';
+      });
+      document.querySelectorAll('.story-count-btn').forEach(b => {
+        const active = Number(b.dataset.photoCount) === storyPhotoCount;
+        b.className = active
+          ? 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active'
+          : 'story-count-btn min-h-[42px] rounded-xl text-xs font-bold transition bg-arirang-bg text-arirang-ink border border-arirang-border';
+      });
+      renderStoryLayoutButtons();
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -310,268 +582,1325 @@
       ctx.closePath();
     }
 
-    function drawPhotoCover(img, x, y, w, h) {
+    function drawImageCover(ctx, img, x, y, w, h) {
       const imgRatio = img.width / img.height;
       const boxRatio = w / h;
-      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      let dw = w, dh = h, dx = x, dy = y;
       if (imgRatio > boxRatio) {
-        sw = img.height * boxRatio;
-        sx = (img.width - sw) / 2;
+        dw = h * imgRatio;
+        dx = x - (dw - w) / 2;
       } else {
-        sh = img.width / boxRatio;
-        sy = (img.height - sh) / 2;
+        dh = w / imgRatio;
+        dy = y - (dh - h) / 2;
       }
-      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      ctx.drawImage(img, dx, dy, dw, dh);
     }
 
-    function wrapText(text, x, y, maxWidth, lineHeight, maxLines) {
-      const chars = Array.from(text);
-      let line = "";
-      let lineCount = 0;
-      for (let i = 0; i < chars.length; i++) {
-        const test = line + chars[i];
-        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
-          ctx.fillText(line, x, y + lineCount * lineHeight);
-          line = chars[i];
-          lineCount++;
-          if (lineCount >= maxLines - 1) break;
-        } else {
-          line = test;
+    // Character-safe & word-safe wrapping that strictly guarantees width <= maxW (never clips left/right)
+    function wrapCanvasLines(ctx, text, maxW, maxLines) {
+      const safeW = Math.max(80, maxW);
+      const paragraphs = String(text || '').split(/\n+/);
+      const lines = [];
+      const pushBrokenToken = (tok) => {
+        let chunk = '';
+        for (const ch of Array.from(tok)) {
+          const next = chunk + ch;
+          if (ctx.measureText(next).width > safeW && chunk) {
+            lines.push(chunk);
+            chunk = ch;
+            if (lines.length >= maxLines) return '';
+          } else {
+            chunk = next;
+          }
         }
+        return chunk;
+      };
+      for (const para of paragraphs) {
+        const trimmed = para.trim();
+        if (!trimmed) continue;
+        const words = trimmed.split(/\s+/);
+        const isAsciiSpace = words.length > 2 && /[\x20-\x7E]/.test(trimmed);
+        const tokens = isAsciiSpace ? words : Array.from(trimmed);
+        const sep = isAsciiSpace ? ' ' : '';
+        let line = '';
+        for (const tok of tokens) {
+          const test = line ? line + sep + tok : tok;
+          if (ctx.measureText(test).width > safeW) {
+            if (line) {
+              lines.push(line);
+              if (lines.length >= maxLines) return lines;
+              line = '';
+            }
+            if (ctx.measureText(tok).width > safeW) {
+              line = pushBrokenToken(tok);
+              if (lines.length >= maxLines) return lines;
+            } else {
+              line = tok;
+            }
+          } else {
+            line = test;
+          }
+        }
+        if (line && lines.length < maxLines) lines.push(line);
       }
-      if (line && lineCount < maxLines) {
-        ctx.fillText(line, x, y + lineCount * lineHeight);
+      return lines;
+    }
+
+    // Single-line clamped text helper: scales font down if needed, then appends ellipsis so text never overflows
+    function drawSafeSingleLine(ctx, text, x, y, maxW, opts = {}) {
+      const {
+        align = 'left',
+        fontFamily = '-apple-system, "Noto Sans TC", sans-serif',
+        fontWeight = '700',
+        fontSize = 26,
+        minFontSize = 18,
+        fontStyle = ''
+      } = opts;
+      const safeW = Math.max(60, maxW);
+      const raw = String(text || '');
+      let sz = fontSize;
+      const buildFont = (s) => `${fontStyle ? fontStyle + ' ' : ''}${fontWeight} ${s}px ${fontFamily}`;
+      ctx.font = buildFont(sz);
+      while (sz > minFontSize && ctx.measureText(raw).width > safeW) {
+        sz -= 1;
+        ctx.font = buildFont(sz);
+      }
+      let out = raw;
+      if (ctx.measureText(out).width > safeW) {
+        const chars = Array.from(out);
+        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > safeW) {
+          chars.pop();
+        }
+        out = chars.join('') + '…';
+      }
+      ctx.textAlign = align;
+      ctx.fillText(out, x, y);
+    }
+
+    function drawThreeCircleEmblem(ctx, cx, y, color, scale = 1.16) {
+      let cutout = '#FFFFFF';
+      if (storyTheme === 'red_poster') cutout = '#4A1822';
+      else if (storyTheme === 'polaroid') cutout = '#EFE1F7';
+      else if (storyTheme === 'swim_team') cutout = '#0369A1';
+      drawArirangThreeCirclesCanvas(ctx, cx, y, scale, color, cutout);
+    }
+
+    // Spell easter-egg watermark: placed strictly in top-right or bottom-right safe whitespace per theme,
+    // avoiding film sprocket holes, swim lane lines, date pills, and vector motifs, with a subtle tone-matched
+    // backing pill and softer opacity. Uses the exact same Canvas draw path for both live preview and PNG export.
+    function drawAvaWatermark(ctx, W, color) {
+      const spell = AVA_SPELL_WATERMARKS[activeSpellIdx] || AVA_SPELL_WATERMARKS[0];
+      const fontFamily = 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", sans-serif';
+      const preferTopRight = dateJitterSide === 'left';
+
+      let anchorX = W - 84;
+      let anchorY = 1866;
+      let maxW = 460;
+      let padX = 12;
+      let pillH = 26;
+      let pillRadius = 13;
+      let bgFill = 'rgba(247, 236, 252, 0.72)';
+      let bgStroke = 'rgba(124, 67, 166, 0.14)';
+      let textColor = 'rgba(84, 42, 114, 0.34)';
+
+      if (storyTheme === 'red_poster') {
+        // Stay inside content area (x <= W - 84) to clear right film sprocket holes (x >= W - 42),
+        // and auto-flip between inner top-right and inner bottom-right (above ticket stub) if date badge sits top-right.
+        anchorX = W - 84;
+        maxW = 330;
+        anchorY = preferTopRight ? 62 : 1752;
+        bgFill = 'rgba(54, 18, 26, 0.68)';
+        bgStroke = 'rgba(255, 224, 230, 0.12)';
+        textColor = 'rgba(255, 232, 236, 0.34)';
+      } else if (storyTheme === 'polaroid') {
+        // Clear border frame (34px) and vector motifs by backing with a soft lavender-cream pill.
+        anchorX = W - 62;
+        maxW = 420;
+        anchorY = preferTopRight ? 68 : 1858;
+        bgFill = 'rgba(245, 234, 250, 0.84)';
+        bgStroke = 'rgba(116, 68, 146, 0.14)';
+        textColor = 'rgba(75, 35, 106, 0.33)';
+      } else {
+        // Swim team theme: sit inside the solid top-right header band (y <= 246) or bottom-right footer band
+        // (y >= H - 144) so it never touches vertical swim lanes or the date strip.
+        anchorX = W - 84;
+        maxW = 360;
+        anchorY = preferTopRight ? 58 : 1890;
+        bgFill = 'rgba(3, 105, 161, 0.78)';
+        bgStroke = 'rgba(224, 242, 254, 0.14)';
+        textColor = 'rgba(224, 242, 254, 0.36)';
+      }
+
+      ctx.save();
+      let fontSize = 15;
+      const minFontSize = 11;
+      const safeTextW = Math.max(80, maxW - padX * 2);
+      ctx.font = `700 ${fontSize}px ${fontFamily}`;
+      while (fontSize > minFontSize && ctx.measureText(spell).width > safeTextW) {
+        fontSize -= 1;
+        ctx.font = `700 ${fontSize}px ${fontFamily}`;
+      }
+      let display = spell;
+      if (ctx.measureText(display).width > safeTextW) {
+        const chars = Array.from(display);
+        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > safeTextW) {
+          chars.pop();
+        }
+        display = chars.join('') + '…';
+      }
+      const measuredW = ctx.measureText(display).width;
+      const pillW = Math.min(maxW, measuredW + padX * 2);
+      const pillX = anchorX - pillW;
+      const pillY = anchorY - Math.round(pillH * 0.72);
+
+      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, pillRadius);
+      ctx.fillStyle = bgFill;
+      ctx.fill();
+      ctx.strokeStyle = bgStroke;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor || color;
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'right';
+      ctx.fillText(display, anchorX - padX, anchorY);
+      ctx.restore();
+    }
+
+    function drawSlotMedia(ctx, idx, x, y, w, h, radius, placeholderBg, placeholderInk) {
+      ctx.save();
+      if (radius > 0) {
+        drawRoundedRect(ctx, x, y, w, h, radius);
+        ctx.clip();
+      } else {
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+      }
+      if (loadedStoryImgs.length > 0) {
+        drawImageCover(ctx, loadedStoryImgs[idx % loadedStoryImgs.length], x, y, w, h);
+      } else {
+        ctx.fillStyle = placeholderBg;
+        ctx.fillRect(x, y, w, h);
+        // Subtle inner dashed frame so empty photo slots look intentional and ready to drop photos into
+        ctx.strokeStyle = placeholderInk;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([10, 8]);
+        drawRoundedRect(ctx, x + 18, y + 18, Math.max(20, w - 36), Math.max(20, h - 36), Math.max(6, radius - 4));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = placeholderInk;
+        drawSafeSingleLine(ctx, `PHOTO 0${idx + 1}`, x + w / 2, y + h / 2 + 8, w - 48, {
+          align: 'center',
+          fontWeight: '800',
+          fontSize: 28,
+          minFontSize: 18
+        });
+      }
+      ctx.restore();
+    }
+
+    function computeRectsForGrid(count, variant, px, py, pw, ph, gap) {
+      if (count === 1) {
+        if (variant === 1) return [{ x: px + 28, y: py + 28, w: pw - 56, h: ph - 56 }];
+        return [{ x: px, y: py, w: pw, h: ph }];
+      }
+      if (count === 2) {
+        if (variant === 1) {
+          const cw = (pw - gap) / 2;
+          return [
+            { x: px, y: py, w: cw, h: ph },
+            { x: px + cw + gap, y: py, w: cw, h: ph }
+          ];
+        }
+        if (variant === 2) {
+          const h0 = ph * 0.62;
+          const h1 = ph - h0 - gap;
+          return [
+            { x: px, y: py, w: pw, h: h0 },
+            { x: px + pw * 0.1, y: py + h0 + gap, w: pw * 0.9, h: h1 }
+          ];
+        }
+        const ch = (ph - gap) / 2;
+        return [
+          { x: px, y: py, w: pw, h: ch },
+          { x: px, y: py + ch + gap, w: pw, h: ch }
+        ];
+      }
+      if (count === 3) {
+        if (variant === 1) {
+          const w0 = pw * 0.58;
+          const w1 = pw - w0 - gap;
+          const ch = (ph - gap) / 2;
+          return [
+            { x: px, y: py, w: w0, h: ph },
+            { x: px + w0 + gap, y: py, w: w1, h: ch },
+            { x: px + w0 + gap, y: py + ch + gap, w: w1, h: ch }
+          ];
+        }
+        if (variant === 2) {
+          const ch = (ph - gap * 2) / 3;
+          return [
+            { x: px, y: py, w: pw * 0.92, h: ch },
+            { x: px + pw * 0.08, y: py + ch + gap, w: pw * 0.92, h: ch },
+            { x: px, y: py + (ch + gap) * 2, w: pw * 0.92, h: ch }
+          ];
+        }
+        const topH = ph * 0.56;
+        const botH = ph - topH - gap;
+        const halfW = (pw - gap) / 2;
+        return [
+          { x: px, y: py, w: pw, h: topH },
+          { x: px, y: py + topH + gap, w: halfW, h: botH },
+          { x: px + halfW + gap, y: py + topH + gap, w: halfW, h: botH }
+        ];
+      }
+      if (variant === 1) {
+        const topH = ph * 0.58;
+        const botH = ph - topH - gap;
+        const cw = (pw - gap * 2) / 3;
+        return [
+          { x: px, y: py, w: pw, h: topH },
+          { x: px, y: py + topH + gap, w: cw, h: botH },
+          { x: px + cw + gap, y: py + topH + gap, w: cw, h: botH },
+          { x: px + (cw + gap) * 2, y: py + topH + gap, w: cw, h: botH }
+        ];
+      }
+      if (variant === 2) {
+        const cw = (pw - gap) / 2;
+        const hA = ph * 0.44;
+        const hB = ph - hA - gap;
+        return [
+          { x: px, y: py, w: cw, h: hA },
+          { x: px + cw + gap, y: py, w: cw, h: hB },
+          { x: px, y: py + hA + gap, w: cw, h: hB },
+          { x: px + cw + gap, y: py + hB + gap, w: cw, h: hA }
+        ];
+      }
+      const cw = (pw - gap) / 2;
+      const ch = (ph - gap) / 2;
+      return [
+        { x: px, y: py, w: cw, h: ch },
+        { x: px + cw + gap, y: py, w: cw, h: ch },
+        { x: px, y: py + ch + gap, w: cw, h: ch },
+        { x: px + cw + gap, y: py + ch + gap, w: cw, h: ch }
+      ];
+    }
+
+    // Shared SVG vector watermark definition for the soft pink-lavender Polaroid theme (1080x1920)
+    // Contains all 6 motifs: ARIRANG three circles, ARMY door mark, BTS door mark, ARMY Bomb lightstick, KEEP SWIMMING, I PURPLE U
+    const POLAROID_WATERMARK_SLOTS = [
+      { kind: 'arirang', x: 112, y: 120, rot: -11, scale: 0.72, op: 0.115 },
+      { kind: 'army',    x: 966, y: 132, rot: 12,  scale: 0.80, op: 0.115 },
+      { kind: 'bomb',    x: 204, y: 274, rot: -16, scale: 0.86, op: 0.12 },
+      { kind: 'swim',    x: 874, y: 270, rot: 7,   scale: 0.78, op: 0.115 },
+      { kind: 'bts',     x: 78,  y: 446, rot: -9,  scale: 0.82, op: 0.12 },
+      { kind: 'purple',  x: 988, y: 462, rot: 11,  scale: 0.76, op: 0.115 },
+      { kind: 'arirang', x: 992, y: 654, rot: 9,   scale: 0.70, op: 0.11 },
+      { kind: 'bomb',    x: 84,  y: 678, rot: 14,  scale: 0.84, op: 0.115 },
+      { kind: 'swim',    x: 114, y: 888, rot: -8,  scale: 0.74, op: 0.105 },
+      { kind: 'bts',     x: 990, y: 892, rot: 10,  scale: 0.80, op: 0.115 },
+      { kind: 'purple',  x: 86,  y: 1106, rot: 8,  scale: 0.76, op: 0.115 },
+      { kind: 'army',    x: 984, y: 1114, rot: -12, scale: 0.80, op: 0.115 },
+      { kind: 'arirang', x: 126, y: 1296, rot: 6,  scale: 0.70, op: 0.11 },
+      { kind: 'bomb',    x: 964, y: 1294, rot: -15, scale: 0.82, op: 0.115 },
+      { kind: 'swim',    x: 68,  y: 1524, rot: -90, scale: 0.72, op: 0.105 },
+      { kind: 'purple',  x: 1012, y: 1532, rot: 90, scale: 0.72, op: 0.105 },
+      { kind: 'bts',     x: 138, y: 1796, rot: -7, scale: 0.78, op: 0.12 },
+      { kind: 'arirang', x: 328, y: 1812, rot: 5,  scale: 0.66, op: 0.11 },
+      { kind: 'army',    x: 752, y: 1812, rot: -5, scale: 0.78, op: 0.12 },
+      { kind: 'bomb',    x: 946, y: 1796, rot: 14, scale: 0.82, op: 0.12 },
+      // Subtle interior accents peeking naturally between tilted Polaroids
+      { kind: 'purple',  x: 540, y: 318, rot: -4,  scale: 0.76, op: 0.095 },
+      { kind: 'swim',    x: 542, y: 816, rot: 3,   scale: 0.80, op: 0.085 },
+      { kind: 'arirang', x: 540, y: 1352, rot: 0,  scale: 0.68, op: 0.095 }
+    ];
+
+    function buildPolaroidMotifSvgGroup(item, idx) {
+      const col = '#6D3B96';
+      const { kind, x, y, rot, scale, op } = item;
+      let inner = '';
+      if (kind === 'arirang') {
+        const maskId = `ari-wm-mask-${idx}`;
+        inner = `
+          <defs>
+            <mask id="${maskId}">
+              <rect x="-64" y="-24" width="128" height="48" fill="#FFFFFF"/>
+              <circle cx="-36" cy="0" r="4.6" fill="#000000"/>
+              <rect x="-15" y="-6.2" width="30" height="2.8" fill="#000000"/>
+              <rect x="-15" y="3.4" width="30" height="2.8" fill="#000000"/>
+              <rect x="21" y="-6.2" width="30" height="2.8" fill="#000000"/>
+              <rect x="21" y="3.4" width="30" height="2.8" fill="#000000"/>
+              <rect x="33.8" y="-3.6" width="4.4" height="7.2" fill="#000000"/>
+            </mask>
+          </defs>
+          <g mask="url(#${maskId})" fill="${col}">
+            <circle cx="-36" cy="0" r="13.5"/>
+            <circle cx="0" cy="0" r="13.5"/>
+            <circle cx="36" cy="0" r="13.5"/>
+          </g>
+        `;
+      } else if (kind === 'bts') {
+        inner = `
+          <polygon points="-22,-32 -2.8,-21 -2.8,14 -22,25" fill="${col}"/>
+          <polygon points="2.8,-21 22,-32 22,25 2.8,14" fill="${col}"/>
+          <text x="0" y="42" text-anchor="middle" fill="${col}" font-family="Arial Black, -apple-system, sans-serif" font-weight="900" font-size="16" letter-spacing="2.2">BTS</text>
+        `;
+      } else if (kind === 'army') {
+        inner = `
+          <polygon points="-22,-21 -2.8,-32 -2.8,25 -22,14" fill="${col}"/>
+          <polygon points="2.8,-32 22,-21 22,14 2.8,25" fill="${col}"/>
+          <text x="0" y="42" text-anchor="middle" fill="${col}" font-family="Arial Black, -apple-system, sans-serif" font-weight="900" font-size="14.5" letter-spacing="1.6">ARMY</text>
+        `;
+      } else if (kind === 'bomb') {
+        inner = `
+          <rect x="-3.2" y="-42" width="6.4" height="5.5" rx="1.6" fill="${col}"/>
+          <circle cx="0" cy="-18" r="18.5" fill="none" stroke="${col}" stroke-width="3.6"/>
+          <path d="M-8,-23 A10,10 0 0,1 6,-28" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="-7.5" y="0" width="15" height="6.5" rx="2.2" fill="${col}"/>
+          <rect x="-5.5" y="6" width="11" height="31" rx="4.2" fill="${col}"/>
+          <path d="M0,37 C0,47 10,49 11,42" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>
+        `;
+      } else if (kind === 'swim') {
+        inner = `
+          <path d="M-56,-9 Q-42,-17 -28,-9 T0,-9 T28,-9 T56,-9" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="0" y="10" text-anchor="middle" fill="${col}" font-family="ui-monospace, SFMono-Regular, Menlo, sans-serif" font-weight="900" font-size="15" letter-spacing="1.8">KEEP SWIMMING</text>
+        `;
+      } else {
+        inner = `
+          <path d="M0,-24 C-3,-30 -12,-30 -12,-22 C-12,-15 0,-8 0,-8 C0,-8 12,-15 12,-22 C12,-30 3,-30 0,-24 Z" fill="${col}"/>
+          <text x="0" y="12" text-anchor="middle" fill="${col}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="15.5" letter-spacing="2">I PURPLE U</text>
+        `;
+      }
+      return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})" opacity="${op}">${inner}</g>`;
+    }
+
+    function buildPolaroidWatermarkSvg(W = 1080, H = 1920) {
+      const motifsSvg = POLAROID_WATERMARK_SLOTS.map((it, idx) => buildPolaroidMotifSvgGroup(it, idx)).join('');
+      return `<svg id="polaroid-wm-svg" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;">
+        <defs>
+          <linearGradient id="polaroid-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F5E4F0"/>
+            <stop offset="55%" stop-color="#E7D5F7"/>
+            <stop offset="100%" stop-color="#F8E9DF"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="${W}" height="${H}" fill="url(#polaroid-bg-grad)"/>
+        ${motifsSvg}
+      </svg>`;
+    }
+
+    function syncPolaroidSvgHost(isPolaroid) {
+      const host = document.getElementById('story-polaroid-svg-host');
+      if (!host) return;
+      if (isPolaroid) {
+        if (!host.dataset.hydrated) {
+          host.innerHTML = buildPolaroidWatermarkSvg(1080, 1920);
+          host.dataset.hydrated = '1';
+        }
+        host.classList.remove('hidden');
+      } else {
+        host.classList.add('hidden');
       }
     }
 
-    function drawBorderSpell(spell, color) {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.font = "600 22px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(spell, 540, 62);
-      ctx.fillText(spell, 540, 1872);
-
-      ctx.save();
-      ctx.translate(48, 960);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText(spell, 0, 0);
-      ctx.restore();
-
-      ctx.save();
-      ctx.translate(1032, 960);
-      ctx.rotate(Math.PI / 2);
-      ctx.fillText(spell, 0, 0);
-      ctx.restore();
-      ctx.restore();
+    function loadPolaroidSvgImage() {
+      return new Promise((resolve) => {
+        const svgMarkup = buildPolaroidWatermarkSvg(1080, 1920);
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+      });
     }
 
-    function render() {
-      const W = 1080, H = 1920;
-      const day = DAYS[state.dayIndex];
-      const names = NAME_ORDERS[state.theme].join(" · ");
+    // Pure vector fallback draw if a browser blocks SVG data URI rasterization onto canvas
+    function drawPolaroidBackdropFallback(ctx, W, H) {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#F5E4F0');
+      g.addColorStop(0.55, '#E7D5F7');
+      g.addColorStop(1, '#F8E9DF');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      POLAROID_WATERMARK_SLOTS.forEach(({ kind, x, y, rot, scale, op }) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.scale(scale, scale);
+        ctx.globalAlpha = op;
+        ctx.fillStyle = '#6D3B96';
+        ctx.strokeStyle = '#6D3B96';
+        ctx.textAlign = 'center';
+        if (kind === 'arirang') {
+          drawArirangThreeCirclesCanvas(ctx, 0, 0, 1, '#6D3B96', '#EAD9F4');
+        } else if (kind === 'bts') {
+          ctx.beginPath(); ctx.moveTo(-22, -32); ctx.lineTo(-2.8, -21); ctx.lineTo(-2.8, 14); ctx.lineTo(-22, 25); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(2.8, -21); ctx.lineTo(22, -32); ctx.lineTo(22, 25); ctx.lineTo(2.8, 14); ctx.closePath(); ctx.fill();
+          ctx.font = '900 16px "Arial Black", sans-serif';
+          ctx.fillText('BTS', 0, 42);
+        } else if (kind === 'army') {
+          ctx.beginPath(); ctx.moveTo(-22, -21); ctx.lineTo(-2.8, -32); ctx.lineTo(-2.8, 25); ctx.lineTo(-22, 14); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(2.8, -32); ctx.lineTo(22, -21); ctx.lineTo(22, 14); ctx.lineTo(2.8, 25); ctx.closePath(); ctx.fill();
+          ctx.font = '900 14.5px "Arial Black", sans-serif';
+          ctx.fillText('ARMY', 0, 42);
+        } else if (kind === 'bomb') {
+          ctx.lineWidth = 3.6;
+          ctx.beginPath(); ctx.arc(0, -18, 18.5, 0, Math.PI * 2); ctx.stroke();
+          drawRoundedRect(ctx, -5.5, 6, 11, 31, 4); ctx.fill();
+        } else if (kind === 'swim') {
+          ctx.font = '900 15px monospace';
+          ctx.fillText('KEEP SWIMMING', 0, 10);
+        } else {
+          ctx.font = '900 15.5px sans-serif';
+          ctx.fillText('I PURPLE U', 0, 12);
+        }
+        ctx.restore();
+      });
+    }
+
+    // Measure exact height of active lower text rows (auto-collapses reflection row when item 6 is empty!)
+    function measureQuoteBlockMetrics(ctx, entry, safeW, maxBottomY, topBaseline) {
+      const quoteText = entry ? entry.text : '';
+      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
+      const mvpVal = storyMvpInput ? storyMvpInput.value.trim() : '';
+      ctx.save();
+      let qLines = [];
+      let quoteH = 0;
+      if (quoteLayoutStyle === 0) {
+        ctx.font = 'italic 800 44px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        qLines = wrapCanvasLines(ctx, quoteText, safeW - 48, 2);
+        quoteH = Math.max(1, qLines.length) * 58;
+      } else if (quoteLayoutStyle === 1) {
+        ctx.font = 'italic 800 43px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        qLines = wrapCanvasLines(ctx, quoteText, safeW - 32, 2);
+        quoteH = Math.max(1, qLines.length) * 58;
+      } else {
+        quoteH = 84;
+      }
+      const hasTrack = !!(entry && entry.type === 'lyric' && entry.title);
+      const trackH = hasTrack ? 40 : 0;
+      const hasMvp = mvpVal.length > 0;
+      const mvpH = hasMvp ? 46 : 0;
+      let noteLines = [];
+      if (noteText.length > 0) {
+        ctx.font = '600 31px -apple-system, "Noto Sans TC", sans-serif';
+        const availLines = Math.max(1, Math.min(3, Math.floor((maxBottomY - topBaseline - quoteH - trackH - mvpH + 40) / 44)));
+        noteLines = wrapCanvasLines(ctx, noteText, safeW, availLines);
+      }
+      const noteH = noteLines.length > 0 ? (8 + noteLines.length * 44) : 0;
+      ctx.restore();
+      return {
+        quoteText,
+        qLines,
+        quoteH,
+        hasTrack,
+        trackH,
+        mvpVal,
+        hasMvp,
+        mvpH,
+        noteText,
+        noteLines,
+        noteH,
+        totalH: quoteH + trackH + mvpH + noteH
+      };
+    }
+
+    // Dynamic compact box height: trims unused vertical padding when note/MVP are empty so extra height goes straight to the photos
+    function computeCompactInfoBoxHeight(ctx, entry, safeW, isTextOnly) {
+      if (isTextOnly) return 1320;
+      const m = measureQuoteBlockMetrics(ctx, entry, safeW, 1740, 1410);
+      const padded = m.totalH + 86;
+      return Math.max(216, Math.min(384, padded));
+    }
+
+    // Enlarged, high-legibility typography for Quote, MVP & Reflection; zero blank rows when field 6 (note) is empty
+    function drawBtsQuoteAndReflection(ctx, opts) {
+      const { entry, x, y, maxW, maxBottomY = 1728, boxTop = null, boxH = null, inkColor, subColor, accentColor, pillBg } = opts;
+      const safeW = Math.max(120, maxW);
+      const m = measureQuoteBlockMetrics(ctx, entry, safeW, maxBottomY, y);
+      let cy = y;
+      if (boxTop !== null && boxH !== null) {
+        const innerTopPad = Math.max(48, Math.round((boxH - m.totalH) / 2) + 34);
+        cy = Math.min(boxTop + boxH - m.totalH + 24, boxTop + innerTopPad);
+      }
+      ctx.save();
+      ctx.textBaseline = 'alphabetic';
+
+      if (quoteLayoutStyle === 0) {
+        ctx.fillStyle = accentColor;
+        ctx.font = 'italic 800 62px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('“', x, cy + 10);
+        ctx.fillStyle = inkColor;
+        ctx.font = 'italic 800 44px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        m.qLines.forEach(line => {
+          ctx.fillText(line, x + 44, cy);
+          cy += 58;
+        });
+      } else if (quoteLayoutStyle === 1) {
+        const barH = Math.max(50, m.qLines.length * 56 - 8);
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(x, cy - 36, 7, barH);
+        ctx.fillStyle = inkColor;
+        ctx.font = 'italic 800 43px Georgia, "Times New Roman", "Noto Serif TC", serif';
+        ctx.textAlign = 'left';
+        m.qLines.forEach(line => {
+          ctx.fillText(line, x + 26, cy);
+          cy += 58;
+        });
+      } else {
+        drawRoundedRect(ctx, x, cy - 38, safeW, 82, 41);
+        ctx.fillStyle = pillBg;
+        ctx.fill();
+        ctx.fillStyle = inkColor;
+        drawSafeSingleLine(ctx, m.quoteText, x + safeW / 2, cy + 15, safeW - 52, {
+          align: 'center',
+          fontFamily: 'Georgia, "Times New Roman", "Noto Serif TC", serif',
+          fontStyle: 'italic',
+          fontWeight: '800',
+          fontSize: 38,
+          minFontSize: 22
+        });
+        cy += 84;
+      }
+
+      if (m.hasTrack) {
+        const yearPart = entry.year ? `  ·  RELEASE ${entry.year}` : '';
+        ctx.fillStyle = accentColor;
+        drawSafeSingleLine(ctx, `TRACK: ${entry.title}${yearPart}`, x, cy, safeW, {
+          align: 'left',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
+          fontWeight: '800',
+          fontSize: 25,
+          minFontSize: 18
+        });
+        cy += 40;
+      }
+
+      if (m.hasMvp && cy < maxBottomY - 12) {
+        cy += 4;
+        ctx.fillStyle = accentColor;
+        drawSafeSingleLine(ctx, formatMvpLabel(m.mvpVal), x, cy, safeW, {
+          align: 'left',
+          fontWeight: '900',
+          fontSize: 30,
+          minFontSize: 20
+        });
+        cy += 42;
+      }
+
+      // Only draw reflection when field 6 has text — completely collapses blank rows when empty
+      if (m.noteLines.length > 0 && cy < maxBottomY - 8) {
+        cy += 8;
+        ctx.fillStyle = subColor;
+        ctx.font = '600 31px -apple-system, "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'left';
+        m.noteLines.forEach(line => {
+          if (cy <= maxBottomY) {
+            ctx.fillText(line, x, cy);
+            cy += 44;
+          }
+        });
+      }
+      ctx.restore();
+      return cy;
+    }
+
+    function drawStoryScene(ctx, W, H, opts = {}) {
+      const { includePolaroidBackdrop = false, polaroidSvgImg = null } = opts;
+      const SAFE_X = 84;
+      const INNER_W = W - SAFE_X * 2;
+      const fullDayMeta = STORY_DAY_META[storyDaySelect.value] || STORY_DAY_META.ALL;
+      const metaParts = fullDayMeta.split(' · ');
+      const englishPhrase = metaParts.length > 1 ? metaParts[metaParts.length - 1] : 'Five days chasing purple lights';
+      const shortDateTape = metaParts.length > 1 ? metaParts.slice(0, -1).join(' · ') : 'DEC 16–20, 2026';
+      const entry = BTS_LINES[activeLineIdx] || BTS_LINES[0];
+      const namesOrder = THEME_NAME_ORDER[storyTheme] || THEME_NAME_ORDER.red_poster;
+      const count = storyPhotoCount;
+      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
+      const textOnlyMode = loadedStoryImgs.length === 0 && noteText.length > 0;
 
       ctx.clearRect(0, 0, W, H);
 
-      if (state.theme === "crimson") {
-        const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#7c2332");
-        grad.addColorStop(0.45, "#a6424f");
-        grad.addColorStop(1, "#e9d8f4");
-        ctx.fillStyle = grad;
+      if (storyTheme === 'red_poster') {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#421620');
+        g.addColorStop(0.52, '#64212E');
+        g.addColorStop(1, '#36121A');
+        ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
 
-        const flame = ctx.createRadialGradient(540, 760, 80, 540, 760, 620);
-        flame.addColorStop(0, "rgba(255, 179, 148, 0.55)");
-        flame.addColorStop(0.5, "rgba(181, 83, 92, 0.28)");
-        flame.addColorStop(1, "rgba(181, 83, 92, 0)");
-        ctx.fillStyle = flame;
+        const cornerTL = ctx.createRadialGradient(0, 0, 20, 0, 0, 560);
+        cornerTL.addColorStop(0, 'rgba(245, 232, 234, 0.14)');
+        cornerTL.addColorStop(1, 'rgba(245, 232, 234, 0)');
+        ctx.fillStyle = cornerTL;
         ctx.fillRect(0, 0, W, H);
-      } else if (state.theme === "lavender") {
-        const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#efeaff");
-        grad.addColorStop(0.55, "#dfd3fb");
-        grad.addColorStop(1, "#f6e5e8");
-        ctx.fillStyle = grad;
+
+        const cornerBR = ctx.createRadialGradient(W, H, 20, W, H, 560);
+        cornerBR.addColorStop(0, 'rgba(245, 232, 234, 0.12)');
+        cornerBR.addColorStop(1, 'rgba(245, 232, 234, 0)');
+        ctx.fillStyle = cornerBR;
         ctx.fillRect(0, 0, W, H);
-      } else {
-        const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#faf6fc");
-        grad.addColorStop(1, "#f3e4e7");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+        for (let i = 0; i < 420; i++) {
+          const gx = (i * 197 + 31) % W;
+          const gy = (i * 353 + 17) % H;
+          ctx.fillRect(gx, gy, 2, 2);
+        }
+
+        const drawFourPointStar = (sx, sy, outerR, innerR, fill) => {
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.beginPath();
+          for (let p = 0; p < 8; p++) {
+            const rad = p % 2 === 0 ? outerR : innerR;
+            const ang = (p * Math.PI) / 4;
+            const px = Math.cos(ang) * rad;
+            const py = Math.sin(ang) * rad;
+            if (p === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.restore();
+        };
+        [
+          [116, 102, 17, 4.2, 'rgba(255, 214, 232, 0.72)'],
+          [158, 148, 9, 2.2, 'rgba(242, 236, 245, 0.62)'],
+          [948, 118, 15, 3.8, 'rgba(255, 210, 230, 0.68)'],
+          [906, 166, 8, 2.0, 'rgba(245, 240, 248, 0.56)'],
+          [66, 620, 12, 3.0, 'rgba(255, 212, 231, 0.52)'],
+          [1014, 940, 13, 3.2, 'rgba(244, 238, 248, 0.54)'],
+          [64, 1510, 14, 3.4, 'rgba(255, 214, 232, 0.56)'],
+          [1016, 1570, 11, 2.8, 'rgba(242, 236, 245, 0.52)']
+        ].forEach(([sx, sy, oR, iR, col]) => drawFourPointStar(sx, sy, oR, iR, col));
+        [
+          [92, 180, 2.5], [186, 86, 2.0], [218, 136, 1.8],
+          [868, 98, 2.2], [978, 188, 2.4], [992, 520, 2.0],
+          [62, 1180, 2.2], [1018, 1230, 2.2], [68, 1660, 2.4], [1012, 1680, 2.0]
+        ].forEach(([px, py, pr], idx) => {
+          ctx.beginPath();
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+          ctx.fillStyle = idx % 2 === 0 ? 'rgba(255, 216, 235, 0.58)' : 'rgba(242, 238, 246, 0.52)';
+          ctx.fill();
+        });
+
+        ctx.strokeStyle = 'rgba(255, 190, 200, 0.35)';
+        ctx.fillStyle = 'rgba(26, 7, 12, 0.52)';
+        ctx.lineWidth = 1.5;
+        for (let sy = 48; sy < H - 180; sy += 76) {
+          drawRoundedRect(ctx, 20, sy, 22, 36, 4);
+          ctx.fill();
+          ctx.stroke();
+          drawRoundedRect(ctx, W - 42, sy, 22, 36, 4);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        drawAvaWatermark(ctx, W, 'rgba(255, 235, 238, 0.58)');
+        drawThreeCircleEmblem(ctx, W / 2, 92, '#FF3B53', 1.18);
+        ctx.fillStyle = '#FFFFFF';
+        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
+          align: 'center',
+          fontWeight: '900',
+          fontSize: 46,
+          minFontSize: 32
+        });
+        ctx.fillStyle = '#F9E8EB';
+        drawSafeSingleLine(ctx, englishPhrase, W / 2, 222, INNER_W, {
+          align: 'center',
+          fontWeight: '600',
+          fontSize: 25,
+          minFontSize: 18
+        });
+        ctx.fillStyle = '#FF3B53';
+        ctx.fillRect(SAFE_X, 244, INNER_W, 5);
+
+        const cardX = SAFE_X;
+        const cardW = INNER_W;
+        if (textOnlyMode) {
+          drawRoundedRect(ctx, cardX, 286, cardW, 1440, 22);
+          ctx.fillStyle = 'rgba(28, 9, 14, 0.72)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 210, 218, 0.38)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          drawBtsQuoteAndReflection(ctx, {
+            entry,
+            x: cardX + 42,
+            y: 470,
+            boxTop: 286,
+            boxH: 1440,
+            maxW: cardW - 84,
+            maxBottomY: 1680,
+            inkColor: '#FFFFFF',
+            subColor: '#F7E4E8',
+            accentColor: '#FF9AA7',
+            pillBg: 'rgba(255, 59, 83, 0.28)'
+          });
+        } else {
+          const boxH = computeCompactInfoBoxHeight(ctx, entry, cardW - 72, false);
+          const stubTop = H - 150;
+          const boxBottom = stubTop - 20;
+          const boxTop = boxBottom - boxH;
+          const photoTop = 266;
+          const photoH = Math.max(760, boxTop - 20 - photoTop);
+          const rects = computeRectsForGrid(count, layoutVariant, cardX, photoTop, cardW, photoH, 16);
+          rects.forEach((rc, idx) => {
+            ctx.fillStyle = '#1B090D';
+            ctx.fillRect(rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10);
+            drawSlotMedia(ctx, idx, rc.x, rc.y, rc.w, rc.h, 0, '#3A1720', '#FFE4E8');
+            ctx.strokeStyle = 'rgba(255, 220, 226, 0.42)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(rc.x, rc.y, rc.w, rc.h);
+          });
+
+          drawRoundedRect(ctx, cardX, boxTop, cardW, boxH, 20);
+          ctx.fillStyle = 'rgba(26, 8, 13, 0.74)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 200, 210, 0.36)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          drawBtsQuoteAndReflection(ctx, {
+            entry,
+            x: cardX + 36,
+            y: boxTop + 68,
+            boxTop,
+            boxH,
+            maxW: cardW - 72,
+            maxBottomY: boxBottom - 20,
+            inkColor: '#FFFFFF',
+            subColor: '#F7E6E9',
+            accentColor: '#FF9BA8',
+            pillBg: 'rgba(255, 59, 83, 0.28)'
+          });
+        }
 
         ctx.save();
-        ctx.strokeStyle = "rgba(181, 83, 92, 0.16)";
-        ctx.lineWidth = 4;
-        for (let r = 0; r < 5; r++) {
-          for (let c = 0; c < 3; c++) {
-            ctx.save();
-            ctx.translate(180 + c * 360, 260 + r * 350);
-            ctx.rotate(((r + c) % 2 === 0 ? -1 : 1) * 0.14);
-            ctx.strokeRect(-70, -84, 140, 168);
-            ctx.strokeRect(-56, -70, 112, 112);
-            ctx.restore();
+        const tapeX = dateJitterSide === 'left' ? SAFE_X + 188 : W - SAFE_X - 188;
+        ctx.translate(tapeX, 286);
+        ctx.rotate(dateJitterAngle * 0.5);
+        drawRoundedRect(ctx, -178, -30, 356, 60, 8);
+        ctx.fillStyle = '#C81930';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        drawSafeSingleLine(ctx, shortDateTape, 0, 9, 320, {
+          align: 'center',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          fontWeight: '900',
+          fontSize: 25,
+          minFontSize: 20
+        });
+        ctx.restore();
+
+        ctx.fillStyle = '#C41930';
+        ctx.fillRect(0, H - 150, W, 150);
+        ctx.save();
+        ctx.setLineDash([12, 10]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(34, H - 150);
+        ctx.lineTo(W - 34, H - 150);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#F7F6FA';
+        ctx.beginPath();
+        ctx.arc(0, H - 150, 26, -Math.PI / 2, Math.PI / 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(W, H - 150, 26, Math.PI / 2, (Math.PI * 3) / 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 64, INNER_W, {
+          align: 'center',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
+          fontWeight: '800',
+          fontSize: 27,
+          minFontSize: 19
+        });
+      } else if (storyTheme === 'polaroid') {
+        // Live preview shows the real DOM SVG vector watermark underneath transparent canvas;
+        // PNG download/share composites the exact same 1080x1920 SVG markup right here for 100% parity
+        if (includePolaroidBackdrop) {
+          if (polaroidSvgImg) {
+            ctx.drawImage(polaroidSvgImg, 0, 0, W, H);
+          } else {
+            drawPolaroidBackdropFallback(ctx, W, H);
           }
         }
-        ctx.restore();
-      }
 
-      const isDark = state.theme === "crimson";
-      const mainText = isDark ? "#fff8fa" : "#2f2633";
-      const subText = isDark ? "rgba(255, 244, 247, 0.86)" : "#63556b";
-      const borderSpellColor = isDark ? "rgba(255, 238, 242, 0.42)" : "rgba(109, 89, 158, 0.34)";
+        drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 28);
+        ctx.strokeStyle = 'rgba(116, 68, 146, 0.34)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
 
-      drawBorderSpell(state.spell, borderSpellColor);
+        drawAvaWatermark(ctx, W, 'rgba(84, 42, 114, 0.52)');
+        drawThreeCircleEmblem(ctx, W / 2, 92, '#7C43A6', 1.12);
 
-      const spColor = isDark ? "rgba(255, 240, 224, 0.82)" : "rgba(181, 83, 92, 0.48)";
-      drawSparkle(165, 245, 22, spColor);
-      drawSparkle(915, 290, 18, spColor);
-      drawSparkle(885, 1340, 20, spColor);
-      drawSparkle(185, 1410, 15, spColor);
+        ctx.fillStyle = '#3B2050';
+        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
+          align: 'center',
+          fontWeight: '900',
+          fontSize: 46,
+          minFontSize: 32
+        });
+        ctx.fillStyle = '#573274';
+        drawSafeSingleLine(ctx, englishPhrase, W / 2, 222, INNER_W, {
+          align: 'center',
+          fontWeight: '700',
+          fontSize: 25,
+          minFontSize: 18
+        });
 
-      ctx.textAlign = "center";
-      ctx.fillStyle = subText;
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("BTS THE CITY 'ARIRANG' · SINGAPORE", 540, 178);
+        if (textOnlyMode) {
+          drawRoundedRect(ctx, SAFE_X, 286, INNER_W, 1440, 22);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#B88AD9';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          drawBtsQuoteAndReflection(ctx, {
+            entry,
+            x: SAFE_X + 42,
+            y: 470,
+            boxTop: 286,
+            boxH: 1440,
+            maxW: INNER_W - 84,
+            maxBottomY: 1620,
+            inkColor: '#2B1A3A',
+            subColor: '#523C66',
+            accentColor: '#7C43A6',
+            pillBg: 'rgba(222, 196, 245, 0.78)'
+          });
+          ctx.save();
+          ctx.translate(dateJitterSide === 'left' ? SAFE_X + 165 : W - SAFE_X - 165, 1666);
+          ctx.rotate(dateJitterAngle * 0.6);
+          drawRoundedRect(ctx, -142, -25, 284, 50, 25);
+          ctx.fillStyle = '#F3E8FC';
+          ctx.fill();
+          ctx.strokeStyle = '#7C43A6';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = '#4B236A';
+          drawSafeSingleLine(ctx, shortDateTape, 0, 8, 286, {
+            align: 'center',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            fontWeight: '800',
+            fontSize: 19,
+            minFontSize: 15
+          });
+          ctx.restore();
+        } else {
+          // Compact lower box + taller Polaroid stage (preserving every Polaroid's tilt angle, white border, washi tape sticker & date pill)
+          const boxH = computeCompactInfoBoxHeight(ctx, entry, INNER_W - 72, false);
+          const boxBottom = 1746;
+          const boxTop = boxBottom - boxH;
+          const stageTop = 250;
+          const stageBottom = boxTop - 22;
+          const baseSpan = 1254 - 310;
+          const stageScaleY = Math.min(1.24, Math.max(0.95, (stageBottom - stageTop) / baseSpan));
+          const mapPolaroidY = (origY) => stageTop + (origY - 310) * stageScaleY;
 
-      ctx.fillStyle = mainText;
-      ctx.font = "800 56px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(day.date, 540, 256);
+          const polaroidSets = {
+            1: [
+              [{ cx: W / 2, cy: 785, w: 740, h: 830, rot: -0.035 }],
+              [{ cx: W / 2 + 12, cy: 785, w: 700, h: 840, rot: 0.04 }]
+            ],
+            2: [
+              [{ cx: 402, cy: 655, w: 556, h: 635, rot: -0.06 }, { cx: 690, cy: 955, w: 478, h: 525, rot: 0.065 }],
+              [{ cx: 350, cy: 785, w: 465, h: 645, rot: -0.045 }, { cx: 730, cy: 768, w: 465, h: 645, rot: 0.05 }],
+              [{ cx: 552, cy: 625, w: 616, h: 560, rot: 0.035 }, { cx: 438, cy: 1015, w: 438, h: 450, rot: -0.075 }]
+            ],
+            3: [
+              [{ cx: 440, cy: 622, w: 554, h: 560, rot: -0.045 }, { cx: 745, cy: 810, w: 392, h: 435, rot: 0.075 }, { cx: 365, cy: 1015, w: 434, h: 425, rot: 0.035 }],
+              [{ cx: 350, cy: 604, w: 442, h: 485, rot: -0.075 }, { cx: 725, cy: 648, w: 432, h: 475, rot: 0.065 }, { cx: 535, cy: 1012, w: 506, h: 468, rot: -0.03 }],
+              [{ cx: 640, cy: 622, w: 536, h: 530, rot: 0.05 }, { cx: 335, cy: 822, w: 402, h: 435, rot: -0.07 }, { cx: 680, cy: 1022, w: 422, h: 420, rot: -0.035 }]
+            ],
+            4: [
+              [{ cx: 345, cy: 590, w: 422, h: 455, rot: -0.06 }, { cx: 735, cy: 610, w: 406, h: 432, rot: 0.06 }, { cx: 360, cy: 1008, w: 412, h: 438, rot: 0.05 }, { cx: 730, cy: 998, w: 422, h: 442, rot: -0.05 }],
+              [{ cx: 475, cy: 600, w: 564, h: 486, rot: -0.035 }, { cx: 300, cy: 1012, w: 318, h: 366, rot: -0.065 }, { cx: 550, cy: 1030, w: 318, h: 366, rot: 0.035 }, { cx: 795, cy: 992, w: 318, h: 366, rot: 0.07 }],
+              [{ cx: 680, cy: 600, w: 452, h: 465, rot: 0.06 }, { cx: 340, cy: 636, w: 396, h: 422, rot: -0.075 }, { cx: 715, cy: 1012, w: 396, h: 422, rot: -0.045 }, { cx: 360, cy: 1020, w: 432, h: 436, rot: 0.05 }]
+            ]
+          };
+          const frames = (polaroidSets[count] || polaroidSets[2])[layoutVariant % (polaroidSets[count] || polaroidSets[2]).length];
+          frames.forEach((f, idx) => {
+            const fy = mapPolaroidY(f.cy);
+            const fh = Math.round(f.h * Math.min(1.12, stageScaleY));
+            ctx.save();
+            ctx.translate(f.cx, fy);
+            ctx.rotate(f.rot);
+            ctx.shadowColor = 'rgba(84, 42, 114, 0.22)';
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 10;
+            drawRoundedRect(ctx, -f.w / 2, -fh / 2, f.w, fh, 8);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.strokeStyle = '#C9A4E3';
+            ctx.lineWidth = 2;
+            ctx.stroke();
 
-      ctx.fillStyle = subText;
-      ctx.font = "500 30px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(day.desc, 540, 312);
+            // Washi tape sticker accent at top of Polaroid (preserved)
+            drawRoundedRect(ctx, -58, -fh / 2 - 14, 116, 26, 4);
+            ctx.fillStyle = 'rgba(156, 106, 222, 0.55)';
+            ctx.fill();
 
-      ctx.save();
-      ctx.translate(540, 815);
-      ctx.rotate(state.theme === "polaroid" ? -0.045 : -0.02);
-      ctx.shadowColor = "rgba(47, 38, 51, 0.22)";
-      ctx.shadowBlur = 42;
-      ctx.shadowOffsetY = 20;
-      ctx.fillStyle = "#ffffff";
-      drawRoundedRect(-390, -430, 780, 900, 24);
-      ctx.fill();
-      ctx.shadowColor = "transparent";
+            drawSlotMedia(ctx, idx, -f.w / 2 + 20, -fh / 2 + 20, f.w - 40, fh - 92, 4, '#EADAF6', '#573274');
+            if (idx === frames.length - 1) {
+              ctx.save();
+              ctx.translate(0, fh / 2 - 36);
+              drawRoundedRect(ctx, -138, -21, 276, 42, 21);
+              ctx.fillStyle = '#F5ECFD';
+              ctx.fill();
+              ctx.strokeStyle = '#7C43A6';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.fillStyle = '#4B236A';
+              drawSafeSingleLine(ctx, shortDateTape, 0, 7, 256, {
+                align: 'center',
+                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                fontWeight: '800',
+                fontSize: 18,
+                minFontSize: 14
+              });
+              ctx.restore();
+            }
+            ctx.restore();
+          });
 
-      ctx.save();
-      drawRoundedRect(-350, -390, 700, 700, 14);
-      ctx.clip();
-      if (state.photo) {
-        drawPhotoCover(state.photo, -350, -390, 700, 700);
+          drawRoundedRect(ctx, SAFE_X, boxTop, INNER_W, boxH, 24);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.fill();
+          ctx.strokeStyle = '#B88AD9';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          drawBtsQuoteAndReflection(ctx, {
+            entry,
+            x: SAFE_X + 36,
+            y: boxTop + 68,
+            boxTop,
+            boxH,
+            maxW: INNER_W - 72,
+            maxBottomY: boxBottom - 20,
+            inkColor: '#2B1A3A',
+            subColor: '#523C66',
+            accentColor: '#7C43A6',
+            pillBg: 'rgba(222, 196, 245, 0.78)'
+          });
+        }
+
+        ctx.fillStyle = '#4B236A';
+        drawSafeSingleLine(ctx, namesOrder, W / 2, 1816, INNER_W, {
+          align: 'center',
+          fontWeight: '800',
+          fontSize: 29,
+          minFontSize: 20
+        });
       } else {
-        const ph = ctx.createLinearGradient(-350, -390, 350, 310);
-        ph.addColorStop(0, "#ede6fa");
-        ph.addColorStop(1, "#f7dfe3");
-        ctx.fillStyle = ph;
-        ctx.fillRect(-350, -390, 700, 700);
-        ctx.fillStyle = "#7a6684";
-        ctx.font = "600 32px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("上傳今天的照片", 0, -8);
-        ctx.font = "500 24px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("Travelodge Harbourfront", 0, 40);
+        // Swim Team theme: snug vertical rhythm between top blue bar, photo grid, white content box & bottom blue footer
+        ctx.fillStyle = '#EBF7FF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
+        [150, 345, 540, 735, 930].forEach(lx => {
+          ctx.fillRect(lx - 8, 0, 16, H);
+          ctx.fillStyle = '#0369A1';
+          ctx.fillRect(lx - 18, 260, 36, 12);
+          ctx.fillRect(lx - 18, H - 156, 36, 12);
+          ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
+        });
+
+        ctx.fillStyle = '#0369A1';
+        ctx.fillRect(0, 0, W, 246);
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillRect(0, 246, W, 12);
+
+        drawAvaWatermark(ctx, W, 'rgba(255, 255, 255, 0.68)');
+        drawThreeCircleEmblem(ctx, W / 2, 92, '#FFFFFF', 1.16);
+
+        ctx.fillStyle = '#FFFFFF';
+        drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
+          align: 'center',
+          fontWeight: '900',
+          fontSize: 46,
+          minFontSize: 32
+        });
+        ctx.fillStyle = '#E0F2FE';
+        drawSafeSingleLine(ctx, englishPhrase, W / 2, 222, INNER_W, {
+          align: 'center',
+          fontWeight: '700',
+          fontSize: 25,
+          minFontSize: 18
+        });
+
+        const stripW = 356;
+        const stripX = dateJitterSide === 'left' ? SAFE_X : W - SAFE_X - stripW;
+        drawRoundedRect(ctx, stripX, 274, stripW, 44, 10);
+        ctx.fillStyle = '#082F49';
+        ctx.fill();
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#E0F2FE';
+        drawSafeSingleLine(ctx, shortDateTape, stripX + stripW / 2, 304, stripW - 28, {
+          align: 'center',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          fontWeight: '800',
+          fontSize: 19,
+          minFontSize: 15
+        });
+
+        if (textOnlyMode) {
+          drawRoundedRect(ctx, SAFE_X, 336, INNER_W, 1418, 18);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#0284C7';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          drawBtsQuoteAndReflection(ctx, {
+            entry,
+            x: SAFE_X + 38,
+            y: 520,
+            boxTop: 336,
+            boxH: 1418,
+            maxW: INNER_W - 76,
+            maxBottomY: 1700,
+            inkColor: '#082F49',
+            subColor: '#1E5B7D',
+            accentColor: '#0284C7',
+            pillBg: 'rgba(186, 230, 253, 0.72)'
+          });
+        } else {
+          const boxH = computeCompactInfoBoxHeight(ctx, entry, INNER_W - 72, false);
+          const footerTop = H - 144;
+          const boxBottom = footerTop - 18;
+          const boxTop = boxBottom - boxH;
+          const photoTop = 334;
+          const photoH = Math.max(760, boxTop - 18 - photoTop);
+          const rects = computeRectsForGrid(count, layoutVariant, SAFE_X, photoTop, INNER_W, photoH, 20);
+          rects.forEach((rc, idx) => {
+            ctx.fillStyle = '#0284C7';
+            drawRoundedRect(ctx, rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10, 20);
+            ctx.fill();
+            drawSlotMedia(ctx, idx, rc.x, rc.y, rc.w, rc.h, 16, '#CBEBFA', '#075985');
+            const badgeW = Math.min(118, rc.w - 28);
+            drawRoundedRect(ctx, rc.x + 14, rc.y + 14, badgeW, 36, 10);
+            ctx.fillStyle = 'rgba(3, 105, 161, 0.94)';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            drawSafeSingleLine(ctx, `LANE 0${idx + 1}`, rc.x + 14 + badgeW / 2, rc.y + 39, badgeW - 14, {
+              align: 'center',
+              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              fontWeight: '900',
+              fontSize: 17,
+              minFontSize: 13
+            });
+          });
+
+          drawRoundedRect(ctx, SAFE_X, boxTop, INNER_W, boxH, 20);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#0284C7';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          drawBtsQuoteAndReflection(ctx, {
+            entry,
+            x: SAFE_X + 36,
+            y: boxTop + 68,
+            boxTop,
+            boxH,
+            maxW: INNER_W - 72,
+            maxBottomY: boxBottom - 20,
+            inkColor: '#082F49',
+            subColor: '#1E5B7D',
+            accentColor: '#0284C7',
+            pillBg: 'rgba(186, 230, 253, 0.72)'
+          });
+        }
+
+        ctx.fillStyle = '#0369A1';
+        ctx.fillRect(0, H - 144, W, 144);
+        ctx.fillStyle = '#FFFFFF';
+        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 62, INNER_W, {
+          align: 'center',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
+          fontWeight: '900',
+          fontSize: 27,
+          minFontSize: 19
+        });
       }
-      ctx.restore();
-
-      ctx.fillStyle = "#4b3e52";
-      ctx.font = "600 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(names, 0, 398);
-      ctx.restore();
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = mainText;
-      ctx.font = "600 32px -apple-system, BlinkMacSystemFont, sans-serif";
-      wrapText(state.quote, 540, 1425, 840, 46, 2);
-
-      if (state.caption.trim()) {
-        ctx.fillStyle = subText;
-        ctx.font = "500 28px -apple-system, BlinkMacSystemFont, sans-serif";
-        wrapText(state.caption.trim(), 540, 1555, 820, 42, 3);
-      }
-
-      ctx.fillStyle = isDark ? "rgba(255, 245, 248, 0.5)" : "rgba(111, 99, 117, 0.48)";
-      ctx.font = "700 22px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("AVA STUDIO", 540, 1785);
     }
 
-    document.querySelectorAll("#themeButtons .pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#themeButtons .pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.theme = btn.dataset.theme;
-        render();
+    function renderStoryCanvas() {
+      syncPolaroidSvgHost(storyTheme === 'polaroid');
+      const ctx = storyCanvas.getContext('2d');
+      drawStoryScene(ctx, storyCanvas.width, storyCanvas.height, {
+        includePolaroidBackdrop: false
+      });
+    }
+
+    async function renderExportCanvasMatchingPreview() {
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = storyCanvas.width;
+      exportCanvas.height = storyCanvas.height;
+      const exportCtx = exportCanvas.getContext('2d');
+      const polaroidSvgImg = storyTheme === 'polaroid' ? await loadPolaroidSvgImage() : null;
+      drawStoryScene(exportCtx, exportCanvas.width, exportCanvas.height, {
+        includePolaroidBackdrop: storyTheme === 'polaroid',
+        polaroidSvgImg
+      });
+      return exportCanvas;
+    }
+
+    document.querySelectorAll('.story-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        storyTheme = btn.dataset.storyTheme;
+        pickNextSpellWatermark();
+        pickNextMvpPrefix();
+        randomizeDateJitter();
+        updateStoryControls();
+        saveStoryDraft();
+        renderStoryCanvas();
       });
     });
 
-    daySelect.addEventListener("change", () => {
-      state.dayIndex = Number(daySelect.value) || 0;
-      render();
+    document.querySelectorAll('.story-count-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        storyPhotoCount = Number(btn.dataset.photoCount);
+        updateStoryControls();
+        saveStoryDraft();
+        renderStoryCanvas();
+      });
     });
 
-    captionInput.addEventListener("input", () => {
-      state.caption = captionInput.value;
-      render();
+    storyRandomBtn.addEventListener('click', () => {
+      const themes = ['red_poster', 'polaroid', 'swim_team'];
+      storyTheme = themes[Math.floor(Math.random() * themes.length)];
+      const opts = STORY_LAYOUT_OPTIONS[storyPhotoCount] || STORY_LAYOUT_OPTIONS[2];
+      layoutVariant = opts[Math.floor(Math.random() * opts.length)].id;
+      activeLineIdx = Math.floor(Math.random() * BTS_LINES.length);
+      quoteLayoutStyle = (quoteLayoutStyle + 1) % 3;
+      pickNextSpellWatermark();
+      pickNextMvpPrefix();
+      randomizeDateJitter();
+      updateBtsLinePreview();
+      updateStoryControls();
+      saveStoryDraft();
+      renderStoryCanvas();
+      showToast('庭禕施法完成！已隨機抽搭');
     });
 
-    document.getElementById("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          state.photo = img;
-          render();
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+    storyPhotoInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 4);
+      if (!files.length) return;
+      try {
+        const dataUrls = await Promise.all(files.map(f => compressImageFile(f, 960, 0.85)));
+        const imgs = await Promise.all(dataUrls.map(url => new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = url;
+        })));
+        loadedStoryImgs = imgs;
+        storyPhotoCount = Math.min(4, Math.max(1, imgs.length));
+        storyPhotoLabel.textContent = `已上傳 ${imgs.length} 張照片（點此更換）`;
+        storyClearPhotoBtn.classList.remove('hidden');
+        updateStoryControls();
+        saveStoryDraft();
+        renderStoryCanvas();
+        showToast(`已載入 ${imgs.length} 張照片`);
+      } catch (err) {
+        showToast('照片讀取失敗');
+      }
+      storyPhotoInput.value = '';
     });
 
-    document.getElementById("spellBtn").addEventListener("click", () => {
-      const next = SPELLS[(SPELLS.indexOf(state.spell) + 1) % SPELLS.length];
-      state.spell = next;
-      render();
+    storyClearPhotoBtn.addEventListener('click', () => {
+      loadedStoryImgs = [];
+      storyPhotoLabel.textContent = '📷 上傳本機照片（最多 4 張）';
+      storyClearPhotoBtn.classList.add('hidden');
+      renderStoryCanvas();
+      showToast('已清除照片');
     });
 
-    document.getElementById("btsBtn").addEventListener("click", () => {
-      const next = BTS_QUOTES[(BTS_QUOTES.indexOf(state.quote) + 1) % BTS_QUOTES.length];
-      state.quote = next;
-      render();
-    });
-
-    function getFilename() {
-      return `ava-studio-${DAYS[state.dayIndex].id}.png`;
+    let storyRenderTimer = null;
+    function scheduleStoryCanvasRender() {
+      saveStoryDraft();
+      clearTimeout(storyRenderTimer);
+      storyRenderTimer = setTimeout(() => {
+        renderStoryCanvas();
+      }, 120);
     }
 
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.download = getFilename();
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      statusText.textContent = "已下載 9:16 PNG 圖檔";
+    [storyDaySelect, storyNoteInput, storyMvpInput].filter(Boolean).forEach(el => {
+      el.addEventListener('input', scheduleStoryCanvasRender);
+      el.addEventListener('change', () => {
+        saveStoryDraft();
+        renderStoryCanvas();
+      });
     });
 
-    document.getElementById("shareBtn").addEventListener("click", () => {
-      canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const file = new File([blob], getFilename(), { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: "AVA STUDIO" });
-            statusText.textContent = "已開啟系統分享";
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
+    storyGenerateBtn.addEventListener('click', () => {
+      saveStoryDraft();
+      renderStoryCanvas();
+      showToast('已更新 9:16 圖卡');
+    });
+
+    storyDownloadBtn.addEventListener('click', async () => {
+      renderStoryCanvas();
+      const exportCanvas = await renderExportCanvasMatchingPreview();
+      const dataUrl = exportCanvas.toDataURL('image/png');
+      const fallbackWrap = document.getElementById('story-fallback-wrap');
+      const fallbackImg = document.getElementById('story-fallback-img');
+      if (fallbackImg && fallbackWrap) {
+        fallbackImg.src = dataUrl;
+        fallbackWrap.classList.remove('hidden');
+      }
+      const triggerDownload = () => {
+        const link = document.createElement('a');
+        link.download = `ava-studio-${storyDaySelect.value.toLowerCase()}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('已觸發下載（也可長按下方圖片儲存）');
+      };
+      exportCanvas.toBlob(async (blob) => {
+        if (blob && navigator.share && navigator.canShare) {
+          const file = new File([blob], `ava-studio-${storyDaySelect.value.toLowerCase()}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ title: '9:16 AVA STUDIO', files: [file] });
+              return;
+            } catch (e) {}
           }
         }
-        statusText.textContent = "此瀏覽器不支援直接分享檔案，請改按下載 PNG";
-      }, "image/png");
+        triggerDownload();
+      }, 'image/png');
     });
 
-    render();
+    storyCopyBtn.addEventListener('click', () => {
+      const btsText = formatBtsLine(BTS_LINES[activeLineIdx] || BTS_LINES[0]);
+      const noteText = storyNoteInput ? storyNoteInput.value.trim() : '';
+      copyTextFallback(noteText ? `${btsText}\n${noteText}` : btsText, '已複製句子');
+    });
+
+    updateBtsLinePreview();
+    updateStoryControls();
+    renderStoryCanvas();
   </script>
 </body>
 </html>
