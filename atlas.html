@@ -36,19 +36,33 @@
     }
     header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 4px 2px 2px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+      border: 1px solid #d9cdf7;
+      white-space: nowrap;
+    }
+    .nav-link.red {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: #e6c1c6;
     }
     .brand {
       font-size: 13px;
       letter-spacing: 0.22em;
       font-weight: 800;
       color: var(--crimson);
-    }
-    .sub {
-      font-size: 12px;
-      color: var(--muted);
+      text-align: center;
     }
     .tip-bar {
       display: flex;
@@ -255,8 +269,9 @@
 <body>
   <div class="wrap">
     <header>
+      <a class="nav-link" href="./index.html">← 回手冊</a>
       <span class="brand">ATLAS</span>
-      <span class="sub">2026/12/16 – 12/20 SG 集章與口袋名單</span>
+      <a class="nav-link red" href="./studio.html">限動 →</a>
     </header>
 
     <div class="tip-bar" id="tipBar">
