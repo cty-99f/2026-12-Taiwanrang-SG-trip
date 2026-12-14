@@ -35,19 +35,33 @@
     }
     header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 4px 2px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+      border: 1px solid #d9cdf7;
+      white-space: nowrap;
+    }
+    .nav-link.red {
+      background: #f9eaec;
+      color: var(--crimson);
+      border-color: #e6c1c6;
     }
     .brand {
       font-size: 13px;
-      letter-spacing: 0.22em;
-      font-weight: 700;
+      letter-spacing: 0.2em;
+      font-weight: 800;
       color: var(--crimson);
-    }
-    .sub {
-      font-size: 12px;
-      color: var(--muted);
+      text-align: center;
     }
     .preview-box {
       background: var(--card);
@@ -171,8 +185,9 @@
 <body>
   <div class="wrap">
     <header>
+      <a class="nav-link" href="./index.html">← 回手冊</a>
       <span class="brand">AVA STUDIO</span>
-      <span class="sub">2026.12.16 – 12.20 SG Story</span>
+      <a class="nav-link red" href="./atlas.html">集章 →</a>
     </header>
 
     <div class="preview-box">
@@ -366,7 +381,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Red-poster flame glow
         const flame = ctx.createRadialGradient(540, 760, 80, 540, 760, 620);
         flame.addColorStop(0, "rgba(255, 179, 148, 0.55)");
         flame.addColorStop(0.5, "rgba(181, 83, 92, 0.28)");
@@ -387,7 +401,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Subtle angled polaroid background motif
         ctx.save();
         ctx.strokeStyle = "rgba(181, 83, 92, 0.16)";
         ctx.lineWidth = 4;
@@ -411,14 +424,12 @@
 
       drawBorderSpell(state.spell, borderSpellColor);
 
-      // Poster sparkles
       const spColor = isDark ? "rgba(255, 240, 224, 0.82)" : "rgba(181, 83, 92, 0.48)";
       drawSparkle(165, 245, 22, spColor);
       drawSparkle(915, 290, 18, spColor);
       drawSparkle(885, 1340, 20, spColor);
       drawSparkle(185, 1410, 15, spColor);
 
-      // Header block
       ctx.textAlign = "center";
       ctx.fillStyle = subText;
       ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -432,7 +443,6 @@
       ctx.font = "500 30px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.fillText(day.desc, 540, 312);
 
-      // Angled Polaroid frame
       ctx.save();
       ctx.translate(540, 815);
       ctx.rotate(state.theme === "polaroid" ? -0.045 : -0.02);
@@ -464,14 +474,12 @@
       }
       ctx.restore();
 
-      // Polaroid caption line
       ctx.fillStyle = "#4b3e52";
       ctx.font = "600 28px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(names, 0, 398);
       ctx.restore();
 
-      // BTS Quote & User Caption
       ctx.textAlign = "center";
       ctx.fillStyle = mainText;
       ctx.font = "600 32px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -483,7 +491,6 @@
         wrapText(state.caption.trim(), 540, 1555, 820, 42, 3);
       }
 
-      // Subtle AVA STUDIO watermark
       ctx.fillStyle = isDark ? "rgba(255, 245, 248, 0.5)" : "rgba(111, 99, 117, 0.48)";
       ctx.font = "700 22px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.fillText("AVA STUDIO", 540, 1785);
