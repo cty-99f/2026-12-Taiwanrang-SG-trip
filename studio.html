@@ -6,37 +6,41 @@
   <title>BTS THE CITY 'ARIRANG'逮丸郎出發SG · 2026.12.16-20</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            arirang: {
-              bg: '#F7F6FA',
-              section: '#EAE4F7',
-              card: '#FFFFFF',
-              border: '#C6BDDD',
-              ink: '#1E1B2E',
-              muted: '#57536B',
-              purple: '#7C5DFA',
-              purpleHover: '#6948EA',
-              purpleDark: '#5335C9',
-              purpleLight: '#EFEAFF',
-              lavenderSoft: '#ECE6FF',
-              lavenderBorder: '#B9A7EE',
-              red: '#B87373',
-              redHover: '#A66161',
-              redDark: '#8E4B4E',
-              redLight: '#F8ECEC',
-              mist: '#ECE6FF',
-              lavender: '#F5F3FF'
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              arirang: {
+                bg: '#F7F6FA',
+                section: '#EAE4F7',
+                card: '#FFFFFF',
+                border: '#C6BDDD',
+                ink: '#1E1B2E',
+                muted: '#57536B',
+                purple: '#7C5DFA',
+                purpleHover: '#6948EA',
+                purpleDark: '#5335C9',
+                purpleLight: '#EFEAFF',
+                lavenderSoft: '#ECE6FF',
+                lavenderBorder: '#B9A7EE',
+                red: '#B87373',
+                redHover: '#A66161',
+                redDark: '#8E4B4E',
+                redLight: '#F8ECEC',
+                mist: '#ECE6FF',
+                lavender: '#F5F3FF'
+              }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
             }
-          },
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
           }
         }
-      }
-    };
+      };
+    } else {
+      document.documentElement.classList.add('tw-fallback');
+    }
   </script>
   <style>
     html {
@@ -83,6 +87,205 @@
       color: #8f2d3b;
       text-align: center;
     }
+    #offline-tailwind-banner {
+      display: none;
+      margin: 0.5rem auto 0;
+      max-width: 42rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid #d9cdf7;
+      background-color: #efeaff;
+      color: #4c2ec4;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+    }
+    html.tw-fallback #offline-tailwind-banner {
+      display: block;
+    }
+    /* Offline / weak-network Tailwind CDN fallback rules */
+    html.tw-fallback *,
+    html.tw-fallback *::before,
+    html.tw-fallback *::after {
+      box-sizing: border-box;
+    }
+    html.tw-fallback body {
+      margin: 0;
+      color: #1E1B2E;
+      min-height: 100vh;
+    }
+    html.tw-fallback .hidden {
+      display: none !important;
+    }
+    html.tw-fallback header {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1rem 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    html.tw-fallback main,
+    html.tw-fallback footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1rem 1rem 0;
+    }
+    html.tw-fallback footer {
+      padding-top: 2rem;
+      padding-bottom: 1rem;
+      text-align: center;
+      font-size: 11px;
+      color: #57536B;
+    }
+    html.tw-fallback #tab-story > div {
+      background: #FFFFFF;
+      border: 2px solid #C6BDDD;
+      border-radius: 1rem;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    html.tw-fallback h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    html.tw-fallback p {
+      margin: 0.2rem 0 0;
+      font-size: 12px;
+      color: #57536B;
+    }
+    html.tw-fallback label,
+    html.tw-fallback span.block {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    html.tw-fallback select,
+    html.tw-fallback input[type="text"],
+    html.tw-fallback textarea {
+      width: 100%;
+      border: 1px solid #C6BDDD;
+      border-radius: 0.75rem;
+      background: #F7F6FA;
+      color: #1E1B2E;
+      padding: 0.5rem 0.75rem;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    html.tw-fallback button,
+    html.tw-fallback label[for="story-photo-input"] {
+      cursor: pointer;
+      border-radius: 0.75rem;
+      border: 1px solid #C6BDDD;
+      background: #F7F6FA;
+      color: #1E1B2E;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0.5rem 0.6rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    html.tw-fallback #story-download-btn {
+      background: #1E1B2E;
+      color: #FFFFFF;
+      border-color: #1E1B2E;
+    }
+    html.tw-fallback #story-clear-photo-btn {
+      background: #F8ECEC;
+      color: #8E4B4E;
+      border-color: #E6C1C6;
+    }
+    html.tw-fallback .grid {
+      display: grid;
+      gap: 0.45rem;
+    }
+    html.tw-fallback .grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html.tw-fallback .grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html.tw-fallback .grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    html.tw-fallback .flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    html.tw-fallback #bts-say-preview {
+      border: 1px solid #C6BDDD;
+      border-radius: 0.75rem;
+      background: #F7F6FA;
+      padding: 0.5rem 0.75rem;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+    html.tw-fallback #story-preview-stage {
+      position: relative;
+      width: 100%;
+      max-width: 270px;
+      aspect-ratio: 9 / 16;
+      margin: 0.5rem auto;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 2px solid #C6BDDD;
+      background: #F7F6FA;
+    }
+    html.tw-fallback #story-polaroid-svg-host {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    html.tw-fallback #story-canvas {
+      position: relative;
+      z-index: 10;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    html.tw-fallback #story-fallback-wrap {
+      border: 1px solid #C6BDDD;
+      border-radius: 0.75rem;
+      background: #F7F6FA;
+      padding: 0.65rem;
+      text-align: center;
+    }
+    html.tw-fallback #story-fallback-img {
+      width: 210px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      border: 1px solid #C6BDDD;
+      margin-top: 0.4rem;
+    }
+    html.tw-fallback #toast-box {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      max-width: 92vw;
+      border-radius: 1rem;
+      background: #1E1B2E;
+      color: #FFFFFF;
+      padding: 0.6rem 1rem;
+      font-size: 13px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body class="relative min-h-screen pb-28 text-arirang-ink antialiased selection:bg-arirang-lavenderSoft selection:text-arirang-purpleDark">
@@ -90,6 +293,11 @@
   <!-- Toast Banner -->
   <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] rounded-2xl bg-arirang-ink px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg transition-all duration-200">
     <span id="toast-message">已更新</span>
+  </div>
+
+  <!-- Offline / Weak-Network Tailwind Fallback Banner -->
+  <div id="offline-tailwind-banner" role="status" aria-live="polite" class="px-4">
+    目前網路不穩或離線，部分版面以精簡模式呈現（核心功能與本機資料仍可正常使用）
   </div>
 
   <header class="mx-auto max-w-2xl px-4 pt-4 flex items-center justify-between gap-2">
@@ -218,6 +426,10 @@
   </footer>
 
   <script type="module">
+    if (!window.tailwind) {
+      document.documentElement.classList.add('tw-fallback');
+    }
+
     function drawArirangThreeCirclesCanvas(ctx, cx, cy, scale = 1, fill = '#FF2E47', cutout = '#16070A') {
       ctx.save();
       ctx.translate(cx, cy);
@@ -236,7 +448,7 @@
       ctx.fillStyle = cutout;
       ctx.fill();
 
-      // 2. Middle circle: two horizontal white cuts
+      // 2. Middle circle: two horizontal cuts
       ctx.beginPath();
       ctx.arc(offsets[1], 0, r, 0, Math.PI * 2);
       ctx.fillStyle = fill;
@@ -278,20 +490,23 @@
       { type: 'lyric', lang: 'en', title: 'Dynamite', year: '2020', text: 'Shining through the city with a little funk and soul' }
     ];
 
-    const AVA_SPELL_WATERMARKS = [
-      'Ava 說 咪斯咖慕斯卡 米奇是我，你爹！',
-      '張 念了 霹靂卡霹靂拉拉',
-      'Ava 念了 隱藏著黑暗力量的鑰匙啊，封印解除！',
-      '德偉 大喊 阿里郎快顯靈',
-      '張 說 Do-Re-Mi-So',
-      'Ava：咪路、咪路、咪路 de ポン！',
-      'Ava張：整整石化',
-      'Yee 喊了 去去武器走',
-      'Ava 念了 溫嘎低歐 勒逼歐薩',
-      'Ting Yi cast Lumos Maxima!',
-      'Ava cast Expecto Patronum!',
-      'Ava Chang cast Wingardium Leviosa!'
+    const SPELL_SPEAKERS = ['Ava', 'Ava張', '張', '庭禕', '德偉', 'Yee', 'Ting Yi', 'Ava Chang'];
+    const SPELL_VERBS = ['說', '念了', '大喊', '低聲念出'];
+    const SPELL_BODIES = [
+      '咪斯咖慕斯卡 米奇是我，你爹！',
+      '霹靂卡霹靂拉拉',
+      '隱藏著黑暗力量的鑰匙啊，封印解除！',
+      '阿里郎快顯靈',
+      'Do-Re-Mi-So',
+      '咪路、咪路、咪路 de ポン！',
+      '整整石化',
+      '去去武器走',
+      '溫嘎低歐 勒逼歐薩',
+      'Lumos Maxima!',
+      'Expecto Patronum!',
+      'Wingardium Leviosa!'
     ];
+    const AVA_SPELL_WATERMARKS = SPELL_BODIES;
 
     function formatBtsLine(entry) {
       if (!entry) return '';
@@ -422,6 +637,9 @@
     let activeLineIdx = 0;
     let quoteLayoutStyle = 0;      // 0: big-quote magazine | 1: left vertical bar | 2: centered pill box
     let activeSpellIdx = 0;
+    let activeSpellSpeakerIdx = 3; // default starts on 庭禕
+    let activeSpellVerbIdx = 0;
+    let polaroidSpellCorner = 'top'; // 'top' | 'bottom' (right-side corner toggle for polaroid)
 
     const MVP_PREFIXES = [
       'MVP',
@@ -450,12 +668,28 @@
     }
 
     function pickNextSpellWatermark() {
-      if (AVA_SPELL_WATERMARKS.length <= 1) return;
-      let next = Math.floor(Math.random() * AVA_SPELL_WATERMARKS.length);
-      if (next === activeSpellIdx) {
-        next = (next + 1) % AVA_SPELL_WATERMARKS.length;
+      if (SPELL_BODIES.length > 1) {
+        let nextBody = Math.floor(Math.random() * SPELL_BODIES.length);
+        if (nextBody === activeSpellIdx) nextBody = (nextBody + 1) % SPELL_BODIES.length;
+        activeSpellIdx = nextBody;
       }
-      activeSpellIdx = next;
+      if (SPELL_SPEAKERS.length > 1) {
+        let nextSpeaker = Math.floor(Math.random() * SPELL_SPEAKERS.length);
+        if (nextSpeaker === activeSpellSpeakerIdx) nextSpeaker = (nextSpeaker + 1) % SPELL_SPEAKERS.length;
+        activeSpellSpeakerIdx = nextSpeaker;
+      }
+      activeSpellVerbIdx = Math.floor(Math.random() * SPELL_VERBS.length);
+      polaroidSpellCorner = Math.random() < 0.5 ? 'top' : 'bottom';
+    }
+
+    function formatSpellWatermark() {
+      const speaker = SPELL_SPEAKERS[activeSpellSpeakerIdx] || SPELL_SPEAKERS[0];
+      const body = SPELL_BODIES[activeSpellIdx] || SPELL_BODIES[0];
+      if (/^[A-Za-z\s!']+$/.test(body) && /^(Ava|Ting Yi|Ava Chang|Yee)$/.test(speaker)) {
+        return `${speaker} cast ${body}`;
+      }
+      const verb = SPELL_VERBS[activeSpellVerbIdx] || '說';
+      return `${speaker} ${verb} ${body}`;
     }
     let dateJitterAngle = 0.06;    // radians within [-8deg, +8deg]
     let dateJitterSide = 'right';  // 'left' | 'right'
@@ -483,6 +717,30 @@
       if (Number.isInteger(savedDraft.lineIdx) && savedDraft.lineIdx >= 0 && savedDraft.lineIdx < BTS_LINES.length) {
         activeLineIdx = savedDraft.lineIdx;
       }
+      if ([0, 1, 2].includes(savedDraft.quoteLayoutStyle)) {
+        quoteLayoutStyle = savedDraft.quoteLayoutStyle;
+      }
+      if (Number.isInteger(savedDraft.activeSpellIdx) && savedDraft.activeSpellIdx >= 0 && savedDraft.activeSpellIdx < SPELL_BODIES.length) {
+        activeSpellIdx = savedDraft.activeSpellIdx;
+      }
+      if (Number.isInteger(savedDraft.activeSpellSpeakerIdx) && savedDraft.activeSpellSpeakerIdx >= 0 && savedDraft.activeSpellSpeakerIdx < SPELL_SPEAKERS.length) {
+        activeSpellSpeakerIdx = savedDraft.activeSpellSpeakerIdx;
+      }
+      if (Number.isInteger(savedDraft.activeSpellVerbIdx) && savedDraft.activeSpellVerbIdx >= 0 && savedDraft.activeSpellVerbIdx < SPELL_VERBS.length) {
+        activeSpellVerbIdx = savedDraft.activeSpellVerbIdx;
+      }
+      if (savedDraft.polaroidSpellCorner === 'top' || savedDraft.polaroidSpellCorner === 'bottom') {
+        polaroidSpellCorner = savedDraft.polaroidSpellCorner;
+      }
+      if (Number.isInteger(savedDraft.activeMvpPrefixIdx) && savedDraft.activeMvpPrefixIdx >= 0 && savedDraft.activeMvpPrefixIdx < MVP_PREFIXES.length) {
+        activeMvpPrefixIdx = savedDraft.activeMvpPrefixIdx;
+      }
+      if (typeof savedDraft.dateJitterAngle === 'number' && Number.isFinite(savedDraft.dateJitterAngle)) {
+        dateJitterAngle = savedDraft.dateJitterAngle;
+      }
+      if (savedDraft.dateJitterSide === 'left' || savedDraft.dateJitterSide === 'right') {
+        dateJitterSide = savedDraft.dateJitterSide;
+      }
     } catch (e) {}
     updateStoryCharCounts();
 
@@ -496,7 +754,15 @@
           theme: storyTheme,
           photoCount: storyPhotoCount,
           layoutVariant,
-          lineIdx: activeLineIdx
+          lineIdx: activeLineIdx,
+          quoteLayoutStyle,
+          activeSpellIdx,
+          activeSpellSpeakerIdx,
+          activeSpellVerbIdx,
+          polaroidSpellCorner,
+          activeMvpPrefixIdx,
+          dateJitterAngle,
+          dateJitterSide
         }));
       } catch (e) {}
     }
@@ -537,7 +803,7 @@
       updateBtsLinePreview();
       saveStoryDraft();
       renderStoryCanvas();
-    showAutoTip(4);
+      showAutoTip(4);
     });
 
     function renderStoryLayoutButtons() {
@@ -551,6 +817,7 @@
         btn.addEventListener('click', () => {
           layoutVariant = Number(btn.dataset.layoutId);
           renderStoryLayoutButtons();
+          saveStoryDraft();
           renderStoryCanvas();
         });
       });
@@ -685,85 +952,104 @@
       drawArirangThreeCirclesCanvas(ctx, cx, y, scale, color, cutout);
     }
 
-    // Spell easter-egg watermark: placed strictly in top-right or bottom-right safe whitespace per theme,
-    // avoiding film sprocket holes, swim lane lines, date pills, and vector motifs, with a subtle tone-matched
-    // backing pill and softer opacity. Uses the exact same Canvas draw path for both live preview and PNG export.
-    function drawAvaWatermark(ctx, W, color) {
-      const spell = AVA_SPELL_WATERMARKS[activeSpellIdx] || AVA_SPELL_WATERMARKS[0];
-      const fontFamily = 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", sans-serif';
-      const preferTopRight = dateJitterSide === 'left';
+    function drawDaySticker(ctx, label, x, y, tiltRad, theme) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tiltRad);
+      const w = label.length > 3 ? 156 : 114;
+      const h = 58;
+      drawRoundedRect(ctx, -w / 2, -h / 2, w, h, 14);
+      if (theme === 'red_poster') {
+        ctx.fillStyle = '#FFE8EC';
+        ctx.strokeStyle = '#C81930';
+      } else if (theme === 'polaroid') {
+        ctx.fillStyle = '#6D3B96';
+        ctx.strokeStyle = '#FFFFFF';
+      } else {
+        ctx.fillStyle = '#FACC15';
+        ctx.strokeStyle = '#082F49';
+      }
+      ctx.lineWidth = 3.5;
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = theme === 'polaroid' ? '#FFFFFF' : (theme === 'red_poster' ? '#7A1120' : '#082F49');
+      drawSafeSingleLine(ctx, label, 0, 12, w - 20, {
+        align: 'center',
+        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, sans-serif',
+        fontWeight: '900',
+        fontSize: label.length > 3 ? 25 : 34,
+        minFontSize: 20
+      });
+      ctx.restore();
+    }
 
-      let anchorX = W - 84;
-      let anchorY = 1866;
-      let maxW = 460;
-      let padX = 12;
-      let pillH = 26;
-      let pillRadius = 13;
-      let bgFill = 'rgba(247, 236, 252, 0.72)';
-      let bgStroke = 'rgba(124, 67, 166, 0.14)';
-      let textColor = 'rgba(84, 42, 114, 0.34)';
+    // Single unified text stamp (e.g., "D2 · DEC 17, 2026") printed inside the Polaroid bottom margin
+    function drawPolaroidMergedDateCluster(ctx, dayLabel, dateLabel, x, y, tiltRad, maxW = 360) {
+      const combined = `${dayLabel} · ${dateLabel}`;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tiltRad);
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#5B347C';
+      drawSafeSingleLine(ctx, combined, 0, 0, maxW, {
+        align: 'center',
+        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        fontWeight: '700',
+        fontSize: 21,
+        minFontSize: 14
+      });
+      ctx.restore();
+    }
+
+    // Spell easter-egg watermark: subtle opacity (0.28-0.31), fixed top-right on red_poster & swim_team,
+    // randomly alternating between top-right and bottom-right on polaroid (clear of bottom MEMORIES row & frames)
+    function drawAvaWatermark(ctx, W, color) {
+      const spell = (formatSpellWatermark() || '庭禕 說 阿里郎快顯靈').trim();
+      const fontFamily = 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", sans-serif';
+
+      let anchorX = W - 76;
+      let anchorY = 62;
+      let maxW = 360;
+      let textColor = 'rgba(224, 242, 254, 0.31)';
 
       if (storyTheme === 'red_poster') {
-        // Stay inside content area (x <= W - 84) to clear right film sprocket holes (x >= W - 42),
-        // and auto-flip between inner top-right and inner bottom-right (above ticket stub) if date badge sits top-right.
-        anchorX = W - 84;
-        maxW = 330;
-        anchorY = preferTopRight ? 62 : 1752;
-        bgFill = 'rgba(54, 18, 26, 0.68)';
-        bgStroke = 'rgba(255, 224, 230, 0.12)';
-        textColor = 'rgba(255, 232, 236, 0.34)';
+        anchorX = W - 76;
+        anchorY = 62;
+        maxW = 340;
+        textColor = 'rgba(255, 238, 240, 0.30)';
       } else if (storyTheme === 'polaroid') {
-        // Clear border frame (34px) and vector motifs by backing with a soft lavender-cream pill.
-        anchorX = W - 62;
-        maxW = 420;
-        anchorY = preferTopRight ? 68 : 1858;
-        bgFill = 'rgba(245, 234, 250, 0.84)';
-        bgStroke = 'rgba(116, 68, 146, 0.14)';
-        textColor = 'rgba(75, 35, 106, 0.33)';
-      } else {
-        // Swim team theme: sit inside the solid top-right header band (y <= 246) or bottom-right footer band
-        // (y >= H - 144) so it never touches vertical swim lanes or the date strip.
-        anchorX = W - 84;
+        anchorX = W - 72;
+        anchorY = polaroidSpellCorner === 'top' ? 68 : 1858;
         maxW = 360;
-        anchorY = preferTopRight ? 58 : 1890;
-        bgFill = 'rgba(3, 105, 161, 0.78)';
-        bgStroke = 'rgba(224, 242, 254, 0.14)';
-        textColor = 'rgba(224, 242, 254, 0.36)';
+        textColor = 'rgba(75, 35, 106, 0.28)';
+      } else {
+        anchorX = W - 76;
+        anchorY = 58;
+        maxW = 360;
+        textColor = 'rgba(224, 242, 254, 0.31)';
       }
 
       ctx.save();
-      let fontSize = 15;
-      const minFontSize = 11;
-      const safeTextW = Math.max(80, maxW - padX * 2);
+      ctx.globalAlpha = 1;
+      let fontSize = 18;
+      const minFontSize = 14;
       ctx.font = `700 ${fontSize}px ${fontFamily}`;
-      while (fontSize > minFontSize && ctx.measureText(spell).width > safeTextW) {
+      while (fontSize > minFontSize && ctx.measureText(spell).width > maxW) {
         fontSize -= 1;
         ctx.font = `700 ${fontSize}px ${fontFamily}`;
       }
       let display = spell;
-      if (ctx.measureText(display).width > safeTextW) {
+      if (ctx.measureText(display).width > maxW) {
         const chars = Array.from(display);
-        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > safeTextW) {
+        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > maxW) {
           chars.pop();
         }
         display = chars.join('') + '…';
       }
-      const measuredW = ctx.measureText(display).width;
-      const pillW = Math.min(maxW, measuredW + padX * 2);
-      const pillX = anchorX - pillW;
-      const pillY = anchorY - Math.round(pillH * 0.72);
-
-      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, pillRadius);
-      ctx.fillStyle = bgFill;
-      ctx.fill();
-      ctx.strokeStyle = bgStroke;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
       ctx.fillStyle = textColor || color;
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'right';
-      ctx.fillText(display, anchorX - padX, anchorY);
+      ctx.fillText(display, anchorX, anchorY);
       ctx.restore();
     }
 
@@ -782,7 +1068,6 @@
       } else {
         ctx.fillStyle = placeholderBg;
         ctx.fillRect(x, y, w, h);
-        // Subtle inner dashed frame so empty photo slots look intentional and ready to drop photos into
         ctx.strokeStyle = placeholderInk;
         ctx.globalAlpha = 0.28;
         ctx.lineWidth = 2.5;
@@ -889,33 +1174,48 @@
       ];
     }
 
-    // Shared SVG vector watermark definition for the soft pink-lavender Polaroid theme (1080x1920)
-    // Contains all 6 motifs: ARIRANG three circles, ARMY door mark, BTS door mark, ARMY Bomb lightstick, KEEP SWIMMING, I PURPLE U
+    // Full-canvas scattered watermark layout (1080x1920): spans edges, center, and photo gaps
+    // with organic spacing, rotations in [-35, +35] deg, and scales in [0.65, 1.05]
     const POLAROID_WATERMARK_SLOTS = [
-      { kind: 'arirang', x: 112, y: 120, rot: -11, scale: 0.72, op: 0.115 },
-      { kind: 'army',    x: 966, y: 132, rot: 12,  scale: 0.80, op: 0.115 },
-      { kind: 'bomb',    x: 204, y: 274, rot: -16, scale: 0.86, op: 0.12 },
-      { kind: 'swim',    x: 874, y: 270, rot: 7,   scale: 0.78, op: 0.115 },
-      { kind: 'bts',     x: 78,  y: 446, rot: -9,  scale: 0.82, op: 0.12 },
-      { kind: 'purple',  x: 988, y: 462, rot: 11,  scale: 0.76, op: 0.115 },
-      { kind: 'arirang', x: 992, y: 654, rot: 9,   scale: 0.70, op: 0.11 },
-      { kind: 'bomb',    x: 84,  y: 678, rot: 14,  scale: 0.84, op: 0.115 },
-      { kind: 'swim',    x: 114, y: 888, rot: -8,  scale: 0.74, op: 0.105 },
-      { kind: 'bts',     x: 990, y: 892, rot: 10,  scale: 0.80, op: 0.115 },
-      { kind: 'purple',  x: 86,  y: 1106, rot: 8,  scale: 0.76, op: 0.115 },
-      { kind: 'army',    x: 984, y: 1114, rot: -12, scale: 0.80, op: 0.115 },
-      { kind: 'arirang', x: 126, y: 1296, rot: 6,  scale: 0.70, op: 0.11 },
-      { kind: 'bomb',    x: 964, y: 1294, rot: -15, scale: 0.82, op: 0.115 },
-      { kind: 'swim',    x: 68,  y: 1524, rot: -90, scale: 0.72, op: 0.105 },
-      { kind: 'purple',  x: 1012, y: 1532, rot: 90, scale: 0.72, op: 0.105 },
-      { kind: 'bts',     x: 138, y: 1796, rot: -7, scale: 0.78, op: 0.12 },
-      { kind: 'arirang', x: 328, y: 1812, rot: 5,  scale: 0.66, op: 0.11 },
-      { kind: 'army',    x: 752, y: 1812, rot: -5, scale: 0.78, op: 0.12 },
-      { kind: 'bomb',    x: 946, y: 1796, rot: 14, scale: 0.82, op: 0.12 },
-      // Subtle interior accents peeking naturally between tilted Polaroids
-      { kind: 'purple',  x: 540, y: 318, rot: -4,  scale: 0.76, op: 0.095 },
-      { kind: 'swim',    x: 542, y: 816, rot: 3,   scale: 0.80, op: 0.085 },
-      { kind: 'arirang', x: 540, y: 1352, rot: 0,  scale: 0.68, op: 0.095 }
+      { kind: 'arirang', x: 138, y: 118, rot: -26, scale: 0.78, op: 0.14 },
+      { kind: 'bomb',    x: 372, y: 162, rot: 21,  scale: 0.71, op: 0.125 },
+      { kind: 'swim',    x: 744, y: 126, rot: -14, scale: 0.69, op: 0.12 },
+      { kind: 'army',    x: 948, y: 188, rot: 31,  scale: 0.86, op: 0.135 },
+      { kind: 'bts',     x: 102, y: 316, rot: -33, scale: 0.92, op: 0.14 },
+      { kind: 'purple',  x: 478, y: 294, rot: 12,  scale: 0.74, op: 0.125 },
+      { kind: 'arirang', x: 836, y: 332, rot: -19, scale: 0.98, op: 0.135 },
+      { kind: 'bomb',    x: 246, y: 468, rot: 28,  scale: 1.02, op: 0.13 },
+      { kind: 'arirang', x: 632, y: 448, rot: -29, scale: 0.73, op: 0.13 },
+      { kind: 'swim',    x: 974, y: 504, rot: 17,  scale: 0.67, op: 0.125 },
+      { kind: 'army',    x: 84,  y: 618, rot: 24,  scale: 0.81, op: 0.135 },
+      { kind: 'purple',  x: 412, y: 642, rot: -34, scale: 0.94, op: 0.125 },
+      { kind: 'bts',     x: 768, y: 612, rot: 15,  scale: 0.88, op: 0.125 },
+      { kind: 'arirang', x: 962, y: 716, rot: -22, scale: 0.76, op: 0.135 },
+      { kind: 'bomb',    x: 178, y: 794, rot: -16, scale: 0.89, op: 0.13 },
+      { kind: 'swim',    x: 564, y: 778, rot: 27,  scale: 0.96, op: 0.12 },
+      { kind: 'arirang', x: 846, y: 868, rot: 33,  scale: 0.68, op: 0.13 },
+      { kind: 'bts',     x: 96,  y: 966, rot: 19,  scale: 0.75, op: 0.135 },
+      { kind: 'purple',  x: 344, y: 948, rot: -24, scale: 1.04, op: 0.125 },
+      { kind: 'army',    x: 682, y: 982, rot: -11, scale: 0.79, op: 0.125 },
+      { kind: 'bomb',    x: 984, y: 1034, rot: 29, scale: 0.84, op: 0.135 },
+      { kind: 'arirang', x: 224, y: 1138, rot: 14, scale: 0.95, op: 0.13 },
+      { kind: 'swim',    x: 518, y: 1114, rot: -31, scale: 0.72, op: 0.12 },
+      { kind: 'purple',  x: 814, y: 1168, rot: 22, scale: 0.85, op: 0.125 },
+      { kind: 'bts',     x: 116, y: 1312, rot: -28, scale: 0.99, op: 0.135 },
+      { kind: 'arirang', x: 438, y: 1296, rot: 34, scale: 0.66, op: 0.13 },
+      { kind: 'bomb',    x: 726, y: 1336, rot: -17, scale: 0.91, op: 0.125 },
+      { kind: 'army',    x: 968, y: 1284, rot: -23, scale: 0.77, op: 0.135 },
+      { kind: 'swim',    x: 192, y: 1478, rot: 26, scale: 0.82, op: 0.125 },
+      { kind: 'arirang', x: 604, y: 1462, rot: -15, scale: 1.01, op: 0.125 },
+      { kind: 'purple',  x: 924, y: 1492, rot: 18, scale: 0.70, op: 0.13 },
+      { kind: 'bomb',    x: 88,  y: 1646, rot: -32, scale: 0.79, op: 0.135 },
+      { kind: 'bts',     x: 368, y: 1628, rot: 13, scale: 0.87, op: 0.12 },
+      { kind: 'arirang', x: 758, y: 1652, rot: 25, scale: 0.74, op: 0.13 },
+      { kind: 'army',    x: 988, y: 1638, rot: -20, scale: 0.93, op: 0.135 },
+      { kind: 'arirang', x: 164, y: 1794, rot: 16, scale: 0.80, op: 0.14 },
+      { kind: 'purple',  x: 342, y: 1848, rot: -27, scale: 0.69, op: 0.135 },
+      { kind: 'swim',    x: 716, y: 1836, rot: 23, scale: 0.71, op: 0.13 },
+      { kind: 'bomb',    x: 912, y: 1776, rot: -12, scale: 0.86, op: 0.135 }
     ];
 
     function buildPolaroidMotifSvgGroup(item, idx) {
@@ -923,24 +1223,18 @@
       const { kind, x, y, rot, scale, op } = item;
       let inner = '';
       if (kind === 'arirang') {
-        const maskId = `ari-wm-mask-${idx}`;
+        const wmFill = '#C9AEDB';
+        const wmCut = '#EFE2F7';
         inner = `
-          <defs>
-            <mask id="${maskId}">
-              <rect x="-64" y="-24" width="128" height="48" fill="#FFFFFF"/>
-              <circle cx="-36" cy="0" r="4.6" fill="#000000"/>
-              <rect x="-15" y="-6.2" width="30" height="2.8" fill="#000000"/>
-              <rect x="-15" y="3.4" width="30" height="2.8" fill="#000000"/>
-              <rect x="21" y="-6.2" width="30" height="2.8" fill="#000000"/>
-              <rect x="21" y="3.4" width="30" height="2.8" fill="#000000"/>
-              <rect x="33.8" y="-3.6" width="4.4" height="7.2" fill="#000000"/>
-            </mask>
-          </defs>
-          <g mask="url(#${maskId})" fill="${col}">
-            <circle cx="-36" cy="0" r="13.5"/>
-            <circle cx="0" cy="0" r="13.5"/>
-            <circle cx="36" cy="0" r="13.5"/>
-          </g>
+          <circle cx="-36" cy="0" r="13.5" fill="${wmFill}"/>
+          <circle cx="-36" cy="0" r="4.6" fill="${wmCut}"/>
+          <circle cx="0" cy="0" r="13.5" fill="${wmFill}"/>
+          <rect x="-14.5" y="-6.2" width="29" height="2.8" fill="${wmCut}"/>
+          <rect x="-14.5" y="3.4" width="29" height="2.8" fill="${wmCut}"/>
+          <circle cx="36" cy="0" r="13.5" fill="${wmFill}"/>
+          <rect x="21.5" y="-6.2" width="29" height="2.8" fill="${wmCut}"/>
+          <rect x="21.5" y="3.4" width="29" height="2.8" fill="${wmCut}"/>
+          <rect x="33.8" y="-3.6" width="4.4" height="7.2" fill="${wmCut}"/>
         `;
       } else if (kind === 'bts') {
         inner = `
@@ -996,9 +1290,9 @@
       const host = document.getElementById('story-polaroid-svg-host');
       if (!host) return;
       if (isPolaroid) {
-        if (!host.dataset.hydrated) {
+        if (!host.dataset.hydrated || host.dataset.hydrated !== 'v8') {
           host.innerHTML = buildPolaroidWatermarkSvg(1080, 1920);
-          host.dataset.hydrated = '1';
+          host.dataset.hydrated = 'v8';
         }
         host.classList.remove('hidden');
       } else {
@@ -1034,7 +1328,7 @@
         ctx.strokeStyle = '#6D3B96';
         ctx.textAlign = 'center';
         if (kind === 'arirang') {
-          drawArirangThreeCirclesCanvas(ctx, 0, 0, 1, '#6D3B96', '#EAD9F4');
+          drawArirangThreeCirclesCanvas(ctx, 0, 0, 1, '#C9AEDB', '#EFE2F7');
         } else if (kind === 'bts') {
           ctx.beginPath(); ctx.moveTo(-22, -32); ctx.lineTo(-2.8, -21); ctx.lineTo(-2.8, 14); ctx.lineTo(-22, 25); ctx.closePath(); ctx.fill();
           ctx.beginPath(); ctx.moveTo(2.8, -21); ctx.lineTo(22, -32); ctx.lineTo(22, 25); ctx.lineTo(2.8, 14); ctx.closePath(); ctx.fill();
@@ -1107,7 +1401,6 @@
       };
     }
 
-    // Dynamic compact box height: trims unused vertical padding when note/MVP are empty so extra height goes straight to the photos
     function computeCompactInfoBoxHeight(ctx, entry, safeW, isTextOnly) {
       if (isTextOnly) return 1320;
       const m = measureQuoteBlockMetrics(ctx, entry, safeW, 1740, 1410);
@@ -1115,7 +1408,6 @@
       return Math.max(216, Math.min(384, padded));
     }
 
-    // Enlarged, high-legibility typography for Quote, MVP & Reflection; zero blank rows when field 6 (note) is empty
     function drawBtsQuoteAndReflection(ctx, opts) {
       const { entry, x, y, maxW, maxBottomY = 1728, boxTop = null, boxH = null, inkColor, subColor, accentColor, pillBg } = opts;
       const safeW = Math.max(120, maxW);
@@ -1191,7 +1483,6 @@
         cy += 42;
       }
 
-      // Only draw reflection when field 6 has text — completely collapses blank rows when empty
       if (m.noteLines.length > 0 && cy < maxBottomY - 8) {
         cy += 8;
         ctx.fillStyle = subColor;
@@ -1215,7 +1506,10 @@
       const fullDayMeta = STORY_DAY_META[storyDaySelect.value] || STORY_DAY_META.ALL;
       const metaParts = fullDayMeta.split(' · ');
       const englishPhrase = metaParts.length > 1 ? metaParts[metaParts.length - 1] : 'Five days chasing purple lights';
-      const shortDateTape = metaParts.length > 1 ? metaParts.slice(0, -1).join(' · ') : 'DEC 16–20, 2026';
+      const dayBadgeLabel = storyDaySelect.value === 'ALL' ? '5 DAYS' : storyDaySelect.value;
+      const shortDateTape = storyDaySelect.value === 'ALL'
+        ? (metaParts[0] || 'DEC 16–20, 2026')
+        : (metaParts[1] || 'DEC 16, 2026');
       const entry = BTS_LINES[activeLineIdx] || BTS_LINES[0];
       const namesOrder = THEME_NAME_ORDER[storyTheme] || THEME_NAME_ORDER.red_poster;
       const count = storyPhotoCount;
@@ -1276,7 +1570,13 @@
           [66, 620, 12, 3.0, 'rgba(255, 212, 231, 0.52)'],
           [1014, 940, 13, 3.2, 'rgba(244, 238, 248, 0.54)'],
           [64, 1510, 14, 3.4, 'rgba(255, 214, 232, 0.56)'],
-          [1016, 1570, 11, 2.8, 'rgba(242, 236, 245, 0.52)']
+          [1016, 1570, 11, 2.8, 'rgba(242, 236, 245, 0.52)'],
+          [66, 360, 10, 2.5, 'rgba(255, 214, 232, 0.46)'],
+          [1014, 390, 11, 2.6, 'rgba(245, 240, 248, 0.46)'],
+          [64, 880, 11, 2.6, 'rgba(245, 240, 248, 0.44)'],
+          [1016, 680, 10, 2.4, 'rgba(255, 214, 232, 0.46)'],
+          [66, 1320, 10, 2.5, 'rgba(255, 214, 232, 0.44)'],
+          [1014, 1360, 10, 2.5, 'rgba(245, 240, 248, 0.44)']
         ].forEach(([sx, sy, oR, iR, col]) => drawFourPointStar(sx, sy, oR, iR, col));
         [
           [92, 180, 2.5], [186, 86, 2.0], [218, 136, 1.8],
@@ -1301,7 +1601,6 @@
           ctx.stroke();
         }
 
-        drawAvaWatermark(ctx, W, 'rgba(255, 235, 238, 0.58)');
         drawThreeCircleEmblem(ctx, W / 2, 92, '#FF3B53', 1.18);
         ctx.fillStyle = '#FFFFFF';
         drawSafeSingleLine(ctx, "BTS THE CITY 'ARIRANG'", W / 2, 178, INNER_W, {
@@ -1322,6 +1621,8 @@
 
         const cardX = SAFE_X;
         const cardW = INNER_W;
+        const redPhotoTop = 266;
+        const redPhotoH = Math.max(760, (H - 170 - computeCompactInfoBoxHeight(ctx, entry, cardW - 72, false)) - 20 - redPhotoTop);
         if (textOnlyMode) {
           drawRoundedRect(ctx, cardX, 286, cardW, 1440, 22);
           ctx.fillStyle = 'rgba(28, 9, 14, 0.72)';
@@ -1347,9 +1648,7 @@
           const stubTop = H - 150;
           const boxBottom = stubTop - 20;
           const boxTop = boxBottom - boxH;
-          const photoTop = 266;
-          const photoH = Math.max(760, boxTop - 20 - photoTop);
-          const rects = computeRectsForGrid(count, layoutVariant, cardX, photoTop, cardW, photoH, 16);
+          const rects = computeRectsForGrid(count, layoutVariant, cardX, redPhotoTop, cardW, redPhotoH, 16);
           rects.forEach((rc, idx) => {
             ctx.fillStyle = '#1B090D';
             ctx.fillRect(rc.x - 5, rc.y - 5, rc.w + 10, rc.h + 10);
@@ -1381,23 +1680,28 @@
           });
         }
 
+        // Date sticker placed cleanly at top-right or bottom-right edge of photo block (off center seam)
         ctx.save();
-        const tapeX = dateJitterSide === 'left' ? SAFE_X + 188 : W - SAFE_X - 188;
-        ctx.translate(tapeX, 286);
-        ctx.rotate(dateJitterAngle * 0.5);
-        drawRoundedRect(ctx, -178, -30, 356, 60, 8);
+        drawDaySticker(ctx, dayBadgeLabel, SAFE_X + 74, 288, -0.055, 'red_poster');
+        const tapeX = cardX + cardW - 156;
+        const tapeY = textOnlyMode
+          ? 324
+          : (dateJitterSide === 'left' ? redPhotoTop + redPhotoH - 36 : redPhotoTop + 36);
+        ctx.translate(tapeX, tapeY);
+        ctx.rotate(dateJitterAngle * 0.45);
+        drawRoundedRect(ctx, -162, -26, 324, 52, 8);
         ctx.fillStyle = '#C81930';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, shortDateTape, 0, 9, 320, {
+        drawSafeSingleLine(ctx, shortDateTape, 0, 8, 296, {
           align: 'center',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
           fontWeight: '900',
-          fontSize: 25,
-          minFontSize: 20
+          fontSize: 23,
+          minFontSize: 18
         });
         ctx.restore();
 
@@ -1422,22 +1726,19 @@
         ctx.fill();
 
         ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 64, INNER_W, {
+        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 72, INNER_W, {
           align: 'center',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
           fontWeight: '800',
           fontSize: 27,
           minFontSize: 19
         });
+        drawAvaWatermark(ctx, W, 'rgba(255, 238, 240, 0.30)');
       } else if (storyTheme === 'polaroid') {
-        // Live preview shows the real DOM SVG vector watermark underneath transparent canvas;
-        // PNG download/share composites the exact same 1080x1920 SVG markup right here for 100% parity
-        if (includePolaroidBackdrop) {
-          if (polaroidSvgImg) {
-            ctx.drawImage(polaroidSvgImg, 0, 0, W, H);
-          } else {
-            drawPolaroidBackdropFallback(ctx, W, H);
-          }
+        if (includePolaroidBackdrop && polaroidSvgImg) {
+          ctx.drawImage(polaroidSvgImg, 0, 0, W, H);
+        } else {
+          drawPolaroidBackdropFallback(ctx, W, H);
         }
 
         drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 28);
@@ -1445,7 +1746,6 @@
         ctx.lineWidth = 3;
         ctx.stroke();
 
-        drawAvaWatermark(ctx, W, 'rgba(84, 42, 114, 0.52)');
         drawThreeCircleEmblem(ctx, W / 2, 92, '#7C43A6', 1.12);
 
         ctx.fillStyle = '#3B2050';
@@ -1483,26 +1783,8 @@
             accentColor: '#7C43A6',
             pillBg: 'rgba(222, 196, 245, 0.78)'
           });
-          ctx.save();
-          ctx.translate(dateJitterSide === 'left' ? SAFE_X + 165 : W - SAFE_X - 165, 1666);
-          ctx.rotate(dateJitterAngle * 0.6);
-          drawRoundedRect(ctx, -142, -25, 284, 50, 25);
-          ctx.fillStyle = '#F3E8FC';
-          ctx.fill();
-          ctx.strokeStyle = '#7C43A6';
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-          ctx.fillStyle = '#4B236A';
-          drawSafeSingleLine(ctx, shortDateTape, 0, 8, 286, {
-            align: 'center',
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            fontWeight: '800',
-            fontSize: 19,
-            minFontSize: 15
-          });
-          ctx.restore();
+          drawPolaroidMergedDateCluster(ctx, dayBadgeLabel, shortDateTape, W / 2, 1682, 0, INNER_W - 84);
         } else {
-          // Compact lower box + taller Polaroid stage (preserving every Polaroid's tilt angle, white border, washi tape sticker & date pill)
           const boxH = computeCompactInfoBoxHeight(ctx, entry, INNER_W - 72, false);
           const boxBottom = 1746;
           const boxTop = boxBottom - boxH;
@@ -1534,9 +1816,11 @@
             ]
           };
           const frames = (polaroidSets[count] || polaroidSets[2])[layoutVariant % (polaroidSets[count] || polaroidSets[2]).length];
+          const renderedFrames = [];
           frames.forEach((f, idx) => {
             const fy = mapPolaroidY(f.cy);
             const fh = Math.round(f.h * Math.min(1.12, stageScaleY));
+            renderedFrames.push({ cx: f.cx, cy: fy, w: f.w, h: fh, rot: f.rot });
             ctx.save();
             ctx.translate(f.cx, fy);
             ctx.rotate(f.rot);
@@ -1552,33 +1836,24 @@
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // Washi tape sticker accent at top of Polaroid (preserved)
+            // Washi tape sticker accent at top of Polaroid
             drawRoundedRect(ctx, -58, -fh / 2 - 14, 116, 26, 4);
             ctx.fillStyle = 'rgba(156, 106, 222, 0.55)';
             ctx.fill();
 
             drawSlotMedia(ctx, idx, -f.w / 2 + 20, -fh / 2 + 20, f.w - 40, fh - 92, 4, '#EADAF6', '#573274');
-            if (idx === frames.length - 1) {
-              ctx.save();
-              ctx.translate(0, fh / 2 - 36);
-              drawRoundedRect(ctx, -138, -21, 276, 42, 21);
-              ctx.fillStyle = '#F5ECFD';
-              ctx.fill();
-              ctx.strokeStyle = '#7C43A6';
-              ctx.lineWidth = 2;
-              ctx.stroke();
-              ctx.fillStyle = '#4B236A';
-              drawSafeSingleLine(ctx, shortDateTape, 0, 7, 256, {
-                align: 'center',
-                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-                fontWeight: '800',
-                fontSize: 18,
-                minFontSize: 14
-              });
-              ctx.restore();
-            }
             ctx.restore();
           });
+
+          // Draw unified day · date label vertically centered inside the first Polaroid's bottom white border,
+          // inheriting the frame's exact rotation angle and never overlapping the photo area.
+          if (renderedFrames.length > 0) {
+            const first = renderedFrames[0];
+            const bottomMarginLocalY = first.h / 2 - 36;
+            const stampX = first.cx - bottomMarginLocalY * Math.sin(first.rot);
+            const stampY = first.cy + bottomMarginLocalY * Math.cos(first.rot);
+            drawPolaroidMergedDateCluster(ctx, dayBadgeLabel, shortDateTape, stampX, stampY, first.rot, first.w - 56);
+          }
 
           drawRoundedRect(ctx, SAFE_X, boxTop, INNER_W, boxH, 24);
           ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
@@ -1603,14 +1878,14 @@
         }
 
         ctx.fillStyle = '#4B236A';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, 1816, INNER_W, {
+        drawSafeSingleLine(ctx, namesOrder, W / 2, 1812, INNER_W, {
           align: 'center',
           fontWeight: '800',
           fontSize: 29,
           minFontSize: 20
         });
+        drawAvaWatermark(ctx, W, 'rgba(75, 35, 106, 0.28)');
       } else {
-        // Swim Team theme: snug vertical rhythm between top blue bar, photo grid, white content box & bottom blue footer
         ctx.fillStyle = '#EBF7FF';
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(2, 132, 199, 0.16)';
@@ -1627,7 +1902,19 @@
         ctx.fillStyle = '#38BDF8';
         ctx.fillRect(0, 246, W, 12);
 
-        drawAvaWatermark(ctx, W, 'rgba(255, 255, 255, 0.68)');
+        ctx.save();
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.22)';
+        ctx.lineWidth = 2;
+        [
+          [46, 360, 12], [1034, 410, 14], [44, 610, 10], [1036, 690, 11],
+          [46, 940, 13], [1034, 1010, 12], [44, 1290, 11], [1036, 1370, 13],
+          [46, 1590, 10], [1034, 1650, 11]
+        ].forEach(([bx, by, br]) => {
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
         drawThreeCircleEmblem(ctx, W / 2, 92, '#FFFFFF', 1.16);
 
         ctx.fillStyle = '#FFFFFF';
@@ -1645,8 +1932,9 @@
           minFontSize: 18
         });
 
-        const stripW = 356;
-        const stripX = dateJitterSide === 'left' ? SAFE_X : W - SAFE_X - stripW;
+        drawDaySticker(ctx, dayBadgeLabel, SAFE_X + 74, 294, -0.05, 'swim_team');
+        const stripW = 340;
+        const stripX = W - SAFE_X - stripW;
         drawRoundedRect(ctx, stripX, 274, stripW, 44, 10);
         ctx.fillStyle = '#082F49';
         ctx.fill();
@@ -1734,13 +2022,14 @@
         ctx.fillStyle = '#0369A1';
         ctx.fillRect(0, H - 144, W, 144);
         ctx.fillStyle = '#FFFFFF';
-        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 62, INNER_W, {
+        drawSafeSingleLine(ctx, namesOrder, W / 2, H - 72, INNER_W, {
           align: 'center',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, "Noto Sans TC", monospace',
           fontWeight: '900',
           fontSize: 27,
           minFontSize: 19
         });
+        drawAvaWatermark(ctx, W, 'rgba(224, 242, 254, 0.31)');
       }
     }
 

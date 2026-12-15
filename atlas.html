@@ -6,37 +6,39 @@
   <title>BTS THE CITY 'ARIRANG' 全島企劃＆集章總圖鑑 · 2026 SG</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            arirang: {
-              bg: '#F7F6FA',
-              section: '#EAE4F7',
-              card: '#FFFFFF',
-              border: '#C6BDDD',
-              ink: '#1E1B2E',
-              muted: '#57536B',
-              purple: '#7C5DFA',
-              purpleHover: '#6948EA',
-              purpleDark: '#5335C9',
-              purpleLight: '#EFEAFF',
-              lavenderSoft: '#ECE6FF',
-              lavenderBorder: '#B9A7EE',
-              red: '#B87373',
-              redHover: '#A66161',
-              redDark: '#8E4B4E',
-              redLight: '#F8ECEC',
-              mist: '#ECE6FF',
-              lavender: '#F5F3FF'
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              arirang: {
+                bg: '#F7F6FA',
+                section: '#EAE4F7',
+                card: '#FFFFFF',
+                border: '#C6BDDD',
+                ink: '#1E1B2E',
+                muted: '#57536B',
+                purple: '#7C5DFA',
+                purpleHover: '#6948EA',
+                purpleDark: '#5335C9',
+                purpleLight: '#EFEAFF',
+                lavenderSoft: '#ECE6FF',
+                lavenderBorder: '#B9A7EE',
+                red: '#B87373',
+                redHover: '#A66161',
+                redDark: '#8E4B4E',
+                redLight: '#F8ECEC',
+                mist: '#ECE6FF',
+                lavender: '#F5F3FF'
+              }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
             }
-          },
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
           }
         }
-      }
-    };
+      };
+    }
   </script>
   <style>
     html {
@@ -49,7 +51,7 @@
       background-color: #F7F6FA;
       -webkit-tap-highlight-color: transparent;
       overflow-x: clip;
-      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
     }
     .hero-mist-gradient {
       background: linear-gradient(180deg, #E7E0FC 0%, #F4F1FA 72%, #F7F6FA 100%);
@@ -115,9 +117,75 @@
     .mrt-te { background-color: #9D5B25; color: #FFFFFF; }
     .mrt-mono { background-color: #0F766E; color: #FFFFFF; }
     .mrt-walk { background-color: #475569; color: #FFFFFF; }
+    /* Fallback rules when Tailwind CDN is unavailable (offline / weak network) */
+    #offline-cdn-banner {
+      display: none;
+      background-color: #F5F3FF;
+      border-bottom: 1px solid #B9A7EE;
+      color: #4C2EC4;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+    }
+    #offline-cdn-banner.is-visible {
+      display: block;
+    }
+    html.tw-fallback main,
+    html.tw-fallback header > div,
+    html.tw-fallback nav > div {
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 0.85rem;
+      padding-right: 0.85rem;
+    }
+    html.tw-fallback section,
+    html.tw-fallback details {
+      display: block;
+      background-color: #FFFFFF;
+      border: 1.5px solid #C6BDDD;
+      border-radius: 0.9rem;
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+    html.tw-fallback details > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    html.tw-fallback details:not([open]) > *:not(summary) {
+      display: none;
+    }
+    html.tw-fallback button,
+    html.tw-fallback a {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.6rem;
+      border: 1px solid #C6BDDD;
+      background-color: #FFFFFF;
+      color: #1E1B2E;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    html.tw-fallback .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="relative min-h-screen text-arirang-ink antialiased selection:bg-arirang-lavenderSoft selection:text-arirang-purpleDark">
+
+  <!-- Offline / Weak Network Tailwind CDN Fallback Banner -->
+  <div id="offline-cdn-banner" role="status" aria-live="polite">
+    目前網路不穩或離線，部分版面以精簡模式呈現（核心功能與本機資料仍可正常使用）
+  </div>
 
   <!-- Toast Banner -->
   <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] rounded-2xl bg-arirang-ink px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg">
@@ -133,9 +201,9 @@
           <span>←</span>
           <span>回主手冊</span>
         </a>
-        <span class="rounded-full border border-[#D92B3A] bg-white px-2.5 py-1 text-[10.5px] font-black tracking-wider text-[#D92B3A]">
+        <a href="./atlas.html" aria-current="page" class="rounded-full border border-[#D92B3A] bg-white px-2.5 py-1 text-[10.5px] font-black tracking-wider text-[#D92B3A]">
           ARIRANG ATLAS · 2026 SG
-        </span>
+        </a>
         <a href="./studio.html" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-arirang-border bg-white/90 px-3 text-xs font-extrabold text-arirang-ink hover:bg-arirang-lavenderSoft transition">
           <span>AVA STUDIO</span>
           <span>→</span>
@@ -202,13 +270,13 @@
     <section id="onroute-stamps" class="scroll-mt-[68px] rounded-2xl border-2 border-[#D49AA2] bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB4B9] pb-2.5">
         <div>
-          <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10px] font-bold text-white">12/16 → 12/19 動線順序 · 核心核對</span>
+          <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10px] font-bold text-white">包含 5 個核心數位集章（集滿觸發慶祝彈窗）＋ 4 個順路實體禮物／聯名兌換，共 9 項</span>
           <h2 class="mt-1 text-base sm:text-lg font-black text-[#6B1722]">⭐ 順路必收：核心集章＋實體禮物核對</h2>
         </div>
         <span id="onroute-progress-badge" class="rounded-full bg-[#F7E4E6] border border-[#D9A7AE] px-3 py-1 text-xs font-black text-[#6B1722] tabular-nums">0 / 9 完成</span>
       </div>
       <p class="text-xs text-arirang-muted leading-relaxed">
-        依 12/16 → 12/19 既定動線排列，一次整合原本 5 大順路集章點與沿途重點實體禮物／聯名兌換；勾選狀態自動同步儲存於共用空間（集齊 5 大核心集章同樣會觸發達標慶祝彈窗）。
+        依 12/16 → 12/19 既定動線排列，包含 5 個核心數位集章（集滿觸發慶祝彈窗）＋ 4 個順路實體禮物／聯名兌換，共 9 項；勾選狀態自動同步儲存於共用空間。
       </p>
       <div id="onroute-list" class="space-y-2"></div>
     </section>
@@ -448,6 +516,16 @@
     <p class="text-[11px] font-semibold tracking-[0.14em] text-arirang-muted/85">Made by Ava &nbsp;·&nbsp; 2026 SG Atlas</p>
   </footer>
 
+  <script>
+    (function checkTailwindCdn() {
+      if (!window.tailwind) {
+        document.documentElement.classList.add('tw-fallback');
+        var banner = document.getElementById('offline-cdn-banner');
+        if (banner) banner.classList.add('is-visible');
+      }
+    })();
+  </script>
+
   <script type="module">
     const SHARED_STORAGE_KEY = 'bts_sg_2026_arirang_v11_shared';
     const ATLAS_UI_KEY = 'bts_sg_2026_atlas_ui_v1';
@@ -621,7 +699,7 @@
         days: ['12/18', '12/19'],
         zone: '市政區',
         onRoute: true,
-        note: '免費戶外觀賞；12/19 傍晚與 POP-UP 梯次無縫銜接。',
+        note: '免費戶外觀賞；12/18 傍晚與 POP-UP 梯次無縫銜接。',
         query: 'National Museum of Singapore'
       },
       {
@@ -647,7 +725,7 @@
       { id: 'st_45', code: '#45', title: '聖淘沙 Fan Village ＆ 感官體驗區', place: 'Sentosa Sensoryscape / Beach Station', zone: '聖淘沙', days: ['12/18'], kind: '數位章', onRoute: true, query: 'Sentosa Sensoryscape Singapore' },
       { id: 'st_46', code: '#46', title: 'VivoCity 怡豐城港灣轉乘節點', place: 'VivoCity L1 / L3 Sentosa Express Lobby', zone: '聖淘沙', days: ['12/18'], kind: '數位章', onRoute: true, query: 'VivoCity Singapore' },
       { id: 'st_19', code: '#19', title: '國家博物館 Dance Mirror 鏡面互動區', place: 'National Museum of Singapore（Stamford Gallery L1）', zone: '市政區', days: ['12/18', '12/19'], kind: '數位章', onRoute: true, query: 'National Museum of Singapore' },
-      { id: 'st_21', code: '#21', title: '國家美術館 Pop after Pop: ARIRANG Art Trail', place: 'National Gallery Singapore（19:00 前展廳）', zone: '市政區', days: ['12/19'], kind: '數位章', onRoute: true, query: 'National Gallery Singapore' },
+      { id: 'st_21', code: '#21', title: '國家美術館 Pop after Pop: ARIRANG Art Trail', place: 'National Gallery Singapore（19:00 前展廳）', zone: '市政區', days: ['12/18', '12/19'], kind: '數位章', onRoute: true, query: 'National Gallery Singapore' },
       { id: 'st_13', code: '#13', title: 'New Bahru 文創聚落數位感應點', place: 'New Bahru（46 & 58 Kim Yam Rd）', zone: '烏節武吉士', days: ['12/19'], kind: '數位章', onRoute: true, query: 'New Bahru Singapore' },
       { id: 'st_28', code: '#28', title: 'New Bahru 實體 DIY 紀念套色印章', place: 'New Bahru 活動快閃服務台', zone: '烏節武吉士', days: ['12/19'], kind: '實體章', onRoute: true, query: 'New Bahru Singapore' },
       { id: 'st_31', code: '#31', title: 'Orchard Gateway ＆ CHAGEE 實體集章卡任務', place: 'Orchard Gateway / Orchard Central', zone: '烏節武吉士', days: ['12/19'], kind: '實體＋數位', onRoute: true, query: 'Orchard Gateway Singapore' },
@@ -661,8 +739,8 @@
       { id: 'rl_02', num: '02', name: '新加坡國家體育場（National Stadium）', zone: '加冷', days: ['12/17'], time: '19:30–23:30', onRoute: true, query: 'National Stadium Singapore' },
       { id: 'rl_03', num: '03', name: '新加坡國家博物館（National Museum）', zone: '市政區', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: true, query: 'National Museum of Singapore' },
       { id: 'rl_04', num: '04', name: '新加坡國家美術館（National Gallery）', zone: '市政區', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: true, query: 'National Gallery Singapore' },
-      { id: 'rl_05', num: '05', name: '維多利亞劇院及音樂會堂（Victoria Theatre）', zone: '市政區', days: ['12/19'], time: '19:30–00:00', onRoute: true, query: 'Victoria Theatre and Concert Hall Singapore' },
-      { id: 'rl_06', num: '06', name: '舊國會大廈藝術之家（The Arts House）', zone: '市政區', days: ['12/19'], time: '19:30–00:00', onRoute: true, query: 'The Arts House Singapore' },
+      { id: 'rl_05', num: '05', name: '維多利亞劇院及音樂會堂（Victoria Theatre）', zone: '市政區', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: true, query: 'Victoria Theatre and Concert Hall Singapore' },
+      { id: 'rl_06', num: '06', name: '舊國會大廈藝術之家（The Arts House）', zone: '市政區', days: ['12/18', '12/19'], time: '19:30–00:00', onRoute: true, query: 'The Arts House Singapore' },
       { id: 'rl_07', num: '07', name: '亞洲文明博物館（Asian Civilisations Museum）', zone: '市政區', days: ['12/19'], time: '19:30–00:00', onRoute: false, query: 'Asian Civilisations Museum Singapore' },
       { id: 'rl_08', num: '08', name: '聖淘沙感官景觀（Sentosa Sensoryscape）', zone: '聖淘沙', days: ['12/18'], time: '19:30–23:30', onRoute: true, query: 'Sentosa Sensoryscape Singapore' },
       { id: 'rl_09', num: '09', name: '巴拉灣海灘塔樓與吊橋（Palawan Beach）', zone: '聖淘沙', days: ['12/18'], time: '19:30–23:00', onRoute: true, query: 'Palawan Beach Sentosa' },
@@ -680,7 +758,7 @@
         id: 'pg_kallang_sticker',
         title: 'The Kallang Feel Alive Zone 限定貼紙組',
         zone: '加冷',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/17'],
         onRoute: true,
         method: '免消費 · 需 App 註冊與預約時段',
         priceOrRule: '限量發放（活動至 12/22）',
@@ -692,7 +770,7 @@
         id: 'pg_kfc',
         title: 'KFC 聯名套餐（Purple Meal / Buddy Meal / 12/16 Purple Hour）',
         zone: '加冷',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/17'],
         onRoute: true,
         method: '點餐取得 · 12/16 派對需提前購票',
         priceOrRule: 'Purple Meal S$11.95（送 V 盲袋隨機小卡 1 張）／Buddy Meal S$18.95（2 張明信片＋1 獨家收藏品）／12/16 Kallang Purple Hour 派對 S$29.90（限 18+ 需提前購票）',
@@ -704,7 +782,7 @@
         id: 'pg_simplygo',
         title: 'SimplyGo BTS THE CITY 限定交通卡',
         zone: '樟宜',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/16', '12/20'],
         onRoute: true,
         method: '直接購買 · 卡面限量發行',
         priceOrRule: 'S$10（含 S$5 儲值金），數量有限',
@@ -716,7 +794,7 @@
         id: 'pg_rws_fanvillage',
         title: '聖淘沙名勝世界 Fan Village 滿額禮／主題禮盒',
         zone: '聖淘沙',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/18'],
         onRoute: true,
         method: '消費滿額／套票兌換 · 需持有效門票或套票',
         priceOrRule: '12/16–12/22（11:00–22:00）：Visa 刷卡滿 S$35 換限量周邊；指定攤位消費達標或指定套票換獨家主題禮盒（換完為止）',
@@ -728,7 +806,7 @@
         id: 'pg_chagee',
         title: 'CHAGEE 霸王茶姬聯名套組',
         zone: '烏節武吉士',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/19'],
         onRoute: true,
         method: '點指定大杯鮮奶茶套組取得',
         priceOrRule: '杯套組 S$11.80 起／絲巾組 S$19.90 起／迷你扇子掛件組 S$20.90 起；每人每日限購 5 套，售完即止，周邊不單賣',
@@ -740,7 +818,7 @@
         id: 'pg_fareast',
         title: 'Far East Malls 滿額禮＋Orchard Central 免費明信片',
         zone: '烏節武吉士',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/19'],
         onRoute: true,
         method: 'shopFarEast App 上傳發票領券兌換／免消費蓋章領卡',
         priceOrRule: '單筆滿 S$60 送限定絲巾（Twilly）1 條；當日最多 2 張發票累計滿 S$180 送限定絲巾 1 條＋限定手拿包 1 個（換完為止）；Orchard Central 1F 免消費領明信片＋蓋章',
@@ -752,7 +830,7 @@
         id: 'pg_newbahru_food',
         title: 'New Bahru（ATIPICO ROOM #15 & Artichoke）聯名贈品',
         zone: '烏節武吉士',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/19'],
         onRoute: true,
         method: '點餐取得 · Artichoke 建議提前訂位',
         priceOrRule: 'ATIPICO 每點 1 杯飲料送獨家杯墊 1 枚（12/16–12/31 第二波款式，送完止）；Artichoke 12/16–12/23 限量 BTS THE CITY Pizza Plate（S$28++，僅堂食）送貼紙 1 張',
@@ -764,7 +842,7 @@
         id: 'pg_raffles',
         title: 'Raffles Singapore（Long Bar）聯名特調贈品',
         zone: '市政區',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/18', '12/19'],
         onRoute: false,
         method: '點餐取得 · 12/16–12/23 檔期',
         priceOrRule: '點 ARIRANG Sling 或無酒精 ARIRANG Sling Zero（各 S$44++，至 12/23）送限量行李貼紙 1 套＋BTS 杯墊 1 個（限量贈完止）',
@@ -776,7 +854,7 @@
         id: 'pg_sbux_toastbox',
         title: 'Starbucks 星巴克 & Toast Box 吐司工坊聯名套餐',
         zone: '樟宜',
-        days: ['12/16', '12/17', '12/18', '12/19', '12/20'],
+        days: ['12/16', '12/20'],
         onRoute: true,
         method: '點聯名套餐取得（售完即止）',
         priceOrRule: 'Starbucks 套組（S$19.90）含草莓咖啡星冰樂＋可重複使用吸管隨行杯、杯袋、吊飾；Toast Box 套餐（S$8.80）含紅色咖椰吐司套餐＋BTS THE CITY 貼紙 1 組',
@@ -870,7 +948,7 @@
     ];
 
     // State
-    let sharedState = { stampChecks: {}, concertChecks: {}, etrsChecks: {}, wishes: [] };
+    let sharedState = { stampChecks: {}, concertChecks: {}, etrsChecks: {}, concertSeat: 'PB13 區 9 排', wishes: [] };
     let uiState = { tipDismissed: false, dateFilter: 'all', zoneFilter: 'all', travelMode: 'transit' };
 
     function loadShared() {
@@ -881,6 +959,7 @@
             stampChecks: (parsed.stampChecks && typeof parsed.stampChecks === 'object') ? parsed.stampChecks : {},
             concertChecks: (parsed.concertChecks && typeof parsed.concertChecks === 'object') ? parsed.concertChecks : {},
             etrsChecks: (parsed.etrsChecks && typeof parsed.etrsChecks === 'object') ? parsed.etrsChecks : {},
+            concertSeat: typeof parsed.concertSeat === 'string' ? parsed.concertSeat : 'PB13 區 9 排',
             wishes: Array.isArray(parsed.wishes) ? parsed.wishes : []
           };
         }
@@ -890,7 +969,13 @@
     function saveShared() {
       try {
         const latest = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || '{}');
-        const merged = Object.assign({}, latest, sharedState, { stampChecks: sharedState.stampChecks });
+        const concertSeat = typeof sharedState.concertSeat === 'string'
+          ? sharedState.concertSeat
+          : (typeof latest.concertSeat === 'string' ? latest.concertSeat : 'PB13 區 9 排');
+        const merged = Object.assign({}, latest, sharedState, {
+          stampChecks: sharedState.stampChecks,
+          concertSeat
+        });
         localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(merged));
       } catch (e) {}
     }
@@ -997,6 +1082,10 @@
       document.getElementById('onroute-progress-badge').textContent = `${doneCount} / ${ONROUTE_CHECKLIST.length} 完成`;
       document.getElementById('onroute-list').innerHTML = ONROUTE_CHECKLIST.map(item => {
         const done = !!sharedState.stampChecks[item.checkId];
+        const isCoreStamp = CORE_FIVE_STAMP_IDS.includes(item.checkId);
+        const categoryBadge = isCoreStamp
+          ? '<span class="rounded bg-arirang-purpleDark px-1.5 py-0.5 text-[10px] font-black text-white">核心集章</span>'
+          : '<span class="rounded bg-[#F7E4E6] border border-[#D9A7AE] px-1.5 py-0.5 text-[10px] font-black text-[#6B1722]">禮物／聯名</span>';
         return `
           <div class="rounded-xl border ${done ? 'stamp-card-done' : 'border-[#E6C7CC] bg-[#FFF9FA]'} p-3 transition">
             <div class="flex items-start justify-between gap-2">
@@ -1004,6 +1093,7 @@
                 <input type="checkbox" data-toggle-stamp="${item.checkId}" ${done ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-[#A81C32] shrink-0" />
                 <div class="min-w-0 space-y-1">
                   <div class="flex flex-wrap items-center gap-1.5">
+                    ${categoryBadge}
                     <span class="rounded bg-[#A81C32] px-1.5 py-0.5 text-[10px] font-black text-white">${escapeHtml(item.code)}</span>
                     <span class="rounded bg-white border border-[#D9A7AE] px-1.5 py-0.5 text-[10px] font-bold text-[#7A1C28]">${escapeHtml(item.day)}</span>
                     <span class="rounded bg-arirang-lavenderSoft px-1.5 py-0.5 text-[10px] font-bold text-arirang-purpleDark">${escapeHtml(item.type)}</span>
