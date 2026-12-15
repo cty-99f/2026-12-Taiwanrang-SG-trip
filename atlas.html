@@ -229,7 +229,7 @@
         <!-- Dismissible Tip Bar -->
         <div id="atlas-tip-bar" class="mt-3 flex items-start justify-between gap-2 rounded-xl border border-arirang-lavenderBorder bg-arirang-lavender/85 px-3 py-2 text-[11.5px] font-semibold text-arirang-purpleDark leading-snug">
           <div>
-            📱 <strong>Weverse Go 集章提醒：</strong>開啟手機 GPS 與藍牙定位，靠近感應點掃碼後務必點擊底部<strong>【領取】</strong>才算完成；勾選狀態與主手冊自動共用同步。
+            📱 <strong>Weverse Go：</strong>開 GPS＋藍牙，掃碼後務必按<strong>【領取】</strong>才算完成（勾選與主手冊同步）。
           </div>
           <button type="button" id="close-tip-bar-btn" aria-label="關閉提示列" class="shrink-0 rounded-lg px-2 py-0.5 text-xs font-black text-arirang-muted hover:bg-white hover:text-arirang-ink">✕</button>
         </div>
@@ -270,13 +270,13 @@
     <section id="onroute-stamps" class="scroll-mt-[68px] rounded-2xl border-2 border-[#D49AA2] bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB4B9] pb-2.5">
         <div>
-          <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10px] font-bold text-white">包含 5 個核心數位集章（集滿觸發慶祝彈窗）＋ 4 個順路實體禮物／聯名兌換，共 9 項</span>
+          <span class="rounded-full bg-[#A81C32] px-2.5 py-0.5 text-[10px] font-bold text-white">5 核心集章＋4 禮物聯名（共 9 項）</span>
           <h2 class="mt-1 text-base sm:text-lg font-black text-[#6B1722]">⭐ 順路必收：核心集章＋實體禮物核對</h2>
         </div>
         <span id="onroute-progress-badge" class="rounded-full bg-[#F7E4E6] border border-[#D9A7AE] px-3 py-1 text-xs font-black text-[#6B1722] tabular-nums">0 / 9 完成</span>
       </div>
       <p class="text-xs text-arirang-muted leading-relaxed">
-        依 12/16 → 12/19 既定動線排列，包含 5 個核心數位集章（集滿觸發慶祝彈窗）＋ 4 個順路實體禮物／聯名兌換，共 9 項；勾選狀態自動同步儲存於共用空間。
+        12/16–12/19 順路清單；集滿 5 個核心章觸發慶祝彈窗，勾選自動同步。
       </p>
       <div id="onroute-list" class="space-y-2"></div>
     </section>
@@ -314,7 +314,7 @@
         <div class="space-y-1">
           <div class="text-[10.5px] font-extrabold text-arirang-muted">依新加坡分區篩選：</div>
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" data-zone-filter="all" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink pill-btn-active transition">全島五區</button>
+            <button type="button" data-zone-filter="all" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink pill-btn-active transition">全島分區</button>
             <button type="button" data-zone-filter="樟宜" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">樟宜 Jewel</button>
             <button type="button" data-zone-filter="加冷" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">加冷體育場</button>
             <button type="button" data-zone-filter="聖淘沙" class="zone-filter-btn shrink-0 min-h-[36px] rounded-full border border-arirang-border bg-white px-3 text-xs font-bold text-arirang-ink transition">港灣／聖淘沙</button>
@@ -383,8 +383,8 @@
         </summary>
         <div class="mt-3 pt-3 border-t border-arirang-border space-y-2.5">
           <div class="rounded-xl bg-[#FFF9FA] border border-[#E6C7CC] p-2.5 text-[11.5px] text-arirang-muted leading-relaxed space-y-1">
-            <div>⚡ <strong>12/16–12/20 實戰提醒：</strong>12/17、12/19、12/20 為演唱會日，Kallang 與 New Bahru 人潮集中，建議錯開散場尖峰；12/16 聖淘沙 Fan Village、Raffles 快閃攤與 Artichoke 檔期開跑，熱門贈品優先鎖定。</div>
-            <div>🕌 <strong>飲食提醒：</strong>CHAGEE、Toast Box、Starbucks、Raffles、ATIPICO、Artichoke 等均<strong>不設清真認證（Halal）</strong>；KFC 與 Jollibee 有清真認證。</div>
+            <div>⚡ <strong>12/16–12/20：</strong>12/17、12/19、12/20 演唱會日錯開散場尖峰；12/16 Fan Village、Raffles 快閃攤與 Artichoke 開跑，熱門贈品先搶。</div>
+            <div>🕌 <strong>Halal：</strong>KFC、Jollibee 有清真認證；CHAGEE、Toast Box、Starbucks、Raffles、ATIPICO、Artichoke 均<strong>無清真認證</strong>。</div>
           </div>
           <div id="gifts-list" class="space-y-2.5"></div>
         </div>
@@ -626,35 +626,35 @@
     // Contextual Date Route Recommendations
     const DATE_RECOMMENDATIONS = {
       '12/16': {
-        text: '抵達首日先在樟宜 Jewel 拿 #09 迎賓章、買 SimplyGo 交通卡與 Starbucks/Toast Box 聯名餐；若入住港灣飯店後還有體力，可順探聖淘沙 Fan Village 首日開跑檔期。',
+        text: '先衝樟宜 Jewel：收 #09 迎賓章、買 SimplyGo 卡與聯名餐（記得 12/14 起填妥 SG Arrival Card）。有體力可順探聖淘沙 Fan Village 首日檔期（KFC Kallang 派對亦於今晚舉行）。',
         zones: [
           { zone: '樟宜', label: '套用「樟宜 Jewel」' },
           { zone: '聖淘沙', label: '套用「港灣／聖淘沙」' }
         ]
       },
       '12/17': {
-        text: '演唱會主場日聚焦加冷區！開唱前先到 Feel Alive Zone 收 #37 數位章與 The Kallang 預約貼紙，並錯開散場尖峰吃 KFC 聯名餐；若提早出門也可順拍濱海灣紅燈地標。',
+        text: '主場在加冷（包袋 ≤ 35×20×30 cm、無寄物櫃）：19:00 開唱前先收 #37 數位章（開放至 20:00）與 The Kallang 貼紙；散場錯峰吃 KFC 聯名餐，逾 23:48 停損拆兩台 4 人座 Grab。',
         zones: [
           { zone: '加冷', label: '套用「加冷體育場」' },
           { zone: '濱海灣', label: '套用「濱海灣／河畔」' }
         ]
       },
       '12/18': {
-        text: '全天主攻港灣／聖淘沙（POP-UP #20、Fan Village #45 滿額禮與 CHAGEE 套組）；傍晚回市區後可銜接市政區國家博物館外牆紅光秀與 Random Play Dance。',
+        text: '白天聖淘沙／傍晚市政區：主攻 POP-UP #20（動態 QR 限時 30 分）、Fan Village #45 滿額禮與 CHAGEE；晚間煙火／12/18 巴拉灣海灘無人機派對（不可退票）或 19:30–21:30 國博館前草坪 Random Play Dance 擇一；逾 23:48 停損搭 Grab。',
         zones: [
           { zone: '聖淘沙', label: '套用「港灣／聖淘沙」' },
           { zone: '市政區', label: '套用「市政區雙館」' }
         ]
       },
       '12/19': {
-        text: '白天跑 New Bahru（#13 / #28 印章＋ATIPICO/Artichoke 聯名）與烏節路（CHAGEE、Far East Malls 滿額禮），傍晚轉進市政區雙館看展與夜間紅光秀。',
+        text: '白天 New Bahru＆烏節／傍晚市政區：拿 #13、#28 印章與聯名贈品、逛烏節滿額禮；傍晚轉市政區雙館（#19、#21）與夜間紅光秀（POP-UP 動態 QR 限時 30 分）；若要衝 12/19 聖淘沙無人機派對（視檔期），最晚 18:30–18:45 須從市區出發（卡 20:00 梯次或沒體力者不建議）；逾 23:48 停損搭 Grab。',
         zones: [
           { zone: '烏節武吉士', label: '套用「烏節／武吉士／New Bahru」' },
           { zone: '市政區', label: '套用「市政區雙館」' }
         ]
       },
       '12/20': {
-        text: '返程日建議在樟宜機場與 Jewel 做最後補漏（#02 抵達／出境大廳打卡柱、#09 迎賓點、T2 CHAGEE 實體集章卡與 SimplyGo 卡確認）。',
+        text: '10:15–10:30 退房返程樟宜：先辦 eTRS 退稅與 JX772 託運，再逛 Jewel 補 #02 打卡柱、#09 迎賓點、T2 CHAGEE 實體集章卡與 SimplyGo 卡。',
         zones: [
           { zone: '樟宜', label: '套用「樟宜 Jewel」' }
         ]
@@ -689,22 +689,22 @@
         id: 'show_3',
         title: '3. 巴拉灣海灘無人機燈光秀 ＆ Rave 派對',
         venue: 'Palawan Beach, Sentosa',
-        time: '晚間場次（需持票入場，不可退票）',
+        time: '12/18 主場晚間（12/19 僅作彈性備案，視官方檔期；多數購票後不可退票）',
         days: ['12/18', '12/19'],
         zone: '聖淘沙',
         onRoute: true,
-        note: '搭聖淘沙單軌至 Beach 站步行可達；若遇雨依主辦現場公告調整。',
+        note: '搭聖淘沙單軌至 Beach 站步行可達（逾 23:48 停損搭 Grab）；若 12/19 前往最晚 18:30–18:45 須從市政區／烏節出發、22:30–22:45 離場（卡 20:00 POP-UP 梯次或沒體力者因跨區太遠不建議）；遇雨依主辦公告調整。',
         query: 'Palawan Beach Sentosa'
       },
       {
         id: 'show_4',
         title: '4. 新加坡國家博物館外牆紅光秀 ＆ 建築光雕',
         venue: 'National Museum of Singapore（Front Lawn）',
-        time: '19:30–00:00（12/18 19:30–21:30 含 Random Play Dance）',
+        time: '19:30–00:00',
         days: ['12/18', '12/19'],
         zone: '市政區',
         onRoute: true,
-        note: '免費戶外觀賞；12/18 傍晚與 POP-UP 梯次無縫銜接。',
+        note: '免費戶外觀賞；12/18 19:30–21:30 前草坪另有 Random Play Dance，12/18 傍晚可與 POP-UP 梯次銜接。',
         query: 'National Museum of Singapore'
       },
       {
@@ -765,22 +765,22 @@
         zone: '加冷',
         days: ['12/17'],
         onRoute: true,
-        method: '免消費 · 需 App 註冊與預約時段',
-        priceOrRule: '限量發放（活動至 12/22）',
+        method: '免費 · 需 App 註冊＋預約時段',
+        priceOrRule: '限量發放（至 12/22）',
         location: 'Stadium Riverside Walk',
-        notes: '需先下載「The Kallang App」免費註冊成為 The Kallang Kaki 會員並預約時段前往領取。12/17、12/19、12/20 演唱會日建議錯開散場尖峰。',
+        notes: '下載 The Kallang App 註冊 Kaki 會員並預約時段領取；演唱會日錯開散場尖峰。',
         query: 'National Stadium Singapore'
       },
       {
         id: 'pg_kfc',
         title: 'KFC 聯名套餐（Purple Meal / Buddy Meal / 12/16 Purple Hour）',
         zone: '加冷',
-        days: ['12/17'],
+        days: ['12/16', '12/17'],
         onRoute: true,
-        method: '點餐取得 · 12/16 派對需提前購票',
-        priceOrRule: 'Purple Meal S$11.95（送 V 盲袋隨機小卡 1 張）／Buddy Meal S$18.95（2 張明信片＋1 獨家收藏品）／12/16 Kallang Purple Hour 派對 S$29.90（限 18+ 需提前購票）',
-        location: 'KFC 全島門市（12/16 派對限 KFC Kallang）',
-        notes: '套餐與贈品售完即止；KFC 有清真認證（Halal）。演唱會日建議避開散場人潮尖峰。',
+        method: '點餐取得 · 12/16 派對需購票',
+        priceOrRule: 'Purple Meal S$11.95（V 盲袋隨機小卡 1 張）／Buddy Meal S$18.95（明信片 2＋收藏品 1）／12/16 派對 S$29.90（限 18+ 需提前購票）',
+        location: '全島門市（12/16 派對限 KFC Kallang）',
+        notes: '有清真認證（Halal）；限量售完即止。',
         query: 'Kallang Wave Mall Singapore'
       },
       {
@@ -789,10 +789,10 @@
         zone: '樟宜',
         days: ['12/16', '12/20'],
         onRoute: true,
-        method: '直接購買 · 卡面限量發行',
+        method: '直接購買 · 免預約限量',
         priceOrRule: 'S$10（含 S$5 儲值金），數量有限',
-        location: '樟宜 T2/T3 SimplyGo 售票機＋13 指定站 SMRT 乘客服務中心（含 Harbourfront、Kallang、Stadium、City Hall、Orchard、Somerset、Marina Bay 等）',
-        notes: '可直接購買，不需預約；看到有貨建議及早入手。',
+        location: '樟宜 T2/T3 SimplyGo 售票機＋13 指定 SMRT 服務中心（含 Harbourfront、Kallang、Stadium、City Hall、Orchard 等）',
+        notes: '免預約直接買；看到有貨先入手。',
         query: 'HarbourFront MRT Station Singapore'
       },
       {
@@ -801,10 +801,10 @@
         zone: '聖淘沙',
         days: ['12/18'],
         onRoute: true,
-        method: '消費滿額／套票兌換 · 需持有效門票或套票',
-        priceOrRule: '12/16–12/22（11:00–22:00）：Visa 刷卡滿 S$35 換限量周邊；指定攤位消費達標或指定套票換獨家主題禮盒（換完為止）',
+        method: '滿額／套票兌換 · 需門票或套票',
+        priceOrRule: '12/16–12/22（11:00–22:00）：Visa 刷滿 S$35 換限量周邊；指定攤位消費或套票換獨家禮盒（換完止）',
         location: 'Resorts World Convention Centre（聖淘沙名勝世界）',
-        notes: '12/16 開跑首日熱門贈品建議優先鎖定；POP-UP 採先到先得，留意 Weverse 預約與入場安排。',
+        notes: '12/16 首日熱門款建議先鎖定；POP-UP 動態 QR 限時 30 分／先到先得，留意 Weverse 預約。',
         query: 'Resorts World Convention Centre Singapore'
       },
       {
@@ -813,10 +813,10 @@
         zone: '烏節武吉士',
         days: ['12/19'],
         onRoute: true,
-        method: '點指定大杯鮮奶茶套組取得',
-        priceOrRule: '杯套組 S$11.80 起／絲巾組 S$19.90 起／迷你扇子掛件組 S$20.90 起；每人每日限購 5 套，售完即止，周邊不單賣',
-        location: '全島門市（24H 門市 09:00 開賣；RWS WEAVE、樟宜 T2、Pagoda House 價格可能略有不同；特別體驗區含樟宜 T2、Orchardgateway、Gardens by the Bay）',
-        notes: '線上自取需出餐後 2 小時內取走；Gardens by the Bay 特別體驗區 17:30 後需持入園門票；無清真認證（Halal）。',
+        method: '點指定大杯鮮奶茶套組',
+        priceOrRule: '杯套組 S$11.80 起／絲巾組 S$19.90 起／迷你扇子掛件組 S$20.90 起；每人每日限購 5 套，周邊不單賣、售完止',
+        location: '全島門市（24H 店 09:00 開賣；RWS WEAVE、樟宜 T2、Pagoda House 價差以現場為準；體驗區含樟宜 T2、Orchardgateway、濱海灣 Gardens by the Bay）',
+        notes: '無清真認證（Halal）；線上自取 2 小時內取餐；Gardens by the Bay 17:30 後需入園門票。',
         query: 'Orchard Gateway Singapore'
       },
       {
@@ -825,10 +825,10 @@
         zone: '烏節武吉士',
         days: ['12/19'],
         onRoute: true,
-        method: 'shopFarEast App 上傳發票領券兌換／免消費蓋章領卡',
-        priceOrRule: '單筆滿 S$60 送限定絲巾（Twilly）1 條；當日最多 2 張發票累計滿 S$180 送限定絲巾 1 條＋限定手拿包 1 個（換完為止）；Orchard Central 1F 免消費領明信片＋蓋章',
-        location: '消費：Orchard Central、Clarke Quay Central、One Holland Village、Square 2、West Coast Plaza；兌換（11:00–21:00）：Orchard Central 1F Uniqlo 前或 Clarke Quay Central 櫃檯',
-        notes: '需於 shopFarEast App 上傳發票領券後再至指定櫃檯兌換。',
+        method: 'shopFarEast App 領券兌換／免消費領卡',
+        priceOrRule: '單筆滿 S$60 送限定絲巾（Twilly）1 條；當日最多 2 張發票累計滿 S$180 送絲巾 1 條＋手拿包 1 個（換完止）；Orchard Central 1F 免消費領明信片＋蓋章',
+        location: '消費：Orchard Central、Clarke Quay Central 等 5 館；兌換（11:00–21:00）：Orchard Central 1F Uniqlo 前或 Clarke Quay Central 櫃檯',
+        notes: '發票需上傳 shopFarEast App 領券後至櫃檯兌換。',
         query: 'Orchard Central Singapore'
       },
       {
@@ -837,10 +837,10 @@
         zone: '烏節武吉士',
         days: ['12/19'],
         onRoute: true,
-        method: '點餐取得 · Artichoke 建議提前訂位',
-        priceOrRule: 'ATIPICO 每點 1 杯飲料送獨家杯墊 1 枚（12/16–12/31 第二波款式，送完止）；Artichoke 12/16–12/23 限量 BTS THE CITY Pizza Plate（S$28++，僅堂食）送貼紙 1 張',
+        method: '點餐取得 · Artichoke 建議訂位',
+        priceOrRule: 'ATIPICO 飲品 1 杯送獨家杯墊 1 枚（12/16–12/31 第二波，送完止）；Artichoke 12/16–12/23 限量 Pizza Plate（S$28++，限堂食）送貼紙 1 張',
         location: 'New Bahru 金炎路（ATIPICO 週二～日 09:00–18:00；Artichoke 週二 17:30–22:00、週三～日 11:00–22:00）',
-        notes: '12/19 演唱會日 New Bahru 人潮集中，Artichoke 強烈建議官網提前訂位；兩家皆無清真認證（Halal）。',
+        notes: '兩家皆無清真認證（Halal）；Artichoke 建議官網先訂位。',
         query: 'New Bahru Singapore'
       },
       {
@@ -849,10 +849,10 @@
         zone: '市政區',
         days: ['12/18', '12/19'],
         onRoute: false,
-        method: '點餐取得 · 12/16–12/23 檔期',
-        priceOrRule: '點 ARIRANG Sling 或無酒精 ARIRANG Sling Zero（各 S$44++，至 12/23）送限量行李貼紙 1 套＋BTS 杯墊 1 個（限量贈完止）',
-        location: 'Raffles Singapore Long Bar（僅現場到訪；Courtyard 12/16–12/23 設快閃攤與歌單）',
-        notes: '12/16 起快閃攤同步啟動，熱門贈品建議優先鎖定；無清真認證（Halal）。',
+        method: '現場點餐 · 12/16–12/23 檔期',
+        priceOrRule: '點 ARIRANG Sling 或無酒精 Sling Zero（各 S$44++，至 12/23）送限量行李貼紙 1 套＋BTS 杯墊 1 個（贈完止）',
+        location: 'Raffles Singapore Long Bar（Courtyard 12/16–12/23 設快閃攤與歌單）',
+        notes: '無清真認證（Halal）；12/16 快閃攤開跑，熱門款先搶。',
         query: 'Raffles Hotel Singapore'
       },
       {
@@ -862,9 +862,9 @@
         days: ['12/16', '12/20'],
         onRoute: true,
         method: '點聯名套餐取得（售完即止）',
-        priceOrRule: 'Starbucks 套組（S$19.90）含草莓咖啡星冰樂＋可重複使用吸管隨行杯、杯袋、吊飾；Toast Box 套餐（S$8.80）含紅色咖椰吐司套餐＋BTS THE CITY 貼紙 1 組',
-        location: '全島門市（Starbucks 限店內點單含手機點單，Jewel 設有特別主題店）',
-        notes: '兩者皆為限量售完即止，且皆無清真認證（Halal）。',
+        priceOrRule: 'Starbucks 套組 S$19.90（草莓咖啡星冰樂＋吸管隨行杯、杯袋、吊飾）；Toast Box 套餐 S$8.80（紅色咖椰吐司套餐＋BTS THE CITY 貼紙 1 組）',
+        location: '全島門市（Starbucks 限店內／手機點單，Jewel 設主題店）',
+        notes: '兩者皆無清真認證（Halal）；限量售完即止。',
         query: 'Jewel Changi Airport Singapore'
       }
     ];
@@ -1074,8 +1074,13 @@
       return true;
     }
 
+    function normalizeSearchDigits(s) {
+      const map = { '零': '0', '〇': '0', '一': '1', '二': '2', '兩': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9' };
+      return String(s || '').replace(/[零〇一二兩三四五六七八九]/g, ch => map[ch] || ch);
+    }
+
     function matchesStampSearch(st, rawQuery) {
-      const q = (rawQuery || '').trim().toLowerCase();
+      const q = normalizeSearchDigits((rawQuery || '').trim().toLowerCase());
       if (!q) return true;
       const codeRaw = String(st.code || '').toLowerCase();
       const codeDigits = codeRaw.replace(/^#/, '');
@@ -1083,16 +1088,16 @@
       const qStripped = q.replace(/^#/, '');
       if (/^\d+$/.test(qStripped)) {
         const qNoZero = qStripped.replace(/^0+/, '') || '0';
-        if (codeDigits === qStripped || codeNoZero === qNoZero) return true;
+        if (codeDigits === qStripped || codeNoZero === qNoZero || codeDigits.includes(qStripped)) return true;
       }
-      const haystack = [
+      const haystack = normalizeSearchDigits([
         codeRaw,
         st.title || '',
         st.place || '',
         st.zone || '',
         st.kind || '',
         (st.days || []).join(' ')
-      ].join(' ').toLowerCase();
+      ].join(' ').toLowerCase());
       return haystack.includes(q);
     }
 
@@ -1182,15 +1187,15 @@
       const totalStampsDone = STAMP_MISSIONS.filter(s => !!sharedState.stampChecks[s.id]).length;
       const pct = Math.round((totalStampsDone / STAMP_MISSIONS.length) * 100);
       document.getElementById('hero-stamp-counter').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
-      document.getElementById('stamps-count-badge').textContent = stampSearchQuery.trim() ? `符合 ${fStamps.length} / ${STAMP_MISSIONS.length}` : `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
-      document.getElementById('stamp-progress-label').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}（${pct}%）`;
-      document.getElementById('stamp-progress-bar').style.width = `${pct}%`;
-
       // Filtered Lists (in new order: stamps, gifts, shows, landmarks, zones)
       const hasStampSearch = stampSearchQuery.trim().length > 0;
       const fStamps = hasStampSearch
         ? STAMP_MISSIONS.filter(st => matchesStampSearch(st, stampSearchQuery))
         : STAMP_MISSIONS.filter(matchesFilters);
+
+      document.getElementById('stamps-count-badge').textContent = hasStampSearch ? `符合 ${fStamps.length} / ${STAMP_MISSIONS.length}` : `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
+      document.getElementById('stamp-progress-label').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}（${pct}%）`;
+      document.getElementById('stamp-progress-bar').style.width = `${pct}%`;
       const fGifts = PHYSICAL_GIFTS.filter(matchesFilters);
       const fShows = NIGHT_SHOWS.filter(matchesFilters);
       const fLandmarks = RED_LANDMARKS.filter(matchesFilters);
