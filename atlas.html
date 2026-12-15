@@ -196,15 +196,15 @@
   <header class="relative z-20 hero-mist-gradient border-b border-arirang-border">
     <div class="mx-auto max-w-2xl px-3.5 pt-3 pb-3.5 space-y-2.5">
       <!-- Cross-page Navigation Bar -->
-      <nav aria-label="子頁面導覽" class="flex items-center justify-between gap-2">
-        <a href="./index.html" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-arirang-lavenderBorder bg-white/90 px-3 text-xs font-extrabold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition">
+      <nav aria-label="子頁面導覽" class="grid grid-cols-3 items-center gap-2">
+        <a href="./index.html" class="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-arirang-lavenderBorder bg-white/90 px-2.5 text-xs font-extrabold text-arirang-purpleDark hover:bg-arirang-lavenderSoft transition whitespace-nowrap">
           <span>←</span>
           <span>回主手冊</span>
         </a>
-        <a href="./atlas.html" aria-current="page" class="rounded-full border border-[#D92B3A] bg-white px-2.5 py-1 text-[10.5px] font-black tracking-wider text-[#D92B3A]">
-          ARIRANG ATLAS · 2026 SG
-        </a>
-        <a href="./studio.html" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-arirang-border bg-white/90 px-3 text-xs font-extrabold text-arirang-ink hover:bg-arirang-lavenderSoft transition">
+        <span aria-current="page" class="justify-self-center rounded-full border border-[#D92B3A] bg-white px-2.5 py-1 text-[10.5px] font-black tracking-wider text-[#D92B3A] whitespace-nowrap">
+          ARIRANG ATLAS
+        </span>
+        <a href="./studio.html" class="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-arirang-border bg-white/90 px-2.5 text-xs font-extrabold text-arirang-ink hover:bg-arirang-lavenderSoft transition whitespace-nowrap">
           <span>AVA STUDIO</span>
           <span>→</span>
         </a>
@@ -359,6 +359,11 @@
             <div class="h-2.5 w-full overflow-hidden rounded-full bg-white border border-arirang-lavenderBorder">
               <div id="stamp-progress-bar" class="h-full bg-arirang-purple transition-all duration-300" style="width: 0%;"></div>
             </div>
+          </div>
+          <!-- Lightweight Stamp Quick Search -->
+          <div class="flex items-center gap-1.5">
+            <input id="stamp-search-input" type="search" inputmode="search" autocomplete="off" placeholder="搜編號（如 28、#09）或關鍵字（如 New Bahru、實體章）" class="w-full min-h-[38px] rounded-xl border border-arirang-lavenderBorder bg-white px-3 text-xs font-medium text-arirang-ink placeholder:text-arirang-muted/80 focus:border-arirang-purple focus:outline-none" />
+            <button type="button" id="clear-stamp-search-btn" aria-label="清空集章搜尋" class="hidden shrink-0 min-h-[38px] rounded-xl border border-arirang-border bg-white px-2.5 text-xs font-black text-arirang-muted hover:text-arirang-ink transition">✕</button>
           </div>
           <div id="stamps-list" class="space-y-2"></div>
         </div>
@@ -950,6 +955,12 @@
     // State
     let sharedState = { stampChecks: {}, concertChecks: {}, etrsChecks: {}, concertSeat: 'PB13 區 9 排', wishes: [] };
     let uiState = { tipDismissed: false, dateFilter: 'all', zoneFilter: 'all', travelMode: 'transit' };
+    let stampSearchQuery = '';
+
+    function normalizeConcertSeat(val, fallback = 'PB13 區 9 排') {
+      if (typeof val === 'string' && val.trim()) return val.trim();
+      return fallback;
+    }
 
     function loadShared() {
       try {
@@ -959,7 +970,7 @@
             stampChecks: (parsed.stampChecks && typeof parsed.stampChecks === 'object') ? parsed.stampChecks : {},
             concertChecks: (parsed.concertChecks && typeof parsed.concertChecks === 'object') ? parsed.concertChecks : {},
             etrsChecks: (parsed.etrsChecks && typeof parsed.etrsChecks === 'object') ? parsed.etrsChecks : {},
-            concertSeat: typeof parsed.concertSeat === 'string' ? parsed.concertSeat : 'PB13 區 9 排',
+            concertSeat: normalizeConcertSeat(parsed.concertSeat),
             wishes: Array.isArray(parsed.wishes) ? parsed.wishes : []
           };
         }
@@ -969,10 +980,10 @@
     function saveShared() {
       try {
         const latest = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || '{}');
-        const concertSeat = typeof sharedState.concertSeat === 'string'
-          ? sharedState.concertSeat
-          : (typeof latest.concertSeat === 'string' ? latest.concertSeat : 'PB13 區 9 排');
-        const merged = Object.assign({}, latest, sharedState, {
+        const latestSeat = normalizeConcertSeat(latest && latest.concertSeat);
+        const concertSeat = normalizeConcertSeat(sharedState.concertSeat, latestSeat);
+        sharedState.concertSeat = concertSeat;
+        const merged = Object.assign({}, (latest && typeof latest === 'object') ? latest : {}, sharedState, {
           stampChecks: sharedState.stampChecks,
           concertSeat
         });
@@ -1063,6 +1074,28 @@
       return true;
     }
 
+    function matchesStampSearch(st, rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      if (!q) return true;
+      const codeRaw = String(st.code || '').toLowerCase();
+      const codeDigits = codeRaw.replace(/^#/, '');
+      const codeNoZero = codeDigits.replace(/^0+/, '') || '0';
+      const qStripped = q.replace(/^#/, '');
+      if (/^\d+$/.test(qStripped)) {
+        const qNoZero = qStripped.replace(/^0+/, '') || '0';
+        if (codeDigits === qStripped || codeNoZero === qNoZero) return true;
+      }
+      const haystack = [
+        codeRaw,
+        st.title || '',
+        st.place || '',
+        st.zone || '',
+        st.kind || '',
+        (st.days || []).join(' ')
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    }
+
     function toggleCheck(checkId) {
       const prevCoreDone = CORE_FIVE_STAMP_IDS.filter(id => !!sharedState.stampChecks[id]).length;
       sharedState.stampChecks[checkId] = !sharedState.stampChecks[checkId];
@@ -1149,12 +1182,15 @@
       const totalStampsDone = STAMP_MISSIONS.filter(s => !!sharedState.stampChecks[s.id]).length;
       const pct = Math.round((totalStampsDone / STAMP_MISSIONS.length) * 100);
       document.getElementById('hero-stamp-counter').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
-      document.getElementById('stamps-count-badge').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
+      document.getElementById('stamps-count-badge').textContent = stampSearchQuery.trim() ? `符合 ${fStamps.length} / ${STAMP_MISSIONS.length}` : `${totalStampsDone} / ${STAMP_MISSIONS.length}`;
       document.getElementById('stamp-progress-label').textContent = `${totalStampsDone} / ${STAMP_MISSIONS.length}（${pct}%）`;
       document.getElementById('stamp-progress-bar').style.width = `${pct}%`;
 
       // Filtered Lists (in new order: stamps, gifts, shows, landmarks, zones)
-      const fStamps = STAMP_MISSIONS.filter(matchesFilters);
+      const hasStampSearch = stampSearchQuery.trim().length > 0;
+      const fStamps = hasStampSearch
+        ? STAMP_MISSIONS.filter(st => matchesStampSearch(st, stampSearchQuery))
+        : STAMP_MISSIONS.filter(matchesFilters);
       const fGifts = PHYSICAL_GIFTS.filter(matchesFilters);
       const fShows = NIGHT_SHOWS.filter(matchesFilters);
       const fLandmarks = RED_LANDMARKS.filter(matchesFilters);
@@ -1195,7 +1231,7 @@
             </div>
           </div>
         `;
-      }).join('') : '<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">此篩選條件下無集章任務</div>';
+      }).join('') : `<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">${hasStampSearch ? '找不到符合的集章任務，試試輸入 09、28 或地點關鍵字' : '此篩選條件下無集章任務'}</div>`;
 
       // 2. Physical Gifts
       document.getElementById('gifts-list').innerHTML = fGifts.length ? fGifts.map(g => `
@@ -1405,6 +1441,28 @@
     }, { passive: true });
     backToTopBtn?.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Lightweight Stamp Search Listeners (searches all 14 stamps independently of date/zone filters)
+    const stampSearchInput = document.getElementById('stamp-search-input');
+    const clearStampSearchBtn = document.getElementById('clear-stamp-search-btn');
+    function syncStampSearchClearBtn() {
+      if (!clearStampSearchBtn) return;
+      clearStampSearchBtn.classList.toggle('hidden', !stampSearchQuery.trim());
+    }
+    stampSearchInput?.addEventListener('input', () => {
+      stampSearchQuery = stampSearchInput.value;
+      syncStampSearchClearBtn();
+      renderAllLists({ autoExpand: false });
+    });
+    clearStampSearchBtn?.addEventListener('click', () => {
+      stampSearchQuery = '';
+      if (stampSearchInput) {
+        stampSearchInput.value = '';
+        stampSearchInput.focus();
+      }
+      syncStampSearchClearBtn();
+      renderAllLists({ autoExpand: false });
     });
 
     // Initial Render
