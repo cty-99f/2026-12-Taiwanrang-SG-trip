@@ -53,9 +53,9 @@
       min-height: 40px;
     }
     #offline-tailwind-banner {
-      background: #FEF3C7;
-      border-bottom: 1.5px solid #F59E0B;
-      color: #78350F;
+      background: #F5F3FF;
+      border-bottom: 1px solid #B9A7EE;
+      color: #4C2EC4;
       font-size: 12px;
       font-weight: 700;
       line-height: 1.45;
@@ -550,7 +550,7 @@
               </span>
             </div>
             <p class="v2-tour-eyebrow">SINGAPORE TOUR PASS</p>
-            <h1 class="v2-hero-title">BTS THE CITY 'ARIRANG'<span class="v2-hero-title-sub">逮丸郎遊大星國</span></h1>
+            <h1 class="v2-hero-title" aria-current="page">BTS THE CITY 'ARIRANG'<span class="v2-hero-title-sub">逮丸郎遊大星國</span></h1>
             <div class="v2-hero-date">2026/12/16–20 · D0 12/15 銜接</div>
             <div class="relative">
               <div class="v2-mini-badges">
@@ -1372,7 +1372,16 @@
 
     function saveSharedCache() {
       try {
-        localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(state));
+        const latest = JSON.parse(localStorage.getItem(SHARED_STORAGE_KEY) || '{}');
+        const base = (latest && typeof latest === 'object') ? latest : {};
+        const mergedStampChecks = Object.assign(
+          {},
+          (base.stampChecks && typeof base.stampChecks === 'object') ? base.stampChecks : {},
+          (state.stampChecks && typeof state.stampChecks === 'object') ? state.stampChecks : {}
+        );
+        const merged = Object.assign({}, base, state, { stampChecks: mergedStampChecks });
+        state.stampChecks = mergedStampChecks;
+        localStorage.setItem(SHARED_STORAGE_KEY, JSON.stringify(merged));
       } catch (e) {}
     }
 
@@ -1437,9 +1446,12 @@
     document.getElementById('copy-share-link-btn')?.addEventListener('click', () => copyText(window.location.href, '已複製本頁連結'));
     document.querySelectorAll('.copy-addr-btn').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copy, '已複製地址')));
 
-    document.getElementById('prep-links-list').innerHTML = PREP_LINKS.map(l =>
-      `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex min-h-[42px] items-center justify-between gap-2 rounded-xl bg-arirang-bg px-3 py-2 font-bold text-arirang-ink hover:bg-arirang-lavenderSoft transition"><span class="min-w-0 truncate">${l.text}</span><span class="shrink-0 text-arirang-purpleDark">↗</span></a>`
-    ).join('');
+    const prepLinksListEl = document.getElementById('prep-links-list');
+    if (prepLinksListEl) {
+      prepLinksListEl.innerHTML = PREP_LINKS.map(l =>
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex min-h-[42px] items-center justify-between gap-2 rounded-xl bg-arirang-bg px-3 py-2 font-bold text-arirang-ink hover:bg-arirang-lavenderSoft transition"><span class="min-w-0 truncate">${l.text}</span><span class="shrink-0 text-arirang-purpleDark">↗</span></a>`
+      ).join('');
+    }
 
     // Tabs
     const navTabs = document.querySelectorAll('.nav-tab');
@@ -1666,9 +1678,12 @@
 
     // Checklists
     function renderConcertBag() {
+      const progEl = document.getElementById('concert-pack-progress');
+      const listEl = document.getElementById('concert-pack-list');
+      if (!progEl || !listEl) return;
       const done = CONCERT_PACK_ITEMS.filter(i => state.concertChecks[i.id]).length;
-      document.getElementById('concert-pack-progress').textContent = `${done} / ${CONCERT_PACK_ITEMS.length}`;
-      document.getElementById('concert-pack-list').innerHTML = CONCERT_PACK_ITEMS.map(item => {
+      progEl.textContent = `${done} / ${CONCERT_PACK_ITEMS.length}`;
+      listEl.innerHTML = CONCERT_PACK_ITEMS.map(item => {
         const checked = !!state.concertChecks[item.id];
         return `<label class="flex min-h-[42px] items-start gap-2.5 rounded-xl ${checked ? 'bg-[#E6E2F0] opacity-75' : 'bg-arirang-bg'} p-2.5 cursor-pointer">
           <input type="checkbox" data-cpack="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-[#A81C32] shrink-0" />
@@ -1683,9 +1698,12 @@
     }
 
     function renderEtrsChecklist() {
+      const badgeEl = document.getElementById('etrs-badge');
+      const listEl = document.getElementById('etrs-checklist');
+      if (!badgeEl || !listEl) return;
       const done = ETRS_CHECK_ITEMS.filter(i => state.etrsChecks[i.id]).length;
-      document.getElementById('etrs-badge').textContent = `${done} / ${ETRS_CHECK_ITEMS.length}`;
-      document.getElementById('etrs-checklist').innerHTML = ETRS_CHECK_ITEMS.map(item => {
+      badgeEl.textContent = `${done} / ${ETRS_CHECK_ITEMS.length}`;
+      listEl.innerHTML = ETRS_CHECK_ITEMS.map(item => {
         const checked = !!state.etrsChecks[item.id];
         return `<label class="flex min-h-[40px] items-start gap-2 rounded-xl bg-white/90 border border-amber-200 px-3 py-2 cursor-pointer">
           <input type="checkbox" data-etrs="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-amber-700 shrink-0" />
@@ -1711,14 +1729,18 @@
       return '不限';
     }
     wishInput?.addEventListener('input', () => {
-      const z = wishDaySelect.value === 'auto' ? detectZone(wishInput.value) : wishDaySelect.value;
-      document.getElementById('wish-auto-text').textContent = `💡 建議區域：${z}`;
+      const z = (!wishDaySelect || wishDaySelect.value === 'auto') ? detectZone(wishInput.value) : wishDaySelect.value;
+      const wishAutoTextEl = document.getElementById('wish-auto-text');
+      if (wishAutoTextEl) wishAutoTextEl.textContent = `💡 建議區域：${z}`;
     });
     function renderWishes() {
       const rem = state.wishes.filter(w => !w.done).length;
-      document.getElementById('wish-count-badge').textContent = `未完成 ${rem} / ${state.wishes.length} 項`;
-      document.getElementById('wish-stats-summary').innerHTML = `<div class="font-bold text-arirang-purpleDark">目前共 ${state.wishes.length} 項許願（已完成 ${state.wishes.length - rem} 項）</div>`;
+      const wishCountBadgeEl = document.getElementById('wish-count-badge');
+      if (wishCountBadgeEl) wishCountBadgeEl.textContent = `未完成 ${rem} / ${state.wishes.length} 項`;
+      const wishStatsEl = document.getElementById('wish-stats-summary');
+      if (wishStatsEl) wishStatsEl.innerHTML = `<div class="font-bold text-arirang-purpleDark">目前共 ${state.wishes.length} 項許願（已完成 ${state.wishes.length - rem} 項）</div>`;
       const box = document.getElementById('wish-list-container');
+      if (!box) return;
       if (!state.wishes.length) {
         box.innerHTML = '<div class="rounded-xl bg-arirang-bg p-3 text-center text-xs text-arirang-muted">尚無許願項目</div>';
         return;
@@ -1787,7 +1809,7 @@
     async function syncFromSheet() {
       const dot = document.getElementById('sync-dot');
       const txt = document.getElementById('sync-text');
-      txt.textContent = '同步中…';
+      if (txt) txt.textContent = '同步中…';
       try {
         const res = await fetch(`${SHEET_WEBHOOK_URL}?action=records&t=${Date.now()}`);
         const json = await res.json();
@@ -1803,21 +1825,24 @@
           saveSharedCache();
           renderWishes();
         }
-        dot.className = 'h-2 w-2 rounded-full bg-emerald-500 sync-pulse shrink-0';
-        txt.textContent = '雲端已同步';
+        if (dot) dot.className = 'h-2 w-2 rounded-full bg-emerald-500 sync-pulse shrink-0';
+        if (txt) txt.textContent = '雲端已同步';
       } catch (e) {
-        dot.className = 'h-2 w-2 rounded-full bg-amber-500 shrink-0';
-        txt.textContent = '離線模式（本機快取）';
+        if (dot) dot.className = 'h-2 w-2 rounded-full bg-amber-500 shrink-0';
+        if (txt) txt.textContent = '離線模式（本機快取）';
       }
     }
 
     // Lottery modal
     const PHRASES = ['去！防彈都飛來了，腿軟也要去報到！', '去！卡刷下去痛一時，沒去會念到明年！', '不去！宇宙准許你回飯店吹冷氣躺平！', '不去！省下來的力氣留去吃宵夜最實在！'];
     const modal = document.getElementById('wheel-modal-backdrop');
-    const drawPhrase = () => { document.getElementById('lottery-phrase-text').textContent = PHRASES[Math.floor(Math.random() * PHRASES.length)]; };
-    document.getElementById('open-wheel-modal-btn')?.addEventListener('click', () => { modal.classList.remove('hidden'); drawPhrase(); });
+    const drawPhrase = () => {
+      const phraseEl = document.getElementById('lottery-phrase-text');
+      if (phraseEl) phraseEl.textContent = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+    };
+    document.getElementById('open-wheel-modal-btn')?.addEventListener('click', () => { modal?.classList.remove('hidden'); drawPhrase(); });
     document.getElementById('wheel-spin-btn')?.addEventListener('click', drawPhrase);
-    document.getElementById('close-wheel-modal-btn')?.addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('close-wheel-modal-btn')?.addEventListener('click', () => modal?.classList.add('hidden'));
     modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
 
     renderBiasPhoto();
