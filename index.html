@@ -340,7 +340,7 @@
     .v2-hero-action-btn:hover { background: #dfd4fa; }
     .subpage-entry-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-top: 8px;
     }
@@ -493,7 +493,7 @@
     #tab-concert > #concert-bag-alert code {
       background-color: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 6px;
       font-weight: 800;
     }
@@ -611,9 +611,8 @@
         <a href="https://liff.line.me/1655320992-Y8GowEpw/g/aoFtY9JgCKh8ffhcEJKW7L" target="_blank" rel="noopener noreferrer" class="v2-hero-action-btn">💰 LINE分帳 ↗</a>
       </nav>
 
-      <!-- 統一跨頁連結路徑 -->
+      <!-- 統一跨頁連結路徑（已移除主手冊按鈕，改為兩格並排） -->
       <nav class="subpage-entry-row" aria-label="跨頁導覽">
-        <a href="./index.html" aria-current="page" class="subpage-entry-link">📘 主手冊</a>
         <a href="./studio.html" class="subpage-entry-link">✨ AVA STUDIO</a>
         <a href="./atlas.html" class="subpage-entry-link">🗺️ 集章總圖鑑</a>
       </nav>
@@ -734,13 +733,12 @@
     <!-- ========================================================= -->
     <section id="tab-itinerary" class="tab-panel hidden space-y-4">
       <div class="sticky top-[56px] z-30 -mx-4 bg-arirang-section/95 px-4 py-2 backdrop-blur-md border-b-2 border-arirang-border">
-        <div class="grid grid-cols-6 gap-1">
+        <div class="grid grid-cols-5 gap-1.5">
           <button type="button" data-itin-day="day-1" class="itin-day-tab min-h-[42px] rounded-xl text-xs font-bold transition soft-lav-active">12/16</button>
           <button type="button" data-itin-day="day-2" class="itin-day-tab min-h-[42px] rounded-xl text-[11px] font-black transition concert-day-pill-idle whitespace-nowrap px-0.5">🎤12/17</button>
           <button type="button" data-itin-day="day-3" class="itin-day-tab min-h-[42px] rounded-xl text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder">12/18</button>
           <button type="button" data-itin-day="day-4" class="itin-day-tab min-h-[42px] rounded-xl text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder">12/19</button>
           <button type="button" data-itin-day="day-5" class="itin-day-tab min-h-[42px] rounded-xl text-xs font-bold transition bg-white text-arirang-ink border border-arirang-border hover:border-arirang-lavenderBorder">12/20</button>
-          <button type="button" id="jump-wishpool-btn" class="min-h-[42px] rounded-xl bg-arirang-lavenderSoft border border-arirang-lavenderBorder px-1 text-[11px] font-bold text-arirang-purpleDark hover:opacity-90 transition">✨許願</button>
         </div>
       </div>
 
@@ -891,10 +889,10 @@
         </div>
 
         <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
-          <!-- 時段 1：早上分流二選一 -->
+          <!-- 上午 -->
           <div class="rounded-xl border border-arirang-lavenderBorder bg-arirang-lavender/65 p-3 space-y-2">
             <div class="meta-strip">
-              <span class="slot-tag bg-arirang-purpleDark text-white">① 早上分流二選一</span>
+              <span class="slot-tag bg-arirang-purpleDark text-white">上午</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-mono">單軌</span> VivoCity 3F → Resorts World</span>
               <span class="meta-pill">🕒 10:00–12:30</span>
             </div>
@@ -910,10 +908,10 @@
             </div>
           </div>
 
-          <!-- 時段 2：下午主場 USS -->
+          <!-- 下午 -->
           <div class="rounded-xl border border-arirang-border/80 bg-arirang-bg/85 p-3 space-y-1.5">
             <div class="meta-strip">
-              <span class="slot-tag bg-arirang-ink text-white">② 下午主場</span>
+              <span class="slot-tag bg-arirang-ink text-white">下午</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-mono">單軌</span> Resorts World 站步行 3 分</span>
               <span class="meta-pill">🕒 12:30–19:30</span>
               <span class="meta-pill meta-pill-paid">💰 USS 需購票</span>
@@ -922,10 +920,10 @@
             <p class="text-arirang-muted">主攻小小兵樂園、變形金剛、木乃伊復仇記與太空堡壘雙軌雲霄飛車；出發前可先開啟上方「USS 園區地圖（PDF）」存手機離線備查。</p>
           </div>
 
-          <!-- 時段 3：晚上三大主要選項＋額外選項 -->
+          <!-- 晚間 -->
           <div class="rounded-xl border border-arirang-red/45 bg-arirang-redLight/65 p-3 space-y-2.5">
             <div class="meta-strip">
-              <span class="slot-tag bg-arirang-redDark text-white">③ 夜間活動 · 三大主要選項</span>
+              <span class="slot-tag bg-arirang-redDark text-white">晚間</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-mono">單軌</span> Resorts World ⇄ Beach 站</span>
               <span class="meta-pill">🕒 19:30–22:30</span>
             </div>
@@ -1006,10 +1004,10 @@
         </div>
 
         <div class="mt-3.5 space-y-3 text-xs text-arirang-ink leading-relaxed">
-          <!-- 階段 1：白天串聯 -->
+          <!-- 上午 -->
           <div class="rounded-xl bg-arirang-lavender/70 border border-arirang-lavenderBorder p-3.5 space-y-2">
             <div class="meta-strip">
-              <span class="slot-tag bg-arirang-purpleDark text-white">階段 1 · 白天串聯</span>
+              <span class="slot-tag bg-arirang-purpleDark text-white">上午</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-ew">EW12</span><span class="mrt-code mrt-dt">DT14</span> Bugis → <span class="mrt-code mrt-dt">DT20</span> Fort Canning → <span class="mrt-code mrt-ns">NS23</span> Somerset</span>
               <span class="meta-pill">🕒 10:30–15:45</span>
             </div>
@@ -1021,10 +1019,10 @@
             </ol>
           </div>
 
-          <!-- 階段 2：前往市政區雙館 -->
+          <!-- 下午 -->
           <div class="rounded-xl border border-arirang-border bg-arirang-bg p-3.5 space-y-2.5">
             <div class="meta-strip">
-              <span class="slot-tag bg-arirang-ink text-white">階段 2 · 前往市政區雙館</span>
+              <span class="slot-tag bg-arirang-ink text-white">下午</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-ns">NS23</span> Somerset → <span class="mrt-code mrt-ns">NS25</span><span class="mrt-code mrt-ew">EW13</span> City Hall Exit B</span>
               <span class="meta-pill">🕒 15:45–19:30</span>
             </div>
@@ -1046,10 +1044,10 @@
             </div>
           </div>
 
-          <!-- 階段 3：晚間活動 -->
+          <!-- 晚間 -->
           <div class="rounded-xl border border-arirang-red/45 bg-arirang-redLight/65 p-3.5 space-y-2.5">
             <div class="meta-strip">
-              <span class="slot-tag bg-arirang-redDark text-white">階段 3 · 晚間活動</span>
+              <span class="slot-tag bg-arirang-redDark text-white">晚間</span>
               <span class="mrt-badge">🚇 <span class="mrt-code mrt-ew">EW13</span><span class="mrt-code mrt-ns">NS25</span> City Hall / <span class="mrt-code mrt-cc">CC2</span> Bras Basah</span>
               <span class="meta-pill">🕒 18:00–23:00+</span>
             </div>
@@ -1106,7 +1104,7 @@
 
           <div class="rounded-xl border-2 border-amber-300 bg-amber-50/75 p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-black text-amber-950">🧾 12/20 樟宜機場 eTRS 退稅＆航廈檢核</h3>
+              <h3 class="text-sm font-black text-amber-950">🧾 樟宜機場 eTRS 退稅＆航廈檢核</h3>
               <span id="etrs-badge" class="rounded-full bg-amber-900 px-2.5 py-0.5 text-[10.5px] font-bold text-white">0 / 5</span>
             </div>
             <p class="text-[11px] text-amber-900 leading-relaxed">同店單筆滿 S$100（含稅，參與 eTRS 店家）可退稅；<strong>託運商品務必於「辦理行李託運前」至離境大廳 eTRS 機台申報</strong>，隨身商品可於過移民關後至轉機區機台處理。T1/T2/T3 有免費 Skytrain 接駁（T4 需搭接駁巴士往返 T2），多數登機門採「登機門前安檢」，建議提前 3 小時抵機場。</p>
@@ -1120,11 +1118,11 @@
     <!-- TAB 3: 🎤 演唱會                                          -->
     <!-- ========================================================= -->
     <section id="tab-concert" class="tab-panel hidden space-y-4">
-      <div id="concert-bag-alert" role="alert" class="rounded-2xl border-2 border-[#7A1C28] bg-[#A81C32] px-4 py-3 text-white shadow-sm">
-        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-black leading-snug">
-          <span class="rounded-md bg-white px-2 py-0.5 text-[11px] font-black text-[#7A1C28] shrink-0">安檢硬規定</span>
-          <span>包袋上限 <code>≤ 35×20×30 cm</code>（每人限 1 個）</span>
-          <span class="rounded-md bg-[#7A1C28] px-2 py-0.5 text-[11px] font-black text-white">現場無寄物櫃</span>
+      <div id="concert-bag-alert" role="alert" class="rounded-2xl border-2 border-[#7A1C28] bg-[#A81C32] px-3 py-2.5 text-white shadow-sm">
+        <div class="flex flex-nowrap items-center justify-between gap-1.5 text-[11px] sm:text-xs font-black leading-none whitespace-nowrap overflow-x-auto no-scrollbar">
+          <span class="rounded-md bg-white px-1.5 py-0.5 text-[10px] sm:text-[11px] font-black text-[#7A1C28] shrink-0">安檢硬規定</span>
+          <span class="shrink-0">包袋 <code>≤ 35×20×30 cm</code></span>
+          <span class="rounded-md bg-[#7A1C28] px-1.5 py-0.5 text-[10px] sm:text-[11px] font-black text-white shrink-0">現場無寄物櫃</span>
         </div>
       </div>
 
@@ -1466,11 +1464,6 @@
     document.getElementById('jump-pending-from-hero-btn')?.addEventListener('click', () => {
       switchTab('prepvote');
       document.getElementById('prep-d0-block')?.scrollIntoView({ behavior: 'smooth' });
-    });
-    document.getElementById('jump-wishpool-btn')?.addEventListener('click', () => {
-      switchTab('prepvote');
-      const el = document.getElementById('wish-pool-section');
-      if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth' }); }
     });
     document.getElementById('jump-concert-seat-btn')?.addEventListener('click', () => {
       switchTab('concert');
